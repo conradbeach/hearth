@@ -65,9 +65,6 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
-      - name: Check dependencies between packs
-        run: bundle exec packwerk check
-
 
   test:
     runs-on: ubuntu-latest
@@ -96,6 +93,12 @@ jobs:
         env:
           RAILS_ENV: test
         run: bin/rails db:test:prepare tailwindcss:build
+
+      # Packwerk boots the app, and Madmin reads tables as it loads.
+      - name: Check dependencies between packs
+        env:
+          RAILS_ENV: test
+        run: bundle exec packwerk check
 
       - name: Run tests
         env:
