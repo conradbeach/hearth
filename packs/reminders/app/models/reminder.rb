@@ -22,7 +22,10 @@ class Reminder < ApplicationRecord
   scope :outside_folders, ->(folders) { where.not(in_any_folder(folders)) if folders.any? }
   # All of them when there's no query.
   scope :matching, lambda { |query|
-    where("line LIKE :query OR notes LIKE :query", query: "%#{sanitize_sql_like(query)}%") if query
+    if query
+      pattern = "%#{sanitize_sql_like(query)}%"
+      where(arel_table[:line].matches(pattern, "\\").or(arel_table[:notes].matches(pattern, "\\")))
+    end
   }
   scope :due, -> { in_vault.incomplete.where(notified_at: nil, remind_at: DELIVERY_WINDOW.ago..Time.current) }
 

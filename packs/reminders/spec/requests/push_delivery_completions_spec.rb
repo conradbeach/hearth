@@ -31,6 +31,21 @@ RSpec.describe "Push delivery completions" do
       end
     end
 
+    context "when the reminder was already marked done, maybe from another device" do
+      it "succeeds, leaving it done once" do
+        user = create(:user, note_folders: ["Tabitha"])
+        reminder = create(:reminder, note_path: "Tabitha/Errands.md", notified_at: 1.minute.ago)
+        delivery = PushDelivery.create!(push_subscription: create(:push_subscription, user:), title: "Call the dentist",
+          reminder:)
+        post push_delivery_completion_path(delivery.receipt_token)
+
+        post push_delivery_completion_path(delivery.receipt_token)
+
+        expect(response).to have_http_status(:no_content)
+        expect(user.completions.count).to eq(1)
+      end
+    end
+
     context "when the reminder is no longer in the recipient's folders" do
       it "leaves it undone" do
         user = create(:user, note_folders: ["Tabitha"])

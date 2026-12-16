@@ -35,10 +35,11 @@ class PushDelivery < ApplicationRecord
   end
 
   # Marks the reminder done from its notification, as its recipient, unless that's already happened: a repeating
-  # reminder marked done moves on to its next occurrence, which a second tap mustn't skip too.
+  # reminder marked done moves on to its next occurrence, which a second tap mustn't skip too, and a one-off one
+  # stays done, maybe tapped on another device.
   def complete_reminder
-    reminder = push_subscription.user.reminders.find(reminder_id)
-    reminder.complete(by: push_subscription.user) if reminder.notified_at
+    reminder = push_subscription.user.reminders_including_completed.find(reminder_id)
+    reminder.complete(by: push_subscription.user) if reminder.notified_at && !reminder.completed_at
   end
 
   def receive(stage)

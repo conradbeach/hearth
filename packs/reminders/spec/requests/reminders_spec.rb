@@ -175,6 +175,17 @@ RSpec.describe "Reminders" do
         expect(response.parsed_body.at_css("#reminder-search input")["value"]).to eq("Dentist")
       end
 
+      it "matches a % in the text literally" do
+        sign_in create(:user, note_folders: ["Tabitha"])
+        create(:reminder, line: "Pay the 50% deposit (@tomorrow 9am)", remind_at: 1.day.from_now)
+        create(:reminder, line: "Pay 500 for the car (@tomorrow 10am)", remind_at: 1.day.from_now)
+
+        get root_path(q: "50%")
+
+        expect(response.parsed_body.css("#upcoming-reminders li p.font-medium").map(&:text))
+          .to eq(["Pay the 50% deposit"])
+      end
+
       it "narrows overdue reminders and ones that need a clearer time too" do
         sign_in create(:user, note_folders: ["Tabitha"])
         create(:reminder, line: "Pay rent (@Oct 1)", remind_at: 3.days.ago)
