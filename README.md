@@ -105,7 +105,7 @@ first: the Litestream, Tailscale, and Node images in `config/deploy.yml` and
 
 ## Credentials
 
-Settings that shouldn't be in this public repository live in Rails credentials
+Settings that shouldn't be in the repository live in Rails credentials
 (`bin/rails credentials:edit`):
 
 ```yaml
