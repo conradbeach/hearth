@@ -35,8 +35,12 @@ env:
   secret:
     - RAILS_MASTER_KEY
   clear:
-    # Runs Solid Queue (and its recurring jobs) inside Puma.
+<% unless ENV["IMPORT_OLD_APPS"] %>
+    # Runs Solid Queue (and its recurring jobs) inside Puma. Not while moving
+    # the old apps' data in: reminders read from the vault before the import
+    # would take the ids it copies.
     SOLID_QUEUE_IN_PUMA: true
+<% end %>
     REMINDERS_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     FOOD_STORAGE_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
     VAULT_PATH: /vault

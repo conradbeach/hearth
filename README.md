@@ -38,8 +38,9 @@ One app means one set of dependencies to keep up to date and one deploy.
   passes on whatever Host a client sends, so a request through Funnel can name
   any app's host. In production, apps in `config.x.tailnet_only_apps` answer
   only requests carrying Tailscale's identity headers, which tailnet devices'
-  requests have and Funnel's don't. A device has them only if it's signed in to
-  the tailnet as a user, not as a tagged device.
+  requests have and Funnel's don't. Serve strips any a client sends. A device
+  signed in to the tailnet as a user has them, as does one whose user was
+  shared the app's node; a tagged device doesn't.
 
 ### Adding an app
 
@@ -175,7 +176,9 @@ on the same server. To move them into Hearth:
 
 1. Fill in Hearth's credentials. Copy each app's `vapid` keys into
    `vapid.reminders` and `vapid.food_storage`, and each app's `deploy.host` into
-   `hosts`, so phones' subscriptions and installed apps keep working.
+   `hosts`, so phones' subscriptions and installed apps keep working. Then check
+   that the deploy config renders with them, before anything is stopped:
+   `bin/kamal config`.
 2. Stop the old apps and their accessories, in each old app's repository. This
    frees their hosts in kamal-proxy and their Tailscale and vault volumes, which
    must never be used by two containers at once. Nothing is deleted.
@@ -190,16 +193,32 @@ on the same server. To move them into Hearth:
    bin/kamal accessory stop tailscale
    bin/kamal accessory stop litestream
    ```
-3. Deploy Hearth with the old databases mounted, and copy them in. The import
-   only runs on an empty database. A person in both apps becomes one user with
-   their Reminders password; everyone signs in again once per app.
+3. Deploy Hearth with the old databases mounted, and copy them in. While
+   `IMPORT_OLD_APPS` is set, background jobs don't run, so reminders aren't read
+   from the vault before the import. The import only runs on an empty database.
+   A person in both apps becomes one user with their Reminders password;
+   everyone signs in again once per app.
    ```sh
    IMPORT_OLD_APPS=1 bin/kamal setup
    bin/kamal app exec --reuse "bin/rails 'old_apps:import[/imports/reminders/production.sqlite3,/imports/food_storage/production.sqlite3]'"
    ```
-4. Check both apps on a phone: sign in, and send Reminders' test notification
-   from its Settings.
-5. Deploy again without the old databases: `bin/kamal deploy`.
+4. Check both apps on each phone: sign in, and send Reminders' test
+   notification from its Settings. If Food Storage answers "not found" after
+   signing in, the phone isn't on the tailnet as a user (see Tailnet-only apps
+   above). From a device off the tailnet, Food Storage must not answer through
+   Reminders' Funnel:
+   ```sh
+   curl -s -o /dev/null -w "%{http_code}\n" -H "Host: <food storage host>" \
+     -H "Tailscale-User-Login: someone@example.com" https://<reminders host>/madmin   # 404
+   ```
+5. Deploy again without the old databases, which also starts the background
+   jobs: `bin/kamal deploy`.
+
+If something's wrong before step 5, go back to the old apps: stop Hearth
+(`bin/kamal app stop`, then `bin/kamal accessory stop` for `obsidian`,
+`tailscale_reminders`, `tailscale_food_storage`, and `litestream`), and in each
+old app's repository run `bin/kamal app boot` and `bin/kamal accessory start`
+for each accessory stopped in step 2.
 
 The old apps' stopped containers, their storage volumes, and their R2 backups
 stay as they were until deleted by hand.

@@ -115,8 +115,18 @@ RSpec.describe OldAppsImport do
     it "refuses, and imports nothing" do
       create(:user)
 
-      expect { import }.to raise_error(/already has users/)
-      expect(User.count).to eq(1)
+      categories = "INSERT INTO categories (name, created_at, updated_at) VALUES ('Grains', #{time}, #{time})"
+
+      expect { import(food_storage_sql: categories) }.to raise_error(/already has data/)
+      expect(FoodStorage::Category.count).to eq(0)
+    end
+  end
+
+  context "when Hearth already has reminders read from the vault" do
+    it "refuses" do
+      create(:reminder)
+
+      expect { import }.to raise_error(/already has data/)
     end
   end
 end

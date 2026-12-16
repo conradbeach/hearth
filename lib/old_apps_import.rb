@@ -12,7 +12,7 @@ class OldAppsImport
   end
 
   def run
-    raise "Hearth already has users; import only into an empty database." if User.exists?
+    raise "Hearth already has data; import only into an empty database." if already_has_data?
 
     ActiveRecord::Base.transaction do
       import_reminders
@@ -21,6 +21,10 @@ class OldAppsImport
   end
 
   private
+
+  def already_has_data?
+    [User, Reminder, FoodStorage::Item].any?(&:exists?)
+  end
 
   def import_reminders
     copy @reminders, "users", into: User
