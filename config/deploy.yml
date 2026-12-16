@@ -66,7 +66,7 @@ accessories:
   # app reads reminders from it and checks them off in it. Waits until the vault
   # has been set up (see README.md).
   obsidian:
-    image: node:24.22.1-slim
+    image: node:24.24.0-slim
     host: <%= KAMAL_CREDENTIALS.dig(:deploy, :server) %>
     cmd: /etc/obsidian/start.sh
     options:
@@ -85,7 +85,7 @@ accessories:
   # localhost. Its state volume is the one the app had before it moved into
   # Hearth, so the node keeps its name and the installed PWAs keep working.
   tailscale_<%= app %>:
-    image: tailscale/tailscale:v1.104.2
+    image: tailscale/tailscale:v1.106.6
     host: <%= KAMAL_CREDENTIALS.dig(:deploy, :server) %>
     network: host
     env:
@@ -110,7 +110,7 @@ accessories:
   # daily snapshots for 30 days. On a server without a database, it first
   # restores the latest backup (config/litestream/start.sh).
   litestream:
-    image: litestream/litestream:0.5.17
+    image: litestream/litestream:0.5.21
     host: <%= KAMAL_CREDENTIALS.dig(:deploy, :server) %>
     cmd: /etc/litestream/start.sh
     options:
