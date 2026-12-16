@@ -244,8 +244,8 @@ stay as they were until deleted by hand.
 ## Backups
 
 [Litestream](https://litestream.io) runs as a Kamal accessory next to the app
-and continuously copies changes to `storage/production.sqlite3` to R2, under
-`hearth/` in the `litestream` credentials' bucket. It takes a full snapshot
+and continuously copies changes to `storage/production.sqlite3` to the `hearth` R2
+bucket (the `litestream` credentials). It takes a full snapshot
 daily and keeps 30 days of history (`config/litestream/litestream.yml.erb`).
 The cache, queue, and cable databases aren't backed up because their data is
 disposable. Reminders' vault itself is backed up by Obsidian Sync.

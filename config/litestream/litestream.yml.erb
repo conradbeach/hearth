@@ -18,6 +18,6 @@ dbs:
       endpoint: <%= KAMAL_CREDENTIALS.dig(:litestream, :endpoint) %>
       region: auto
       bucket: <%= KAMAL_CREDENTIALS.dig(:litestream, :bucket) %>
-      path: hearth/production.sqlite3
+      path: production.sqlite3
       access-key-id: <%= KAMAL_CREDENTIALS.dig(:litestream, :access_key_id) %>
       secret-access-key: <%= KAMAL_CREDENTIALS.dig(:litestream, :secret_access_key) %>
