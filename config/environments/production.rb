@@ -63,6 +63,11 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [:id]
 
+  # Funnel puts Reminders on the internet, and Tailscale passes on whatever Host a client sends, so a request through
+  # Funnel can name any app's host. Only requests from the tailnet carry Tailscale's identity headers (Tailscale strips
+  # any a client sends), so these apps answer only requests that have them.
+  config.x.tailnet_only_apps = [:food_storage]
+
   # Answers only the apps' own hosts, and the proxy's health check on any.
   config.hosts = config.x.app_hosts.values
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }

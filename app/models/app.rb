@@ -13,9 +13,14 @@ App = Data.define(:name, :host) do
     all.find { it.host == host }
   end
 
-  # A routing constraint: the app's routes answer only requests for its host.
+  # A routing constraint: the app's routes answer only requests for its host, and only from the tailnet if it's
+  # tailnet-only.
   def matches?(request)
-    request.host == host
+    request.host == host && (!tailnet_only? || request.headers["Tailscale-User-Login"].present?)
+  end
+
+  def tailnet_only?
+    Rails.configuration.x.tailnet_only_apps.include?(name)
   end
 
   # The key pair that signs the app's push notifications. A subscription made on the app's host only accepts

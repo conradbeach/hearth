@@ -40,6 +40,26 @@ RSpec.describe "App hosts" do
     end
   end
 
+  context "when Food Storage answers only the tailnet" do
+    before do
+      allow(Rails.configuration.x).to receive(:tailnet_only_apps).and_return([:food_storage])
+      host! "food-storage.localhost"
+      sign_in
+    end
+
+    it "shows its pages to a device on the tailnet" do
+      get "/madmin", headers: { "Tailscale-User-Login" => "conrad@example.com" }
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "doesn't answer a request from the internet" do
+      get "/madmin"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "the manifest" do
     it "describes the app whose host it's asked for" do
       host! "food-storage.localhost"

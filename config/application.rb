@@ -41,6 +41,8 @@ module Hearth
       reminders: ENV.fetch("REMINDERS_HOST", "reminders.localhost"),
       food_storage: ENV.fetch("FOOD_STORAGE_HOST", "food-storage.localhost"),
     }
+    # Apps that answer only requests from the tailnet. See production.rb.
+    config.x.tailnet_only_apps = []
 
     # Don't generate system test files.
     config.generators.system_tests = nil
