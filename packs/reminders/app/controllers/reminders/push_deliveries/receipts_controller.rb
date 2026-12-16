@@ -1,6 +1,6 @@
 # A device reporting that it received, or showed, a notification. Its service worker has no session or CSRF token,
 # so the delivery's receipt token, sent only in the notification, is what authorizes it.
-class PushDeliveries::ReceiptsController < ApplicationController
+class Reminders::PushDeliveries::ReceiptsController < ApplicationController
   allow_unauthenticated_access
   skip_forgery_protection
 

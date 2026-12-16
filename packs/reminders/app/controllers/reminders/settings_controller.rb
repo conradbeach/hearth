@@ -1,4 +1,4 @@
-class SettingsController < ApplicationController
+class Reminders::SettingsController < ApplicationController
   def show; end
 
   def update

@@ -9,7 +9,7 @@ Hearth's apps (see the [main README](../../README.md)), at its own
 
 Put `(@` + a time + `)` on any line of a note: `- [ ] Call the dentist (@tomorrow 9am)`.
 The app's guide (the **?** in its header, at `/guide`) explains every form a time
-can take and how reminders behave. Its source is `packs/reminders/app/views/guides/show.html.erb`.
+can take and how reminders behave. Its source is `packs/reminders/app/views/reminders/guides/show.html.erb`.
 
 ## API
 

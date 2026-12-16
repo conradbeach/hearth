@@ -1,7 +1,7 @@
 # The MCP server that Claude's apps connect to as a custom connector, to add, list, and complete reminders. Claude
 # calls it from the internet (through Tailscale Funnel; see config/tailscale/serve.json), and it takes nothing but a
 # user's API token: no cookies, no browser session.
-class McpController < ActionController::API
+class Reminders::McpController < ActionController::API
   include ActionController::HttpAuthentication::Token::ControllerMethods
 
   TOOLS = [CreateReminderTool, ListRemindersTool, CompleteReminderTool].freeze

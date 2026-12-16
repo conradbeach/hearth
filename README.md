@@ -45,12 +45,16 @@ One app means one set of dependencies to keep up to date and one deploy.
 ### Adding an app
 
 1. Create `packs/<app>/` with a `package.yml` that depends only on the root
-   (copy one of the others), and its code under `packs/<app>/app/`. Namespace
-   its models under a module named after the app (see
-   `packs/food_storage/app/models/food_storage.rb`) unless their names are
-   already specific to it.
-2. Draw its routes in `packs/<app>/config/routes/<app>.rb`. Name its root route
-   (`as: :<app>_root`), since route names are shared across apps.
+   (copy one of the others), and its code under `packs/<app>/app/`. Put its
+   controllers and views under a module named after the app
+   (`Reminders::SettingsController`, `views/reminders/settings/`), since a
+   view with the same path as another app's would be found silently instead.
+   Namespace its models too (see `packs/food_storage/app/models/food_storage.rb`)
+   unless their names are already specific to it.
+2. Draw its routes in `packs/<app>/config/routes/<app>.rb`, in
+   `scope module: :<app>`. Route names are shared across apps, so a clash stops
+   the app from booting; Reminders has `root`, so give another app's root a name
+   of its own (`as: :<app>_root`).
 3. Give it a layout (`layouts/<app>.html.erb`) and its PWA files
    (`<app>/pwa/manifest.json.erb`, `service-worker.js`, `_head.html.erb`), with
    its icons in `packs/<app>/app/assets/images/<app>/`.

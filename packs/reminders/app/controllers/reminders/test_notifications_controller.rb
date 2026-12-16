@@ -1,5 +1,5 @@
 # Sends a notification to each of the user's devices now, to check they get reminders.
-class TestNotificationsController < ApplicationController
+class Reminders::TestNotificationsController < ApplicationController
   def create
     sent = PushDelivery.deliver_to_all(Current.user.push_subscriptions, title: "Test notification from Reminders",
       path: "/settings")

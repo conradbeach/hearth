@@ -1,4 +1,4 @@
-class RemindersController < ApplicationController
+class Reminders::RemindersController < ApplicationController
   allow_token_authentication only: [:index, :create]
 
   def index
