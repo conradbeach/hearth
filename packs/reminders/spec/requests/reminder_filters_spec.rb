@@ -7,10 +7,10 @@ RSpec.describe "Reminder filters" do
 
       patch reminder_filter_path, params: { reminder_filter: "done" }
       expect(response).to redirect_to(root_path)
-      expect(user.reload.reminder_filter).to eq("done")
+      expect(user.reload.reminder_settings.reminder_filter).to eq("done")
 
       patch reminder_filter_path, params: { reminder_filter: "today" }
-      expect(user.reload.reminder_filter).to eq("today")
+      expect(user.reload.reminder_settings.reminder_filter).to eq("today")
     end
   end
 end

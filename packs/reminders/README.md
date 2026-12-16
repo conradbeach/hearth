@@ -151,7 +151,7 @@ them; the recurring job only runs in production. Give a user their folders in
 `bin/rails console`:
 
 ```ruby
-User.find_by!(email_address: "me@example.com").update!(note_folders: ["Conrad"])
+User.find_by!(email_address: "me@example.com").reminder_settings.update!(note_folders: ["Conrad"])
 ```
 
 ## The parser

@@ -19,7 +19,8 @@ One app means one set of dependencies to keep up to date and one deploy.
   sit in its `spec/`. [Packwerk](https://github.com/Shopify/packwerk) (in
   `bin/ci`) checks that packs don't use each other: each depends only on the
   root.
-- **The root** (`app/`) holds what every app shares: users, sessions and
+- **The root** (`app/`) holds what every app shares: users (an email address
+  and password; each app keeps its own per-user settings), sessions and
   sign-in, push subscriptions, the PWA files, and the `App` registry.
 - **Hosts.** `App` (`app/models/app.rb`) lists the apps and their hostnames
   (`config.x.app_hosts`). `config/routes.rb` draws each app's routes
@@ -50,7 +51,10 @@ One app means one set of dependencies to keep up to date and one deploy.
    (`Reminders::SettingsController`, `views/reminders/settings/`), since a
    view with the same path as another app's would be found silently instead.
    Namespace its models too (see `packs/food_storage/app/models/food_storage.rb`)
-   unless their names are already specific to it.
+   unless their names are already specific to it. Keep its per-user settings
+   in a table of its own with a `user_id`, never as columns on `users`, as
+   Reminders does with `ReminderSettings` (and `User::Remindable`, which gives
+   `User` the association).
 2. Draw its routes in `packs/<app>/config/routes/<app>.rb`, in
    `scope module: :<app>`. Route names are shared across apps, so a clash stops
    the app from booting; Reminders has `root`, so give another app's root a name
@@ -171,61 +175,13 @@ is only reachable over Tailscale:
 
 After the first deploy, `bin/kamal deploy` deploys new versions.
 
-### Moving in the old apps
+### History
 
 Reminders and Food Storage were separate apps
 ([obsidian_reminders](https://github.com/conradbeach/obsidian_reminders),
 [food_storage_inventory](https://github.com/conradbeach/food_storage_inventory))
-on the same server. To move them into Hearth:
-
-1. Fill in Hearth's credentials. Copy each app's `vapid` keys into
-   `vapid.reminders` and `vapid.food_storage`, and each app's `deploy.host` into
-   `hosts`, so phones' subscriptions and installed apps keep working. Then check
-   that the deploy config renders with them, before anything is stopped:
-   `bin/kamal config`.
-2. Stop the old apps and their accessories, in each old app's repository. This
-   frees their hosts in kamal-proxy and their Tailscale and vault volumes, which
-   must never be used by two containers at once. Nothing is deleted.
-   ```sh
-   # obsidian_reminders
-   bin/kamal app stop
-   bin/kamal accessory stop obsidian
-   bin/kamal accessory stop tailscale
-   bin/kamal accessory stop litestream
-   # food_storage_inventory
-   bin/kamal app stop
-   bin/kamal accessory stop tailscale
-   bin/kamal accessory stop litestream
-   ```
-3. Deploy Hearth with the old databases mounted, and copy them in. While
-   `IMPORT_OLD_APPS` is set, background jobs don't run, so reminders aren't read
-   from the vault before the import. The import only runs on an empty database.
-   A person in both apps becomes one user with their Reminders password;
-   everyone signs in again once per app.
-   ```sh
-   IMPORT_OLD_APPS=1 bin/kamal setup
-   bin/kamal app exec --reuse "bin/rails 'old_apps:import[/imports/reminders/production.sqlite3,/imports/food_storage/production.sqlite3]'"
-   ```
-4. Check both apps on each phone: sign in, and send Reminders' test
-   notification from its Settings. If Food Storage answers "not found" after
-   signing in, the phone isn't on the tailnet as a user (see Tailnet-only apps
-   above). From a device off the tailnet, Food Storage must not answer through
-   Reminders' Funnel:
-   ```sh
-   curl -s -o /dev/null -w "%{http_code}\n" -H "Host: <food storage host>" \
-     -H "Tailscale-User-Login: someone@example.com" https://<reminders host>/madmin   # 404
-   ```
-5. Deploy again without the old databases, which also starts the background
-   jobs: `bin/kamal deploy`.
-
-If something's wrong before step 5, go back to the old apps: stop Hearth
-(`bin/kamal app stop`, then `bin/kamal accessory stop` for `obsidian`,
-`tailscale_reminders`, `tailscale_food_storage`, and `litestream`), and in each
-old app's repository run `bin/kamal app boot` and `bin/kamal accessory start`
-for each accessory stopped in step 2.
-
-The old apps' stopped containers, their storage volumes, and their R2 backups
-stay as they were until deleted by hand.
+until December 2026, when their data was copied into Hearth. Their Tailscale
+and vault volumes live on as Hearth's.
 
 ### First deploy on a new server
 

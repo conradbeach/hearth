@@ -1,4 +1,6 @@
 class Reminders::RemindersController < ApplicationController
+  include Reminders::TokenAuthentication
+
   allow_token_authentication only: [:index, :create]
 
   def index
@@ -8,7 +10,7 @@ class Reminders::RemindersController < ApplicationController
         @addition = Reminder::Addition.new
       end
       format.json do
-        render json: { overdue_after_hours: Current.user.overdue_after_hours,
+        render json: { overdue_after_hours: settings.overdue_after_hours,
                        reminders: Current.user.reminders.scheduled }
       end
     end
@@ -42,7 +44,7 @@ class Reminders::RemindersController < ApplicationController
     reminders = Current.user.reminders.matching(@query)
     @current_by_day = current(reminders).group_by { it.remind_at.to_date }
     # Open until they're checked off or deleted, however old.
-    @overdue = reminders.scheduled_before(Current.user.overdue_since)
+    @overdue = reminders.scheduled_before(settings.overdue_since)
     @unscheduled = reminders.unscheduled
     @completions_by_day = completions_by_day
   end
@@ -53,13 +55,17 @@ class Reminders::RemindersController < ApplicationController
 
   # A search looks through reminders still to do, even when the user shows what's done.
   def showing_done?
-    Current.user.showing_done? && !@query
+    settings.showing_done? && !@query
   end
   helper_method :showing_done?
 
+  def settings
+    Current.user.reminder_settings
+  end
+
   # Those not yet overdue. A search looks through all of them, even when the user shows only today.
   def current(reminders)
-    current = reminders.scheduled_since(Current.user.overdue_since)
-    Current.user.showing_today? && !@query ? current.through_today : current
+    current = reminders.scheduled_since(settings.overdue_since)
+    settings.showing_today? && !@query ? current.through_today : current
   end
 end

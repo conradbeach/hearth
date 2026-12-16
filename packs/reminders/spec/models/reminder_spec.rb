@@ -21,7 +21,7 @@ RSpec.describe Reminder do
       end
 
       it "gives its line a block ID in two minutes" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
 
         expect { described_class.sync(vault_with(dentist.merge(note_path: "Tabitha/Errands.md"))) }
           .to have_enqueued_job(IdentifyReminderJob).at(2.minutes.from_now)
@@ -30,7 +30,7 @@ RSpec.describe Reminder do
 
     context "when the vault has a new directive in a note outside everyone's folders" do
       it "doesn't give its line a block ID" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
 
         expect { described_class.sync(vault_with(dentist.merge(note_path: "Clippings/Article.md"))) }
           .to_not have_enqueued_job(IdentifyReminderJob)
@@ -39,7 +39,7 @@ RSpec.describe Reminder do
 
     context "when the vault has a new directive whose time can't be read" do
       it "doesn't give its line a block ID" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
         unreadable = dentist.merge(note_path: "Tabitha/Errands.md", line: "Ask (@shardiban)", directive: "shardiban")
 
         expect { described_class.sync(vault_with(unreadable)) }.to_not have_enqueued_job(IdentifyReminderJob)
@@ -48,7 +48,7 @@ RSpec.describe Reminder do
 
     context "when an unscheduled reminder's directive can now be parsed and someone receives it" do
       it "gives its line a block ID" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
         create(:reminder, **dentist, note_path: "Tabitha/Errands.md", remind_at: nil)
 
         expect { described_class.sync(vault_with(dentist.merge(note_path: "Tabitha/Errands.md"))) }
@@ -104,7 +104,7 @@ RSpec.describe Reminder do
 
     context "when a reminder marked done has its line edited instead of checked off" do
       it "shows it again, at its new time" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         line = "- apologize to Ezra about bandaids (@tomorrow 9am) ^J3O9"
         reminder = create(:reminder, **dentist, note_path: "Tabitha/To Do.md", line:, block_id: "J3O9",
           completed_at: 1.day.ago)
@@ -119,7 +119,7 @@ RSpec.describe Reminder do
 
     context "when a reminder marked done has its line checked off, then unchecked" do
       it "shows it again, at its original time" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, **dentist, note_path: "Tabitha/Errands.md", remind_at: 2.hours.from_now,
           completed_at: 1.minute.ago)
 
@@ -154,7 +154,7 @@ RSpec.describe Reminder do
 
     context "when a line with a block ID is copied" do
       it "keeps the reminder for the original and makes the copy a new reminder that gets its own ID" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
         original = dentist.merge(note_path: "Tabitha/Errands.md", line: "Call the dentist (@tomorrow 9am) ^K3P9",
           block_id: "K3P9")
         reminder = create(:reminder, **original, remind_at: 2.hours.ago)
@@ -221,7 +221,7 @@ RSpec.describe Reminder do
     context "when a reminder's directive is no longer in the vault" do
       it "hides the reminder, then deletes it once it's been missing for five minutes" do
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Pick up dry cleaning (@friday)")
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
 
         described_class.sync(vault_with)
         expect(user.reminders).to be_empty
@@ -279,9 +279,9 @@ RSpec.describe Reminder do
 
     context "when a reminder's time has come" do
       it "notifies the devices of users whose folders contain the note and marks the reminder notified" do
-        tabitha = create(:user, note_folders: ["Tabitha"])
+        tabitha = create(:reminder_settings, note_folders: ["Tabitha"]).user
         create(:push_subscription, user: tabitha, endpoint: "https://web.push.apple.com/tabitha")
-        create(:push_subscription, user: create(:user, note_folders: ["Conrad"]))
+        create(:push_subscription, user: create(:reminder_settings, note_folders: ["Conrad"]).user)
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@6pm)",
           remind_at: 1.minute.ago)
 
@@ -294,7 +294,7 @@ RSpec.describe Reminder do
       end
 
       it "sends a notification that can mark the reminder done" do
-        create(:push_subscription, user: create(:user, note_folders: ["Tabitha"]))
+        create(:push_subscription, user: create(:reminder_settings, note_folders: ["Tabitha"]).user)
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.minute.ago)
 
         described_class.notify_due
@@ -305,7 +305,7 @@ RSpec.describe Reminder do
 
     context "when no recipient's device accepts the notification" do
       it "leaves the reminder unsent to retry" do
-        create(:user, note_folders: ["Tabitha"])
+        create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.minute.ago)
 
         described_class.notify_due
@@ -316,7 +316,7 @@ RSpec.describe Reminder do
 
     context "when the note isn't in anyone's folders" do
       it "doesn't notify about it" do
-        create(:push_subscription, user: create(:user, note_folders: ["Tabitha"]))
+        create(:push_subscription, user: create(:reminder_settings, note_folders: ["Tabitha"]).user)
         create(:reminder, note_path: "Archive/Errands.md", remind_at: 1.minute.ago)
 
         described_class.notify_due
@@ -327,7 +327,7 @@ RSpec.describe Reminder do
 
     context "when a reminder is in the future, already sent, or more than an hour past" do
       it "doesn't notify about it" do
-        create(:push_subscription, user: create(:user, note_folders: ["Tabitha"]))
+        create(:push_subscription, user: create(:reminder_settings, note_folders: ["Tabitha"]).user)
         create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.minute.from_now)
         create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.minute.ago, notified_at: 1.minute.ago)
         create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 61.minutes.ago)
@@ -342,7 +342,7 @@ RSpec.describe Reminder do
   describe "#complete" do
     it "hides the reminder at once and checks it off in its note once it can no longer be undone" do
       freeze_time
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md")
 
       expect do
@@ -459,7 +459,7 @@ RSpec.describe Reminder do
     end
 
     it "is never notified about" do
-      create(:push_subscription, user: create(:user, note_folders: ["Tabitha"]))
+      create(:push_subscription, user: create(:reminder_settings, note_folders: ["Tabitha"]).user)
       allow(WebPush).to receive(:payload_send).and_return(instance_double(Net::HTTPCreated, code: "201"))
       create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.minute.ago, completed_at: 2.minutes.ago)
 
@@ -472,7 +472,7 @@ RSpec.describe Reminder do
   describe "#undo_completion" do
     context "when the reminder was marked done moments ago" do
       it "puts it back" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", remind_at: 1.hour.ago, notified_at: 1.hour.ago)
         reminder.complete(by: user)
 

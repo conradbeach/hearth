@@ -2,9 +2,6 @@ module Authentication
   extend ActiveSupport::Concern
 
   included do
-    class_attribute :token_actions, default: []
-    # Cookies don't authenticate a request with a token, so forged requests can't use them.
-    skip_forgery_protection if: :token_request?
     before_action :require_authentication
     helper_method :authenticated?
   end
@@ -12,11 +9,6 @@ module Authentication
   class_methods do
     def allow_unauthenticated_access(**)
       skip_before_action(:require_authentication, **)
-    end
-
-    # The API: these actions' JSON accepts a user's API token. Everything else needs a browser session.
-    def allow_token_authentication(only:)
-      self.token_actions = Array(only).map(&:to_s)
     end
   end
 
@@ -27,19 +19,7 @@ module Authentication
   end
 
   def require_authentication
-    if token_request?
-      authenticate_by_token || request_http_token_authentication
-    else
-      resume_session || request_authentication
-    end
-  end
-
-  def token_request?
-    token_actions.include?(action_name) && request.format.json? && request.authorization.to_s.start_with?("Bearer ")
-  end
-
-  def authenticate_by_token
-    authenticate_with_http_token { |token| Current.user = User.find_by(api_token: token) }
+    resume_session || request_authentication
   end
 
   def resume_session

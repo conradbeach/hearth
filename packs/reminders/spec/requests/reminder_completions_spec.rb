@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe "Reminder completions" do
   describe "POST /reminders/:id/completion" do
     it "hides the reminder from the list" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)")
 
       post reminder_completion_path(reminder)
@@ -14,7 +14,7 @@ RSpec.describe "Reminder completions" do
     end
 
     it "doesn't complete another user's reminder" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Conrad/Errands.md")
 
       post reminder_completion_path(reminder)
@@ -25,11 +25,11 @@ RSpec.describe "Reminder completions" do
 
     context "when requesting JSON" do
       it "completes the reminder and responds with no content" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)")
 
         post reminder_completion_path(reminder, format: :json),
-          headers: { "Authorization" => "Bearer #{user.api_token}" }
+          headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
         expect(response).to have_http_status(:no_content)
         expect(reminder.reload.completed_at).to be_present
@@ -39,7 +39,7 @@ RSpec.describe "Reminder completions" do
 
   describe "DELETE /reminders/:id/completion" do
     it "puts back a reminder marked done moments ago" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md")
       reminder.complete(by: create(:user))
 
@@ -51,7 +51,7 @@ RSpec.describe "Reminder completions" do
 
     it "refuses once the reminder can no longer be undone" do
       freeze_time
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md")
       reminder.complete(by: create(:user))
       travel 10.seconds
@@ -63,7 +63,7 @@ RSpec.describe "Reminder completions" do
     end
 
     it "doesn't undo another user's reminder" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Conrad/Errands.md")
       reminder.complete(by: create(:user))
 

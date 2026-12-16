@@ -63,10 +63,10 @@ RSpec.describe "Authentication" do
 
   describe "requesting JSON with an API token" do
     it "authenticates as the token's user" do
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)")
 
-      get reminders_path(format: :json), headers: { "Authorization" => "Bearer #{user.api_token}" }
+      get reminders_path(format: :json), headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
       expect(response).to have_http_status(:ok)
       expect(response.parsed_body["reminders"].pluck("text")).to eq(["Call the dentist"])
@@ -76,7 +76,7 @@ RSpec.describe "Authentication" do
       it "doesn't accept the token" do
         user = create(:user)
 
-        get settings_path(format: :json), headers: { "Authorization" => "Bearer #{user.api_token}" }
+        get settings_path(format: :json), headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
         expect(response).to redirect_to(new_session_path)
       end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_162104) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_183420) do
   create_table "food_storage_categories", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -98,6 +98,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_162104) do
     t.index ["user_id", "created_at"], name: "index_reminder_completions_on_user_id_and_created_at"
   end
 
+  create_table "reminder_settings", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.json "note_folders", default: [], null: false
+    t.json "ignored_folders", default: [], null: false
+    t.integer "overdue_after_hours", default: 24, null: false
+    t.string "reminders_note"
+    t.string "api_token"
+    t.string "reminder_filter", default: "all", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["api_token"], name: "index_reminder_settings_on_api_token", unique: true
+    t.index ["user_id"], name: "index_reminder_settings_on_user_id", unique: true
+  end
+
   create_table "reminders", force: :cascade do |t|
     t.string "note_path", null: false
     t.string "line", null: false
@@ -134,13 +148,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_162104) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.json "note_folders", default: [], null: false
-    t.json "ignored_folders", default: [], null: false
-    t.integer "overdue_after_hours", default: 24, null: false
-    t.string "reminders_note"
-    t.string "api_token"
-    t.string "reminder_filter", default: "all", null: false
-    t.index ["api_token"], name: "index_users_on_api_token", unique: true
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
@@ -150,5 +157,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_162104) do
   add_foreign_key "push_deliveries", "reminders", on_delete: :nullify
   add_foreign_key "push_subscriptions", "users"
   add_foreign_key "reminder_completions", "users"
+  add_foreign_key "reminder_settings", "users"
   add_foreign_key "sessions", "users"
 end

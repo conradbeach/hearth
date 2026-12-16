@@ -18,7 +18,7 @@ class Reminders::McpController < ActionController::API
   private
 
   def authenticate
-    authenticate_with_http_token { |token| Current.user = User.find_by(api_token: token) } ||
+    authenticate_with_http_token { |token| Current.user = ReminderSettings.find_by(api_token: token)&.user } ||
       request_http_token_authentication
   end
 

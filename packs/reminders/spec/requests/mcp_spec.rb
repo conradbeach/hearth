@@ -46,9 +46,10 @@ RSpec.describe "MCP" do
 
   describe "GET /mcp" do
     it "is answered by the MCP server as not allowed, since it opens no event stream" do
-      user = create(:user)
+      user = create(:reminder_settings).user
 
-      get "/mcp", headers: { "Authorization" => "Bearer #{user.api_token}", "Accept" => "text/event-stream" }
+      get "/mcp",
+        headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}", "Accept" => "text/event-stream" }
 
       expect(response).to have_http_status(:method_not_allowed)
       expect(response.parsed_body.dig("error", "message")).to eq("Method not allowed")
@@ -57,13 +58,13 @@ RSpec.describe "MCP" do
 
   describe "a tool that raises" do
     it "reports the exception and answers with a generic error" do
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md")
       error = RuntimeError.new("Vault unreadable")
       allow_any_instance_of(Reminder).to receive(:complete).and_raise(error) # rubocop:disable RSpec/AnyInstance
       allow(Rails.error).to receive(:report)
 
-      call_tool("complete_reminder", { id: reminder.id }, token: user.api_token)
+      call_tool("complete_reminder", { id: reminder.id }, token: user.reminder_settings.api_token)
 
       expect(Rails.error).to have_received(:report).with(error, context: anything)
       expect(response.parsed_body.dig("error", "message")).to include("Internal error")
@@ -72,12 +73,12 @@ RSpec.describe "MCP" do
 
   describe "initialize" do
     it "names the server" do
-      user = create(:user)
+      user = create(:reminder_settings).user
 
       post_mcp({ method: "initialize",
                  params: { protocolVersion: "2025-06-18", capabilities: {},
                            clientInfo: { name: "Claude", version: "1" } } },
-        token: user.api_token)
+        token: user.reminder_settings.api_token)
 
       expect(response).to have_http_status(:ok)
       expect(response.parsed_body.dig("result", "serverInfo", "name")).to eq("obsidian_reminders")
@@ -99,9 +100,10 @@ RSpec.describe "MCP" do
 
     it "adds the reminder to the end of the user's note and returns it" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      user = create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+      user = create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
-      result = call_tool("create_reminder", { text: "Call the dentist", time: "tomorrow 9am" }, token: user.api_token)
+      result = call_tool("create_reminder", { text: "Call the dentist", time: "tomorrow 9am" },
+        token: user.reminder_settings.api_token)
 
       reminder = Reminder.sole
       expect(inbox.read).to eq("- [ ] Call the dentist (@tomorrow 9am) ^#{reminder.block_id}\n")
@@ -113,9 +115,10 @@ RSpec.describe "MCP" do
 
     context "when the time isn't understood" do
       it "returns the error and adds nothing" do
-        user = create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+        user = create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
-        result = call_tool("create_reminder", { text: "Call the dentist", time: "whenever" }, token: user.api_token)
+        result = call_tool("create_reminder", { text: "Call the dentist", time: "whenever" },
+          token: user.reminder_settings.api_token)
 
         expect(result["isError"]).to be(true)
         expect(result.dig("content", 0, "text")).to eq("Needs a clearer time. Couldn't understand “whenever”.")
@@ -127,14 +130,14 @@ RSpec.describe "MCP" do
 
   describe "list_reminders" do
     it "returns the user's scheduled reminders, soonest first, and their overdue hours" do
-      user = create(:user, note_folders: ["Tabitha"], overdue_after_hours: 6)
+      user = create(:reminder_settings, note_folders: ["Tabitha"], overdue_after_hours: 6).user
       later = create(:reminder, note_path: "Tabitha/Errands.md", line: "Renew passport (@Dec 1)",
         remind_at: 2.days.from_now)
       sooner = create(:reminder, note_path: "Tabitha/Errands.md", line: "Pay rent (@Oct 1)", remind_at: 2.days.ago)
       create(:reminder, note_path: "Tabitha/Errands.md", line: "Water (@whenever)", remind_at: nil)
       create(:reminder, note_path: "Conrad/Errands.md", line: "Change the oil (@tomorrow)")
 
-      result = call_tool("list_reminders", token: user.api_token)
+      result = call_tool("list_reminders", token: user.reminder_settings.api_token)
 
       listed = JSON.parse(result.dig("content", 0, "text"))
       expect(listed["overdue_after_hours"]).to eq(6)
@@ -144,10 +147,10 @@ RSpec.describe "MCP" do
 
   describe "complete_reminder" do
     it "marks the user's reminder done" do
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)")
 
-      result = call_tool("complete_reminder", { id: reminder.id }, token: user.api_token)
+      result = call_tool("complete_reminder", { id: reminder.id }, token: user.reminder_settings.api_token)
 
       expect(result["isError"]).to be(false)
       expect(reminder.reload.completed_at).to be_present
@@ -156,10 +159,10 @@ RSpec.describe "MCP" do
 
     context "when the reminder isn't the user's" do
       it "returns an error and leaves the reminder alone" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Conrad/Errands.md")
 
-        result = call_tool("complete_reminder", { id: reminder.id }, token: user.api_token)
+        result = call_tool("complete_reminder", { id: reminder.id }, token: user.reminder_settings.api_token)
 
         expect(result["isError"]).to be(true)
         expect(result.dig("content", 0, "text")).to eq("No reminder of yours has id #{reminder.id}.")
@@ -170,7 +173,7 @@ RSpec.describe "MCP" do
 
   describe "a request on the sessionless 2026-07-28 protocol" do
     it "is answered with the tool's result" do
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md")
 
       meta = { "io.modelcontextprotocol/protocolVersion" => "2026-07-28",
@@ -178,7 +181,7 @@ RSpec.describe "MCP" do
       headers = { "MCP-Protocol-Version" => "2026-07-28", "Mcp-Method" => "tools/call", "Mcp-Name" => "list_reminders" }
 
       post_mcp({ method: "tools/call", params: { name: "list_reminders", arguments: {}, _meta: meta } },
-        token: user.api_token, headers:)
+        token: user.reminder_settings.api_token, headers:)
 
       expect(response).to have_http_status(:ok)
       listed = JSON.parse(response.parsed_body.dig("result", "content", 0, "text"))

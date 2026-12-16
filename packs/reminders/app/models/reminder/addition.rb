@@ -30,7 +30,7 @@ class Reminder::Addition
   private
 
   def note_path
-    user.reminders_note
+    user.reminder_settings.reminders_note
   end
 
   def line

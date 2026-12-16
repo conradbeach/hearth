@@ -35,12 +35,8 @@ env:
   secret:
     - RAILS_MASTER_KEY
   clear:
-<% unless ENV["IMPORT_OLD_APPS"] %>
-    # Runs Solid Queue (and its recurring jobs) inside Puma. Not while moving
-    # the old apps' data in: reminders read from the vault before the import
-    # would take the ids it copies.
+    # Runs Solid Queue (and its recurring jobs) inside Puma.
     SOLID_QUEUE_IN_PUMA: true
-<% end %>
     REMINDERS_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     FOOD_STORAGE_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
     VAULT_PATH: /vault
@@ -59,13 +55,6 @@ volumes:
   # Writable so checking off a reminder in the app can check it off in its note.
   # Kept from when Reminders was its own app, so the synced vault carries over.
   - "obsidian_reminders_vault:/vault"
-<% if ENV["IMPORT_OLD_APPS"] %>
-  # Only while moving the old apps' data in (see "Moving in the old apps" in
-  # README.md): their databases. The import opens them read-only, but SQLite
-  # needs to write beside a database to read it.
-  - "obsidian_reminders_storage:/imports/reminders"
-  - "food_storage_inventory_storage:/imports/food_storage"
-<% end %>
 
 asset_path: /rails/public/assets
 

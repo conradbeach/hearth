@@ -8,7 +8,7 @@ class ListRemindersTool < MCP::Tool
 
   def self.call(server_context:)
     user = server_context[:user]
-    reminders = { overdue_after_hours: user.overdue_after_hours, reminders: user.reminders.scheduled }
+    reminders = { overdue_after_hours: user.reminder_settings.overdue_after_hours, reminders: user.reminders.scheduled }
     MCP::Tool::Response.new([{ type: "text", text: reminders.to_json }])
   end
 end

@@ -20,7 +20,7 @@
 
   <%= render "reminders/push_subscriptions/status", id: "push-notification-alert", alert: true %>
 
-  <% if Current.user.note_folders.empty? %>
+  <% if Current.user.reminder_settings.note_folders.empty? %>
     <section id="no-folders" class="mb-6 rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
       <p>Choose which folders in the vault hold your notes to see their reminders.</p>
       <%= link_to "Choose folders", settings_path(anchor: "folders"), class: "btn-primary mt-3 inline-block" %>
@@ -46,15 +46,15 @@
   <div class="mb-4" data-controller="new-reminder search">
     <div class="flex items-center gap-3">
       <nav id="reminder-filter" class="grid flex-1 grid-cols-3 rounded-lg bg-violet-100 dark:bg-violet-950/60 p-1 text-center text-sm font-medium">
-        <% User.reminder_filters.each_key do |filter| %>
-          <% current = Current.user.reminder_filter == filter %>
+        <% ReminderSettings.reminder_filters.each_key do |filter| %>
+          <% current = Current.user.reminder_settings.reminder_filter == filter %>
           <%= button_to filter.capitalize, reminder_filter_path, method: :patch, params: { reminder_filter: filter },
                 aria: { pressed: current },
                 class: ["w-full rounded-md py-1.5 cursor-pointer",
                         current ? "bg-white text-violet-800 shadow-sm dark:bg-gray-800 dark:text-violet-200" : "text-violet-700 dark:text-violet-300"] %>
         <% end %>
       </nav>
-      <% if Current.user.reminders_note %>
+      <% if Current.user.reminder_settings.reminders_note %>
         <button type="button" aria-label="New reminder" aria-controls="new-reminder"
           aria-expanded="<%= @addition.errors.any? %>" data-new-reminder-target="button" data-action="new-reminder#toggle"
           data-morph-preserve="aria-expanded"
@@ -79,7 +79,7 @@
             data: { search_target: "input", action: "search#search" } %>
     <% end %>
 
-    <% if Current.user.reminders_note %>
+    <% if Current.user.reminder_settings.reminders_note %>
       <%= form_with model: @addition, url: reminders_path, id: "new-reminder", html: { hidden: @addition.errors.none? },
             class: "mt-4 rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm",
             data: { new_reminder_target: "form", morph_preserve: "hidden", action: "turbo:submit-end->new-reminder#submitted" } do |form| %>
@@ -129,7 +129,7 @@
             No reminders match “<%= @query %>”.
           </p>
         <% end %>
-      <% elsif Current.user.showing_all? %>
+      <% elsif Current.user.reminder_settings.showing_all? %>
         <p class="rounded-xl bg-white dark:bg-gray-900 p-4 text-gray-500 dark:text-gray-400 shadow-sm">
           Nothing coming up. Add a reminder to any of your notes, like <code>Call the dentist (@tomorrow 9am)</code>.
         </p>

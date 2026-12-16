@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe "Push delivery completions" do
   describe "POST /push_deliveries/:receipt_token/completion" do
     it "marks the notification's reminder done, without signing in" do
-      user = create(:user, note_folders: ["Tabitha"])
+      user = create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Tabitha/Errands.md", notified_at: 1.minute.ago)
       delivery = PushDelivery.create!(push_subscription: create(:push_subscription, user:), title: "Call the dentist",
         reminder:)
@@ -18,7 +18,7 @@ RSpec.describe "Push delivery completions" do
     context "when the reminder repeats" do
       it "moves it to its next occurrence only once, however often Done is tapped" do
         travel_to Time.zone.parse("2026-10-19 19:01")
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", directive: "every monday and thursday at 7pm",
           line: "Run (@every monday and thursday at 7pm)",
           remind_at: Time.zone.parse("2026-10-19 19:00"), notified_at: Time.zone.parse("2026-10-19 19:00"))
@@ -33,7 +33,7 @@ RSpec.describe "Push delivery completions" do
 
     context "when the reminder was already marked done, maybe from another device" do
       it "succeeds, leaving it done once" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", notified_at: 1.minute.ago)
         delivery = PushDelivery.create!(push_subscription: create(:push_subscription, user:), title: "Call the dentist",
           reminder:)
@@ -48,7 +48,7 @@ RSpec.describe "Push delivery completions" do
 
     context "when the reminder is no longer in the recipient's folders" do
       it "leaves it undone" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
         reminder = create(:reminder, note_path: "Conrad/Errands.md", notified_at: 1.minute.ago)
         delivery = PushDelivery.create!(push_subscription: create(:push_subscription, user:),
           title: "Call the dentist", reminder:)

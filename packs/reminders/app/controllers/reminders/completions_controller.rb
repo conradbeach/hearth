@@ -1,4 +1,6 @@
 class Reminders::CompletionsController < ApplicationController
+  include Reminders::TokenAuthentication
+
   allow_token_authentication only: :create
 
   def create

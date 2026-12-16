@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Reminders" do
   it "shows upcoming reminders after signing in" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Call the dentist (@tomorrow 9am)")
 
     visit root_path
@@ -16,7 +16,7 @@ RSpec.describe "Reminders" do
   end
 
   it "refreshes the list when the app comes back on screen" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     visit root_path
     sign_in_as(user)
     expect(page).to have_content("Nothing coming up")
@@ -28,7 +28,7 @@ RSpec.describe "Reminders" do
   end
 
   it "hides a reminder as soon as it's marked done" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Pick up dry cleaning (@friday)")
     visit root_path
     sign_in_as(user)
@@ -39,7 +39,7 @@ RSpec.describe "Reminders" do
   end
 
   it "puts back a reminder marked done when Undo is tapped" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Pick up dry cleaning (@friday)")
     visit root_path
     sign_in_as(user)
@@ -57,7 +57,7 @@ RSpec.describe "Reminders" do
   end
 
   it "lists a reminder marked done under Done" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Pick up dry cleaning (@friday)")
     visit root_path
     sign_in_as(user)
@@ -73,7 +73,7 @@ RSpec.describe "Reminders" do
   end
 
   it "searches as you type, keeps the results as the list refreshes, and shows everything again once closed" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Call the dentist (@friday)")
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Pick up dry cleaning (@friday)")
     visit root_path
@@ -97,7 +97,7 @@ RSpec.describe "Reminders" do
   end
 
   it "shows a reminder's notes when tapped, and keeps them open as the list refreshes" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Call the dentist (@friday)",
       notes: "Ask about the crown")
     visit root_path
@@ -114,7 +114,7 @@ RSpec.describe "Reminders" do
   end
 
   it "opens the new reminder form from the + button, keeps what's typed as the list refreshes, and closes once added" do
-    user = create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+    user = create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
     visit root_path
     sign_in_as(user)
     expect(page).to have_no_field("Reminder")
@@ -142,7 +142,7 @@ RSpec.describe "Reminders" do
   end
 
   it "keeps an error and what was typed as the list refreshes, and clears both once a reminder is added" do
-    user = create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+    user = create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
     visit root_path
     sign_in_as(user)
     original_path = Rails.configuration.x.vault_path
@@ -177,7 +177,7 @@ RSpec.describe "Reminders" do
   it "reschedules a reminder swiped to the left, showing an error until its new time is understood" do
     # Monday evening.
     travel_to Time.zone.parse("2026-10-19 18:00")
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     original_path = Rails.configuration.x.vault_path
 
     Dir.mktmpdir do |dir|
@@ -223,7 +223,7 @@ RSpec.describe "Reminders" do
   end
 
   it "doesn't open the When field of a repeating reminder marked done" do
-    user = create(:user, note_folders: ["Tabitha"])
+    user = create(:reminder_settings, note_folders: ["Tabitha"]).user
     create(:reminder, note_path: "Tabitha/Health.md", line: "- [ ] Floss (@every day 9pm)", directive: "every day 9pm",
       starts_on: Date.current)
     visit root_path

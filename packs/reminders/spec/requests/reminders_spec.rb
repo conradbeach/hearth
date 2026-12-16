@@ -4,7 +4,7 @@ RSpec.describe "Reminders" do
   describe "GET /" do
     it "lists upcoming reminders grouped by day, soonest first" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       create(:reminder, line: "Renew passport (@Dec 1)", remind_at: Time.zone.parse("2026-12-01 08:00"))
       create(:reminder, line: "Call the dentist (@tomorrow 9am)", remind_at: Time.zone.parse("2026-10-20 09:00"))
 
@@ -15,7 +15,7 @@ RSpec.describe "Reminders" do
     end
 
     it "leaves out overdue reminders and other users' reminders" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       create(:reminder, note_path: "Tabitha/Errands.md", line: "Pay rent (@Oct 1)", remind_at: 2.days.ago)
       create(:reminder, note_path: "Conrad/Errands.md", line: "Change the oil (@tomorrow)", remind_at: 1.day.from_now)
 
@@ -26,7 +26,7 @@ RSpec.describe "Reminders" do
 
     it "keeps past reminders on their day until they're overdue" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"], overdue_after_hours: 24)
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"], overdue_after_hours: 24).user
       create(:reminder, line: "Call the dentist (@9am)", remind_at: Time.zone.parse("2026-10-19 09:00"))
       create(:reminder, line: "Water the plants (@yesterday 8pm)", remind_at: Time.zone.parse("2026-10-18 20:00"))
 
@@ -40,7 +40,7 @@ RSpec.describe "Reminders" do
     context "when the user shows only today" do
       it "lists only today's reminders and earlier ones not yet overdue" do
         travel_to Time.zone.parse("2026-10-19 18:00")
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "today")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "today").user
         create(:reminder, line: "Water the plants (@8pm)", remind_at: Time.zone.parse("2026-10-19 20:00"))
         create(:reminder, line: "Weed the garden (@yesterday 8pm)", remind_at: Time.zone.parse("2026-10-18 20:00"))
         create(:reminder, line: "Call the dentist (@tomorrow 9am)", remind_at: Time.zone.parse("2026-10-20 09:00"))
@@ -55,7 +55,7 @@ RSpec.describe "Reminders" do
 
     context "when nothing is left today" do
       it "shows that the day is done, without the hint about adding reminders" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "today")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "today").user
 
         get root_path
 
@@ -66,7 +66,7 @@ RSpec.describe "Reminders" do
 
     context "when nothing is left today but something is overdue" do
       it "says nothing else is due today rather than that the day is done" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "today")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "today").user
         create(:reminder, line: "Pay rent (@Oct 1)", remind_at: 3.days.ago)
 
         get root_path
@@ -78,7 +78,7 @@ RSpec.describe "Reminders" do
 
     context "when the user shows all reminders and has none" do
       it "shows the hint about adding reminders" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "all")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "all").user
 
         get root_path
 
@@ -89,7 +89,7 @@ RSpec.describe "Reminders" do
 
     it "lists reminders more than the user's overdue hours past as overdue, oldest first, with their dates" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"], overdue_after_hours: 6)
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"], overdue_after_hours: 6).user
       create(:reminder, line: "Call the dentist (@9am)", remind_at: Time.zone.parse("2026-10-19 09:00"))
       create(:reminder, line: "Return library books (@Jan 5)", remind_at: Time.zone.parse("2026-01-05 08:00"))
       create(:reminder, line: "Get dry cleaning (@1pm)", remind_at: Time.zone.parse("2026-10-19 13:00"))
@@ -103,7 +103,7 @@ RSpec.describe "Reminders" do
     end
 
     it "lists the user's reminders whose time couldn't be understood" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       create(:reminder, note_path: "Tabitha/Garden.md", line: "Water the plants (@whenever)", directive: "whenever",
         remind_at: nil)
 
@@ -115,7 +115,7 @@ RSpec.describe "Reminders" do
     context "when the user shows what's done" do
       it "lists what they marked done grouped by day, most recent first" do
         travel_to Time.zone.parse("2026-10-19 18:00")
-        user = sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "done")
+        user = sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "done").user
         create(:reminder_completion, user:, text: "Renew passport", created_at: Time.zone.parse("2026-10-01 10:00"))
         create(:reminder_completion, user:, text: "Call the dentist", created_at: Time.zone.parse("2026-10-19 14:30"))
         create(:reminder_completion, user:, text: "Pay rent", created_at: Time.zone.parse("2026-10-16 09:00"))
@@ -130,7 +130,7 @@ RSpec.describe "Reminders" do
 
       it "shows when each was done, leaving out other users' and those more than 30 days ago" do
         travel_to Time.zone.parse("2026-10-19 18:00")
-        user = sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "done")
+        user = sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "done").user
         create(:reminder_completion, user:, text: "Call the dentist", created_at: Time.zone.parse("2026-10-19 14:30"))
         create(:reminder_completion, user:, text: "Mow the lawn", created_at: Time.zone.parse("2026-09-19 17:59"))
         create(:reminder_completion, text: "Change the oil", created_at: Time.zone.parse("2026-10-19 12:00"))
@@ -142,7 +142,7 @@ RSpec.describe "Reminders" do
       end
 
       it "says when nothing has been marked done" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "done")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "done").user
 
         get root_path
 
@@ -152,7 +152,7 @@ RSpec.describe "Reminders" do
       end
 
       it "searches the reminders still to do" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "done")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "done").user
         create(:reminder, line: "Call the dentist (@tomorrow 9am)", remind_at: 1.day.from_now)
 
         get root_path(q: "dentist")
@@ -163,7 +163,7 @@ RSpec.describe "Reminders" do
 
     context "when searching" do
       it "lists the reminders whose text or notes match, even ones after today when showing only today" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "today")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "today").user
         create(:reminder, line: "Call the dentist (@tomorrow 9am)", remind_at: 1.day.from_now)
         create(:reminder, line: "Pick up dry cleaning (@monday)", remind_at: 3.days.from_now, notes: "Ask the dentist")
         create(:reminder, line: "Water the plants (@8pm)", remind_at: 1.hour.from_now)
@@ -176,7 +176,7 @@ RSpec.describe "Reminders" do
       end
 
       it "matches a % in the text literally" do
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         create(:reminder, line: "Pay the 50% deposit (@tomorrow 9am)", remind_at: 1.day.from_now)
         create(:reminder, line: "Pay 500 for the car (@tomorrow 10am)", remind_at: 1.day.from_now)
 
@@ -187,7 +187,7 @@ RSpec.describe "Reminders" do
       end
 
       it "narrows overdue reminders and ones that need a clearer time too" do
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         create(:reminder, line: "Pay rent (@Oct 1)", remind_at: 3.days.ago)
         create(:reminder, line: "Renew the passport (@Oct 1)", remind_at: 3.days.ago)
         create(:reminder, line: "Pay the plumber (@someday)", directive: "someday", remind_at: nil)
@@ -202,7 +202,7 @@ RSpec.describe "Reminders" do
       end
 
       it "says when nothing matches" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminder_filter: "today")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminder_filter: "today").user
 
         get root_path(q: "dentist")
 
@@ -212,7 +212,7 @@ RSpec.describe "Reminders" do
 
     context "when the user hasn't chosen any folders" do
       it "asks them to choose folders" do
-        sign_in create(:user, note_folders: [])
+        sign_in create(:reminder_settings, note_folders: []).user
 
         get root_path
 
@@ -223,13 +223,13 @@ RSpec.describe "Reminders" do
 
   describe "GET /reminders.json" do
     it "returns the user's overdue hours and scheduled reminders, soonest first" do
-      user = create(:user, note_folders: ["Tabitha"], overdue_after_hours: 6)
+      user = create(:reminder_settings, note_folders: ["Tabitha"], overdue_after_hours: 6).user
       create(:reminder, line: "- [ ] Renew passport (@Dec 1)", remind_at: Time.zone.parse("2026-12-01 09:00"))
       create(:reminder, line: "- [ ] Take vitamins (@every day at 8am)", directive: "every day at 8am",
         remind_at: Time.zone.parse("2026-10-20 08:00"), heading: "Health", notes: "With breakfast")
       create(:reminder, line: "Water the plants (@whenever)", directive: "whenever", remind_at: nil)
 
-      get reminders_path(format: :json), headers: { "Authorization" => "Bearer #{user.api_token}" }
+      get reminders_path(format: :json), headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
       expect(response.parsed_body["overdue_after_hours"]).to eq(6)
       expect(response.parsed_body["reminders"].pluck("text")).to eq(["Take vitamins", "Renew passport"])
@@ -253,7 +253,7 @@ RSpec.describe "Reminders" do
 
     it "adds the reminder to the end of the user's note and lists it at once" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
       post reminders_path, params: { reminder_addition: { text: " Call the  dentist ", time: "tomorrow 9am" } }
       follow_redirect!
@@ -269,7 +269,7 @@ RSpec.describe "Reminders" do
     context "when the reminder repeats until a relative date" do
       it "stores the date it ends on" do
         travel_to Time.zone.parse("2026-10-19 18:00")
-        sign_in create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
         post reminders_path, params: { reminder_addition: { text: "Floss", time: "every day until friday" } }
 
@@ -280,7 +280,7 @@ RSpec.describe "Reminders" do
 
     context "when the time isn't understood" do
       it "shows the error and adds nothing" do
-        sign_in create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
         post reminders_path, params: { reminder_addition: { text: "Call the dentist", time: "whenever" } }
 
@@ -295,10 +295,10 @@ RSpec.describe "Reminders" do
 
     context "when requesting JSON" do
       it "returns the new reminder" do
-        user = create(:user, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md")
+        user = create(:reminder_settings, note_folders: ["Tabitha"], reminders_note: "Tabitha/Inbox.md").user
 
         post reminders_path(format: :json), params: { reminder_addition: { text: "Call the dentist", time: "friday" } },
-          headers: { "Authorization" => "Bearer #{user.api_token}" }
+          headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
         expect(response).to have_http_status(:created)
         expect(response.parsed_body).to include("id" => Reminder.sole.id, "text" => "Call the dentist")
@@ -307,10 +307,10 @@ RSpec.describe "Reminders" do
 
     context "when requesting JSON for a user who hasn't chosen a note for new reminders" do
       it "returns the error and adds nothing" do
-        user = create(:user, note_folders: ["Tabitha"])
+        user = create(:reminder_settings, note_folders: ["Tabitha"]).user
 
         post reminders_path(format: :json), params: { reminder_addition: { text: "Call the dentist", time: "friday" } },
-          headers: { "Authorization" => "Bearer #{user.api_token}" }
+          headers: { "Authorization" => "Bearer #{user.reminder_settings.api_token}" }
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.parsed_body["errors"]).to eq(["Choose a note for new reminders in Settings first"])

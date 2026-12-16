@@ -13,7 +13,7 @@ RSpec.describe IdentifyReminderJob do
 
   let(:note) { Pathname(Rails.configuration.x.vault_path).join("Tabitha/Errands.md").tap { it.dirname.mkpath } }
 
-  before { create(:user, note_folders: ["Tabitha"]) }
+  before { create(:reminder_settings, note_folders: ["Tabitha"]).user }
 
   it "ends the reminder's line with a new block ID, which the next sync takes on" do
     note.write("- [ ] Call the dentist (@friday)\n")

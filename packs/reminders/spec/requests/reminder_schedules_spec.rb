@@ -17,7 +17,7 @@ RSpec.describe "Reminder schedules" do
     it "replaces the directive in the note and schedules the reminder again from now, to be sent again" do
       # Monday evening.
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       note.write("- [ ] Call the dentist (@friday) ^K3P9\n")
       reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "- [ ] Call the dentist (@friday) ^K3P9",
         directive: "friday", block_id: "K3P9", remind_at: Time.zone.parse("2026-10-16 09:00"), notified_at: 3.days.ago)
@@ -32,7 +32,7 @@ RSpec.describe "Reminder schedules" do
 
     it "keeps the time it was given when the vault is next scanned" do
       travel_to Time.zone.parse("2026-10-19 18:00")
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       note.write("Call the dentist (@friday)\n")
       reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)",
         directive: "friday", remind_at: Time.zone.parse("2026-10-23 09:00"))
@@ -48,7 +48,7 @@ RSpec.describe "Reminder schedules" do
       it "reads it again from now" do
         # Monday evening, for a reminder written last Thursday.
         travel_to Time.zone.parse("2026-10-19 18:00")
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         note.write("Call the dentist (@tomorrow 9am)\n")
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@tomorrow 9am)",
           directive: "tomorrow 9am", remind_at: Time.zone.parse("2026-10-16 09:00"))
@@ -63,7 +63,7 @@ RSpec.describe "Reminder schedules" do
       it "starts the new repeat from its first occurrence" do
         # Monday evening.
         travel_to Time.zone.parse("2026-10-19 18:00")
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         note.write("Floss (@every day 9pm)\n")
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Floss (@every day 9pm)",
           directive: "every day 9pm", starts_on: Date.new(2026, 10, 1), remind_at: Time.zone.parse("2026-10-19 21:00"))
@@ -77,7 +77,7 @@ RSpec.describe "Reminder schedules" do
 
     context "when the line has another reminder" do
       it "leaves the other's directive and time alone, and it's still recognized when the vault is next scanned" do
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         line = "Renew passport (@Nov 1) (@Dec 1)"
         note.write("#{line}\n")
         november = create(:reminder, note_path: "Tabitha/Errands.md", line:, directive: "Nov 1",
@@ -94,7 +94,7 @@ RSpec.describe "Reminder schedules" do
 
     context "when the time isn't understood" do
       it "shows the error in the reminder's row and changes nothing" do
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         note.write("Call the dentist (@friday)\n")
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)",
           directive: "friday")
@@ -111,7 +111,7 @@ RSpec.describe "Reminder schedules" do
 
     context "when the line changed in the note since the last scan" do
       it "shows an error and changes nothing" do
-        sign_in create(:user, note_folders: ["Tabitha"])
+        sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
         note.write("Call the dentist (@saturday)\n")
         reminder = create(:reminder, note_path: "Tabitha/Errands.md", line: "Call the dentist (@friday)",
           directive: "friday")
@@ -126,7 +126,7 @@ RSpec.describe "Reminder schedules" do
     end
 
     it "doesn't reschedule another user's reminder" do
-      sign_in create(:user, note_folders: ["Tabitha"])
+      sign_in create(:reminder_settings, note_folders: ["Tabitha"]).user
       reminder = create(:reminder, note_path: "Conrad/Errands.md", line: "Change the oil (@friday)",
         directive: "friday")
 

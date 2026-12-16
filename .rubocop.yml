@@ -59,8 +59,7 @@ RSpec/ExampleLength:
   Description: Checks for long examples. A long example is usually more difficult to understand. Consider extracting out some behaviour, e.g. with a let block, or a helper method.
   Max: 10
   Enabled: true
-  # The import's examples write out the old databases' rows in SQL.
-  Exclude: ['**/spec/system/**/*', 'spec/lib/old_apps_import_spec.rb']
+  Exclude: ['**/spec/system/**/*']
 
 RSpec/MultipleExpectations:
   Description: Checks if examples contain too many expect calls.
