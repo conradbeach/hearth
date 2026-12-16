@@ -1,0 +1,11 @@
+# Names Madmin shows for Food Storage's models, without the namespace.
+en:
+  activerecord:
+    models:
+      food_storage/category: Category
+      food_storage/food: Food
+      food_storage/household_supply: Household Supply
+      food_storage/item: Item
+      food_storage/person:
+        one: Person
+        other: People

@@ -39,8 +39,11 @@ Layout/ParameterAlignment:
 
 Metrics/BlockLength:
   Description: 'This cop checks if the length of a block exceeds some maximum value. Comment lines can optionally be ignored. The maximum allowed length is configurable. The cop can be configured to ignore blocks passed to certain methods.'
-  Exclude: ['spec/**/*', 'config/**/*', 'lib/tasks/**/*']
+  Exclude: ['**/spec/**/*', '**/config/**/*', '**/lib/tasks/**/*']
   Enabled: true
+
+Metrics/AbcSize:
+  Exclude: ['db/migrate/**/*']
 
 Metrics/MethodLength:
   CountComments: false
@@ -49,20 +52,20 @@ Metrics/MethodLength:
 
 Naming/FileName:
   Description: This cop makes sure that Ruby source files have snake_case names. Ruby scripts (i.e. source files with a shebang in the first line) are ignored.
-  Exclude: ['lib/tasks/**/*']
+  Exclude: ['**/lib/tasks/**/*']
   Enabled: true
 
 RSpec/ExampleLength:
   Description: Checks for long examples. A long example is usually more difficult to understand. Consider extracting out some behaviour, e.g. with a let block, or a helper method.
   Max: 10
   Enabled: true
-  Exclude: ['spec/system/**/*']
+  Exclude: ['**/spec/system/**/*']
 
 RSpec/MultipleExpectations:
   Description: Checks if examples contain too many expect calls.
   Max: 5
   Enabled: true
-  Exclude: ['spec/system/**/*']
+  Exclude: ['**/spec/system/**/*']
 
 RSpec/NestedGroups:
   Description: Checks for nested example groups.
@@ -140,3 +143,7 @@ RSpec:
         - repeats
         - ends
         - finishes
+
+# App.all is the list of Hearth's apps, not a query.
+Rails/FindEach:
+  Exclude: ['config/routes.rb']

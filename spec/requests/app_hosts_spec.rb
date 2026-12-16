@@ -1,0 +1,52 @@
+require "rails_helper"
+
+RSpec.describe "App hosts" do
+  context "when signed in on Reminders' host" do
+    before do
+      host! "reminders.localhost"
+      sign_in
+    end
+
+    it "shows the reminders at the root" do
+      get "/"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body.at("title").text).to eq("Reminders")
+    end
+
+    it "doesn't answer Food Storage's pages" do
+      get "/madmin"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  context "when signed in on Food Storage's host" do
+    before do
+      host! "food-storage.localhost"
+      sign_in
+    end
+
+    it "sends the root to the dashboard" do
+      get "/"
+
+      expect(response).to redirect_to("/madmin")
+    end
+
+    it "doesn't answer Reminders' pages" do
+      get "/settings"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "the manifest" do
+    it "describes the app whose host it's asked for" do
+      host! "food-storage.localhost"
+
+      get "/manifest.json"
+
+      expect(response.parsed_body).to include("name" => "Food Storage", "start_url" => "/madmin")
+    end
+  end
+end

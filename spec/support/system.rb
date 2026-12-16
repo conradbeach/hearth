@@ -1,3 +1,6 @@
+# The apps are told apart by host, so pages are visited at the app's host on the test server's port.
+Capybara.always_include_port = true
+
 # Find buttons and links by their aria-label, like the icon-only Done button.
 Capybara.enable_aria_label = true
 

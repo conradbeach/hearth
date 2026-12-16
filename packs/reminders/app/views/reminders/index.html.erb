@@ -1,0 +1,153 @@
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+
+<div data-controller="auto-refresh completion" data-auto-refresh-interval-value="<%= 20.seconds.in_milliseconds %>">
+  <header class="mb-6 flex items-center justify-between">
+    <h1 class="flex items-center gap-3 text-2xl font-bold">
+      <%= image_tag "reminders/icon.svg", alt: "", class: "size-9 rounded-lg" %>
+      Reminders
+    </h1>
+    <nav class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+      <%= link_to "Settings", settings_path %>
+      <%= button_to "Sign out", session_path, method: :delete %>
+      <%= link_to guide_path, aria: { label: "Guide to writing reminders" }, class: "hover:text-violet-700 dark:hover:text-violet-300" do %>
+        <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="8"/><path d="M7.8 7.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 2-2.2 3.2M10 14.3h.01"/>
+        </svg>
+      <% end %>
+    </nav>
+  </header>
+
+  <%= render "reminders/push_subscriptions/status", id: "push-notification-alert", alert: true %>
+
+  <% if Current.user.note_folders.empty? %>
+    <section id="no-folders" class="mb-6 rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
+      <p>Choose which folders in the vault hold your notes to see their reminders.</p>
+      <%= link_to "Choose folders", settings_path(anchor: "folders"), class: "btn-primary mt-3 inline-block" %>
+    </section>
+  <% end %>
+
+  <% if @overdue.any? %>
+    <section id="overdue-reminders" class="mb-6 rounded-xl bg-red-50 dark:bg-red-950/40 p-4 shadow-sm">
+      <h2 class="font-semibold text-red-800 dark:text-red-300">Overdue</h2>
+      <ul class="divide-y divide-red-100 dark:divide-red-900/50">
+        <%= render partial: "reminder", collection: @overdue, locals: { overdue: true } %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if @unscheduled.any? %>
+    <section id="unscheduled-reminders" class="mb-6 rounded-xl bg-amber-50 dark:bg-amber-950/40 p-4 shadow-sm">
+      <h2 class="font-semibold text-amber-900 dark:text-amber-200">Needs a clearer time</h2>
+      <ul class="divide-y divide-amber-100 dark:divide-amber-900/50"><%= render @unscheduled %></ul>
+    </section>
+  <% end %>
+
+  <div class="mb-4" data-controller="new-reminder search">
+    <div class="flex items-center gap-3">
+      <nav id="reminder-filter" class="grid flex-1 grid-cols-3 rounded-lg bg-violet-100 dark:bg-violet-950/60 p-1 text-center text-sm font-medium">
+        <% User.reminder_filters.each_key do |filter| %>
+          <% current = Current.user.reminder_filter == filter %>
+          <%= button_to filter.capitalize, reminder_filter_path, method: :patch, params: { reminder_filter: filter },
+                aria: { pressed: current },
+                class: ["w-full rounded-md py-1.5 cursor-pointer",
+                        current ? "bg-white text-violet-800 shadow-sm dark:bg-gray-800 dark:text-violet-200" : "text-violet-700 dark:text-violet-300"] %>
+        <% end %>
+      </nav>
+      <% if Current.user.reminders_note %>
+        <button type="button" aria-label="New reminder" aria-controls="new-reminder"
+          aria-expanded="<%= @addition.errors.any? %>" data-new-reminder-target="button" data-action="new-reminder#toggle"
+          data-morph-preserve="aria-expanded"
+          class="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-violet-600 text-white shadow-sm hover:bg-violet-500">
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        </button>
+      <% end %>
+      <button type="button" aria-label="Search reminders" aria-controls="reminder-search"
+        aria-expanded="<%= @query.present? %>" data-search-target="button" data-action="search#toggle"
+        data-morph-preserve="aria-expanded"
+        class="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:hover:bg-violet-900">
+        <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.5 12.5L16 16"/></svg>
+      </button>
+    </div>
+
+    <%= form_with url: root_path, method: :get, id: "reminder-search", html: { hidden: @query.nil? }, class: "mt-4",
+          data: { search_target: "form", morph_preserve: "hidden", turbo_action: "replace" } do |form| %>
+      <%= form.label :q, "Search", class: "sr-only" %>
+      <%= form.search_field :q, value: @query, placeholder: "Search reminders", autocomplete: "off", class: "input",
+            data: { search_target: "input", action: "search#search" } %>
+    <% end %>
+
+    <% if Current.user.reminders_note %>
+      <%= form_with model: @addition, url: reminders_path, id: "new-reminder", html: { hidden: @addition.errors.none? },
+            class: "mt-4 rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm",
+            data: { new_reminder_target: "form", morph_preserve: "hidden", action: "turbo:submit-end->new-reminder#submitted" } do |form| %>
+        <% if @addition.errors.any? %>
+          <ul class="mb-3 text-sm font-medium text-red-700 dark:text-red-300" data-new-reminder-target="errors"
+            data-morph-keep>
+            <% @addition.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+          </ul>
+        <% end %>
+        <%= form.label :text, "Reminder", class: "sr-only" %>
+        <%= form.text_field :text, placeholder: "Call the dentist", autocomplete: "off", class: "input",
+              data: { new_reminder_target: "text" } %>
+        <div class="mt-2 flex gap-2">
+          <%= form.label :time, "When", class: "sr-only" %>
+          <%= form.text_field :time, placeholder: "tomorrow 9am", autocomplete: "off", class: "input" %>
+          <%= form.submit "Add", class: "btn-primary" %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div id="upcoming-reminders" class="space-y-4">
+    <% if showing_done? %>
+      <% if @completions_by_day.any? %>
+        <% @completions_by_day.each do |date, completions| %>
+          <section class="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
+            <h2 class="font-semibold text-violet-800 dark:text-violet-200"><%= reminder_day_heading(date) %></h2>
+            <ul class="divide-y divide-gray-100 dark:divide-gray-800"><%= render completions %></ul>
+          </section>
+        <% end %>
+      <% else %>
+        <p class="rounded-xl bg-white dark:bg-gray-900 p-4 text-gray-500 dark:text-gray-400 shadow-sm">
+          Nothing marked done in the last <%= Reminder::Completion::KEPT_FOR.in_days.to_i %> days.
+        </p>
+      <% end %>
+    <% elsif @current_by_day.any? %>
+      <% @current_by_day.each do |date, reminders| %>
+        <section class="rounded-xl bg-white dark:bg-gray-900 p-4 shadow-sm">
+          <h2 class="font-semibold text-violet-800 dark:text-violet-200"><%= reminder_day_heading(date) %></h2>
+          <ul class="divide-y divide-gray-100 dark:divide-gray-800"><%= render reminders %></ul>
+        </section>
+      <% end %>
+    <% else %>
+      <% if @query %>
+        <% if @overdue.none? && @unscheduled.none? %>
+          <p class="rounded-xl bg-white dark:bg-gray-900 p-4 text-gray-500 dark:text-gray-400 shadow-sm">
+            No reminders match “<%= @query %>”.
+          </p>
+        <% end %>
+      <% elsif Current.user.showing_all? %>
+        <p class="rounded-xl bg-white dark:bg-gray-900 p-4 text-gray-500 dark:text-gray-400 shadow-sm">
+          Nothing coming up. Add a reminder to any of your notes, like <code>Call the dentist (@tomorrow 9am)</code>.
+        </p>
+      <% elsif @overdue.any? %>
+        <p class="rounded-xl bg-white dark:bg-gray-900 p-4 text-gray-500 dark:text-gray-400 shadow-sm">Nothing else today.</p>
+      <% else %>
+        <section id="all-done" class="rounded-xl bg-white dark:bg-gray-900 px-4 py-8 text-center shadow-sm">
+          <%= image_tag "reminders/all-done.svg", alt: "", class: "mx-auto w-40" %>
+          <p class="mt-3 font-medium text-violet-800 dark:text-violet-200">All done for today</p>
+        </section>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div id="completion-undo" role="status" hidden data-completion-target="toast" data-turbo-permanent
+    class="fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+1rem)] mx-auto flex max-w-md items-center gap-3 rounded-xl bg-gray-900 px-4 py-3 text-white shadow-lg dark:bg-gray-100 dark:text-gray-900">
+    <p class="min-w-0 flex-1 truncate" data-completion-target="message"></p>
+    <button type="button" data-action="completion#undo"
+      class="cursor-pointer font-semibold text-violet-300 dark:text-violet-700">Undo</button>
+  </div>
+</div>
