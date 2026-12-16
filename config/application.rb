@@ -44,6 +44,9 @@ module Hearth
     # Apps that answer only requests from the tailnet. See production.rb.
     config.x.tailnet_only_apps = []
 
+    # Madmin requires Active Storage, but nothing here has attachments to resize.
+    config.active_storage.variant_processor = :disabled
+
     # Don't generate system test files.
     config.generators.system_tests = nil
 
