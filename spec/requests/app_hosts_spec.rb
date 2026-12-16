@@ -44,7 +44,7 @@ RSpec.describe "App hosts" do
     before do
       allow(Rails.configuration.x).to receive(:tailnet_only_apps).and_return([:food_storage])
       host! "food-storage.localhost"
-      sign_in
+      sign_in(headers: { "Tailscale-User-Login" => "conrad@example.com" })
     end
 
     it "shows its pages to a device on the tailnet" do
@@ -56,6 +56,14 @@ RSpec.describe "App hosts" do
     it "doesn't answer a request from the internet" do
       get "/madmin"
 
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "doesn't offer sign-in or its manifest to a request from the internet" do
+      get "/session/new"
+      expect(response).to have_http_status(:not_found)
+
+      get "/manifest.json"
       expect(response).to have_http_status(:not_found)
     end
   end

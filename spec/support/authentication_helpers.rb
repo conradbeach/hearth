@@ -1,6 +1,6 @@
 module AuthenticationHelpers
-  def sign_in(user = create(:user))
-    post session_path, params: { email_address: user.email_address, password: "password" }
+  def sign_in(user = create(:user), headers: {})
+    post(session_path, params: { email_address: user.email_address, password: "password" }, headers:)
     user
   end
 end
