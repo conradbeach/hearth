@@ -1,4 +1,4 @@
-<%# Madmin's index page, with its table swapped for one that works on a phone. %>
+<%# Madmin's index page, with its table swapped for one that works on a phone, and no pages. %>
 <%= content_for :title, resource.friendly_plural_name %>
 
 <header class="header">
@@ -45,5 +45,3 @@
 
 <%= render "madmin/application/record_table", resource:, records: @records, sort_links: true,
       attributes: resource.attributes.values.select { it.field&.visible?(:index) } %>
-
-<%= render "pagination", page: @page %>
