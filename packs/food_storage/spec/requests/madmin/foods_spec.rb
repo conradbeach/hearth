@@ -46,6 +46,14 @@ RSpec.describe "Admin foods" do
   end
 
   describe "GET /madmin/foods/:id" do
+    it "shows the package price in dollars" do
+      food = create(:food, package_price: 8.5)
+
+      get madmin_food_storage_food_path(food)
+
+      expect(response.parsed_body.text).to include("$8.50")
+    end
+
     it "shows its items in a table with the items index's columns and actions, except food" do
       food = create(:food, name: "Wheat")
       create(:item, food:, description: "Hard Red", amount: 45, expires_on: Date.new(2048, 1, 1))
