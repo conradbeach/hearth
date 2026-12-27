@@ -13,6 +13,10 @@ of Hearth's apps (see the [main README](../../README.md)), at its own
   **Items** are the stored containers or lots counted toward a food.
   **People** set the household size: each person counts as their daily calories
   ÷ 2,000.
+- **Reference pages**: BYU's longer-term food storage guide, which most targets
+  come from (linked from the dashboard), and the USDA's calorie needs by age
+  (linked from People). Both are copied into the app in case the originals go
+  offline. The guide's notes are reworded, since this repo is public.
 - Adding items: "Save and add another" saves and opens a new form prefilled with
   the same details; "Copy and edit" on any item opens a prefilled new item form.
 - **Notes** on a category or food hold what the family has decided about it, such

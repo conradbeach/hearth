@@ -1,5 +1,5 @@
 Madmin.site_name = "Food Storage"
-Madmin.stylesheets << "dashboard" << "record_tables" << "rich_text"
+Madmin.stylesheets << "dashboard" << "record_tables" << "rich_text" << "reference_pages"
 
 Rails.application.config.to_prepare do
   Madmin.menu.before_render do
