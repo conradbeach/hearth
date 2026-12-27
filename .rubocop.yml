@@ -9,6 +9,9 @@ AllCops:
   Exclude:
     - 'bin/**/*'
     - 'db/*schema.rb'
+    # Copied from Rails by its install tasks.
+    - 'db/migrate/*.active_storage.rb'
+    - 'db/migrate/*.action_text.rb'
     - 'node_modules/**/*'
     - 'vendor/**/*'
 
@@ -147,3 +150,6 @@ RSpec:
 # App.all is the list of Hearth's apps, not a query.
 Rails/FindEach:
   Exclude: ['config/routes.rb']
+
+Rails/SkipsModelValidations:
+  Exclude: ['db/migrate/**/*']

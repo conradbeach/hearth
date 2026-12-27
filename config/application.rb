@@ -44,8 +44,10 @@ module Hearth
     # Apps that answer only requests from the tailnet. See production.rb.
     config.x.tailnet_only_apps = []
 
-    # Madmin requires Active Storage, but nothing here has attachments to resize.
+    # Madmin and Action Text require Active Storage, but nothing here has attachments. Its routes would let anyone
+    # upload files without signing in, and Reminders' host is on the internet.
     config.active_storage.variant_processor = :disabled
+    config.active_storage.draw_routes = false
 
     # Don't generate system test files.
     config.generators.system_tests = nil

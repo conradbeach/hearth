@@ -1,9 +1,3 @@
-.multiline-text {
-  max-width: 40rem;
-  overflow-wrap: anywhere;
-  white-space: pre-line;
-}
-
 .record-table {
   .bulk-actions {
     align-items: center;

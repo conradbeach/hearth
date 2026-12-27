@@ -1,0 +1,5 @@
+<%# Active Storage's routes are off, so the editor gets no upload URLs and refuses files. %>
+<%= form.rich_textarea field.attribute_name, data: {
+      direct_upload_url: "", blob_url_template: "",
+      controller: "text-only-editor", action: "trix-file-accept->text-only-editor#refuseFile"
+    } %>

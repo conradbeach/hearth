@@ -35,14 +35,13 @@ RSpec.describe "Admin foods" do
       expect(names).to eq(["Wheat", "Rice"])
     end
 
-    context "when the page is past the last one" do
-      it "shows the last page" do
-        create(:food, name: "Wheat")
+    it "lists every food on one page" do
+      create_list(:food, 21)
 
-        get madmin_food_storage_foods_path(page: 2)
+      get madmin_food_storage_foods_path
 
-        expect(response.parsed_body.css("td.name").map { it.text.strip }).to eq(["Wheat"])
-      end
+      expect(response.parsed_body.css("td.name").size).to eq(21)
+      expect(response.parsed_body.css(".pagination")).to be_empty
     end
   end
 
@@ -101,12 +100,14 @@ RSpec.describe "Admin foods" do
       end
     end
 
-    it "shows its notes" do
-      food = create(:food, name: "Yeast", notes: "Keeps 10 years in the freezer.")
+    it "shows its notes with their formatting" do
+      food = create(:food, name: "Yeast", notes: "<div>Keeps <strong>10 years</strong> in the freezer.</div>")
 
       get madmin_food_storage_food_path(food)
 
-      expect(response.parsed_body.at_css(".multiline-text").text).to eq("Keeps 10 years in the freezer.")
+      notes = response.parsed_body.at_css(".trix-content")
+      expect(notes.text.squish).to eq("Keeps 10 years in the freezer.")
+      expect(notes.at_css("strong").text).to eq("10 years")
     end
   end
 
@@ -164,7 +165,7 @@ RSpec.describe "Admin foods" do
 
       patch madmin_food_storage_food_path(food), params: { food: { notes: "Keeps 10 years in the freezer." } }
 
-      expect(food.reload.notes).to eq("Keeps 10 years in the freezer.")
+      expect(food.reload.notes.to_plain_text).to eq("Keeps 10 years in the freezer.")
     end
 
     context "when the target months aren't a positive number" do
