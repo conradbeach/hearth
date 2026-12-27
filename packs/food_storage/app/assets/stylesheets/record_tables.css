@@ -1,0 +1,121 @@
+.multiline-text {
+  max-width: 40rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.record-table {
+  .bulk-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+
+    label {
+      align-items: center;
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+
+  input[type="checkbox"] {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+
+  /* Wrap long names so the row's buttons stay on screen. */
+  td.name {
+    min-width: 10rem;
+    white-space: normal;
+  }
+
+  td.select {
+    min-width: 0;
+    padding: 0;
+
+    /* The whole cell can be tapped, not just the box. */
+    label {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  /* A record's page narrows its labels, and gives a table of other records the full width below its label. */
+  .show main .table-scroll > table {
+    > tbody > tr > th.label {
+      min-width: 0;
+      white-space: normal;
+      width: 8rem;
+    }
+
+    > tbody > tr > td {
+      white-space: normal;
+    }
+
+    &:has(.record-table) {
+      &, > tbody, > tbody > tr:has(.record-table), > tbody > tr:has(.record-table) > * {
+        display: block;
+      }
+
+      > tbody > tr:not(:has(.record-table)) {
+        display: grid;
+        grid-template-columns: 8rem 1fr;
+      }
+
+      > tbody > tr:has(.record-table) > th.label {
+        border-right: none;
+        width: auto;
+      }
+    }
+  }
+
+  .show main .record-table .table-scroll > table {
+    &, > tbody {
+      display: block;
+    }
+
+    > thead {
+      display: none;
+    }
+
+    > tbody > tr {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      padding: 0.25rem 0.5rem 0.75rem 0;
+
+      > td {
+        grid-column: 2;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 0.125rem 0;
+      }
+
+      > td.select {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      > td.name {
+        align-self: center;
+        font-size: 1rem;
+      }
+
+      > td[data-label]::before {
+        color: var(--light-text-color);
+        content: attr(data-label) ": ";
+      }
+
+      > td.actions {
+        display: flex;
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+      }
+    }
+  }
+}

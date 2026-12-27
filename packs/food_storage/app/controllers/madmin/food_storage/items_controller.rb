@@ -1,4 +1,6 @@
 class Madmin::FoodStorage::ItemsController < Madmin::ResourceController
+  include Madmin::FoodStorage::DeletesSelected
+
   def create
     @record = resource.model.new
     if save_record(resource_params)
@@ -6,6 +8,12 @@ class Madmin::FoodStorage::ItemsController < Madmin::ResourceController
     else
       render :new, status: :unprocessable_content
     end
+  end
+
+  def destroy
+    @record.destroy!
+    redirect_to main_app.madmin_food_storage_food_path(@record.food), status: :see_other,
+      notice: "#{resource.display_name(@record)} was deleted."
   end
 
   private

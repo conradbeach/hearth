@@ -9,6 +9,7 @@ class FoodStorage::FoodResource < Madmin::Resource
   attribute :target_months, index: true, description: "How many months of this food to keep on hand."
   attribute :package_amount, description: "Amount in one purchasable package, for the shopping list."
   attribute :package_price
+  attribute :notes
   attribute :created_at, form: false, index: false
   attribute :updated_at, form: false, index: false
   attribute :items, form: false

@@ -149,13 +149,28 @@ RSpec.describe "Admin items" do
   end
 
   describe "DELETE /madmin/items/:id" do
-    it "deletes the item" do
+    it "deletes the item and returns to its food" do
       item = create(:item)
 
       delete madmin_food_storage_item_path(item)
 
       expect(FoodStorage::Item).to_not exist(item.id)
-      expect(response).to redirect_to(madmin_food_storage_items_path)
+      expect(response).to redirect_to(madmin_food_storage_food_path(item.food))
+    end
+  end
+
+  describe "DELETE /madmin/items/destroy_selected" do
+    it "deletes only the selected items and returns to the page they were selected on" do
+      food = create(:food)
+      selected = create_list(:item, 2, food:)
+      other = create(:item, food:)
+
+      delete destroy_selected_madmin_food_storage_items_path, params: { ids: selected.map(&:id) },
+        headers: { referer: madmin_food_storage_food_url(food) }
+
+      expect(FoodStorage::Item.all).to eq([other])
+      expect(response).to redirect_to(madmin_food_storage_food_path(food))
+      expect(flash[:notice]).to eq("2 items deleted.")
     end
   end
 end

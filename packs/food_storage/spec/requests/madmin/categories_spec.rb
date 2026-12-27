@@ -24,7 +24,7 @@ RSpec.describe "Admin categories" do
 
       foods_table = response.parsed_body.css("table table")
       expect(foods_table.css("th").map { it.text.strip }).to_not include("Category")
-      expect(foods_table.css("tbody tr").map { it.css("td").first.text.strip }).to eq(["Rice", "Wheat"])
+      expect(foods_table.css("td.name").map { it.text.strip }).to eq(["Rice", "Wheat"])
     end
   end
 
@@ -68,9 +68,9 @@ RSpec.describe "Admin categories" do
     it "updates the record" do
       record = create(:category)
 
-      patch madmin_food_storage_category_path(record), params: { category: { name: "Legumes" } }
+      patch madmin_food_storage_category_path(record), params: { category: { name: "Legumes", notes: "Rotate." } }
 
-      expect(record.reload.name.to_s).to eq("Legumes")
+      expect(record.reload).to have_attributes(name: "Legumes", notes: "Rotate.")
       expect(response).to redirect_to(madmin_food_storage_category_path(record))
     end
   end
