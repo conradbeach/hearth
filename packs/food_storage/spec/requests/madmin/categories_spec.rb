@@ -70,7 +70,8 @@ RSpec.describe "Admin categories" do
 
       patch madmin_food_storage_category_path(record), params: { category: { name: "Legumes", notes: "Rotate." } }
 
-      expect(record.reload).to have_attributes(name: "Legumes", notes: "Rotate.")
+      expect(record.reload.name).to eq("Legumes")
+      expect(record.notes.to_plain_text).to eq("Rotate.")
       expect(response).to redirect_to(madmin_food_storage_category_path(record))
     end
   end

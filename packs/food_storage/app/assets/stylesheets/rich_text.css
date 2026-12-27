@@ -1,0 +1,14 @@
+/* Notes are text only (see text_only_editor_controller.js). */
+trix-toolbar .trix-button-group.trix-button-group--file-tools {
+  display: none;
+}
+
+trix-editor.trix-content {
+  min-height: 8rem;
+}
+
+td .trix-content {
+  max-width: 40rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
