@@ -19,8 +19,8 @@ of Hearth's apps (see the [main README](../../README.md)), at its own
   as how long it keeps in the freezer. They're formatted text (Action Text),
   without file attachments: Active Storage's routes are off because they'd accept
   uploads from anyone.
-- The Foods list and the tables on a category's and a food's page delete rows
-  one at a time or several at once. A food that still has items can't be deleted.
+- The Foods and Items lists and the tables on a category's and a food's page
+  delete rows one at a time or several at once. A food that still has items can't be deleted.
 - **Notifications**: installed as a PWA, each phone can opt in to a push
   notification when items enter the 4-month window (checked Saturdays at 8am
   Mountain time).

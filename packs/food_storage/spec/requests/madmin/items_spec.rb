@@ -12,6 +12,28 @@ RSpec.describe "Admin items" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Hard Red Wheat", "Copy and edit")
     end
+
+    it "links each item's description to the item, followed by its food, amount, and expiration" do
+      food = create(:food, name: "Wheat")
+      item = create(:item, food:, description: "Hard Red", expires_on: Date.new(2048, 1, 1))
+
+      get madmin_food_storage_items_path
+
+      row = response.parsed_body.at_css("tbody tr")
+      expect(row.at_css("td.name a")["href"]).to eq(madmin_food_storage_item_path(item))
+      expect(row.css("td").map { it.text.squish })
+        .to eq(["", "Hard Red", "Wheat", "45.0", "January 1, 2048", "Edit Copy and edit Delete"])
+    end
+
+    context "when the page is past the last one" do
+      it "shows the last page" do
+        create(:item, description: "Hard Red")
+
+        get madmin_food_storage_items_path(page: 2)
+
+        expect(response.parsed_body.css("td.name").map { it.text.strip }).to eq(["Hard Red"])
+      end
+    end
   end
 
   describe "GET /madmin/items sort order" do
