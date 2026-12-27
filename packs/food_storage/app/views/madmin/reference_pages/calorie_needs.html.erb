@@ -1,0 +1,59 @@
+<%= content_for :title, "Calorie Needs by Age" %>
+
+<header class="header">
+  <h1>Calorie Needs by Age</h1>
+
+  <div class="actions">
+    <%= link_to "People", madmin_food_storage_people_path, class: "btn btn-secondary" %>
+  </div>
+</header>
+
+<p>Estimated calories needed per day.</p>
+
+<ul>
+  <li><strong>Sedentary</strong>: only the physical activity of independent living.</li>
+  <li>
+    <strong>Moderately active</strong>: also the equivalent of walking about 1.5 to 3 miles a day at 3 to 4 miles per hour.
+  </li>
+  <li>
+    <strong>Active</strong>: also the equivalent of walking more than 3 miles a day at 3 to 4 miles per hour.
+  </li>
+</ul>
+
+<div class="side-by-side">
+  <% { "Males" => FoodStorage::CalorieNeeds::MALES, "Females" => FoodStorage::CalorieNeeds::FEMALES }.each do |sex, needs| %>
+    <section id="<%= sex.downcase %>">
+      <h2><%= sex %></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Age</th>
+              <% FoodStorage::CalorieNeeds::ACTIVITY_LEVELS.each do |level| %>
+                <th><%= level %></th>
+              <% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% needs.each do |age, calories| %>
+              <tr>
+                <td><%= age %></td>
+                <% calories.each do |amount| %>
+                  <td><%= number_with_delimiter(amount) %></td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% end %>
+</div>
+
+<h2>Source</h2>
+<p>
+  “Estimated Calorie Needs per Day: Energy Levels Used for Assignment of Individuals to USDA Food Patterns,” USDA Center
+  for Nutrition Policy and Promotion. The PDF was created in January 2015, last modified in June 2016, and copied here in
+  December 2026.
+  <%= link_to "Original PDF", "https://fns-prod.azureedge.us/sites/default/files/EstimatedCalorieNeedsPerDay.pdf" %>
+</p>

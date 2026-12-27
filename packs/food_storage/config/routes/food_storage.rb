@@ -11,6 +11,8 @@ namespace :madmin do
     resources :people
   end
   resources :users
+  get "calorie_needs", to: "reference_pages#calorie_needs"
+  get "byu_guide", to: "reference_pages#byu_guide"
   root to: "dashboard#show"
 end
 
