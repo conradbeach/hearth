@@ -15,6 +15,10 @@ of Hearth's apps (see the [main README](../../README.md)), at its own
   ÷ 2,000.
 - Adding items: "Save and add another" saves and opens a new form prefilled with
   the same details; "Copy and edit" on any item opens a prefilled new item form.
+- **Notes** on a category or food hold what the family has decided about it, such
+  as how long it keeps in the freezer.
+- The tables on a category's and a food's page delete rows one at a time or
+  several at once. A food that still has items can't be deleted.
 - **Notifications**: installed as a PWA, each phone can opt in to a push
   notification when items enter the 4-month window (checked Saturdays at 8am
   Mountain time).

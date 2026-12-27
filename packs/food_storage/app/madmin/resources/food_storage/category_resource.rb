@@ -3,6 +3,7 @@ class FoodStorage::CategoryResource < Madmin::Resource
 
   attribute :id, form: false, index: false
   attribute :name
+  attribute :notes
   attribute :created_at, form: false, index: false
   attribute :updated_at, form: false, index: false
   attribute :foods, form: false

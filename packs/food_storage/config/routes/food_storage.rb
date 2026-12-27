@@ -1,9 +1,13 @@
 namespace :madmin do
   namespace :food_storage do
     resources :categories
-    resources :foods
+    resources :foods do
+      delete :destroy_selected, on: :collection
+    end
     resources :household_supplies
-    resources :items
+    resources :items do
+      delete :destroy_selected, on: :collection
+    end
     resources :people
   end
   resources :users
