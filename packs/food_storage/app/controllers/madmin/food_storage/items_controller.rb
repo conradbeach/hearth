@@ -26,6 +26,14 @@ class Madmin::FoodStorage::ItemsController < Madmin::ResourceController
     items.reorder(FoodStorage::Item.arel_table[:expires_on].public_send(sort_direction).nulls_last)
   end
 
+  # Deleting everything on the last page leaves it past the end, so show the new last page.
+  def paginate_collection(collection)
+    page, records = super
+    return [page, records] unless page.overflow?
+
+    paginate(collection, page: page.last, per_page: page.per_page)
+  end
+
   def after_create_path
     if params[:add_another]
       main_app.new_madmin_food_storage_item_path(item: @record.copyable_attributes)

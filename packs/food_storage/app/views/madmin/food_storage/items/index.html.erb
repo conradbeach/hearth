@@ -1,0 +1,4 @@
+<%# The description comes first because the first column links to the item. %>
+<%= render "madmin/application/record_index", records: @records,
+      attributes: resource.attributes.values_at(:description, :food, :amount, :expires_on) %>
+<%= render "pagination", page: @page %>
