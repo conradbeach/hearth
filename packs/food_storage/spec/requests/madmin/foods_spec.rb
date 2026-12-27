@@ -12,6 +12,38 @@ RSpec.describe "Admin foods" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Wheat")
     end
+
+    it "links each food's name to the food and offers to edit or delete it" do
+      food = create(:food, name: "Wheat")
+
+      get madmin_food_storage_foods_path
+
+      row = response.parsed_body.at_css("tbody tr")
+      expect(row.at_css("td.name a")["href"]).to eq(madmin_food_storage_food_path(food))
+      expect(row.at_css("td.actions").text.squish).to eq("Edit Delete")
+    end
+
+    it "sorts by the column whose heading was clicked" do
+      create(:food, name: "Rice", target_months: 3)
+      create(:food, name: "Wheat", target_months: 12)
+      get madmin_food_storage_foods_path
+      heading = response.parsed_body.css("th a").find { it.text.strip == "Target months" }
+
+      get heading["href"]
+
+      names = response.parsed_body.css("td.name").map { it.text.strip }
+      expect(names).to eq(["Wheat", "Rice"])
+    end
+
+    context "when the page is past the last one" do
+      it "shows the last page" do
+        create(:food, name: "Wheat")
+
+        get madmin_food_storage_foods_path(page: 2)
+
+        expect(response.parsed_body.css("td.name").map { it.text.strip }).to eq(["Wheat"])
+      end
+    end
   end
 
   describe "GET /madmin/foods/:id" do

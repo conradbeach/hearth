@@ -1,0 +1,64 @@
+<%# Rows can be deleted one at a time or several at once, and stack as cards on a phone (see record_tables.css). The
+    resource's controller includes Madmin::FoodStorage::DeletesSelected. %>
+<%# locals: (resource:, records:, attributes:, sort_links: false) -%>
+<% name_attribute, *attributes = attributes %>
+<% delete_path = resource.index_path(action: :destroy_selected) %>
+<% form_id = "delete-selected-#{resource.model.model_name.plural}" %>
+
+<div class="record-table" data-controller="bulk-select">
+  <% if records.any? %>
+    <%= form_with url: delete_path, method: :delete, id: form_id, class: "bulk-actions",
+          data: { turbo_confirm: "Delete the selected #{resource.friendly_plural_name.downcase}?" } do |form| %>
+      <label>
+        <input type="checkbox" data-bulk-select-target="all" data-action="bulk-select#toggleAll">
+        Select all
+      </label>
+      <%= form.button type: :submit, class: "btn btn-danger", disabled: true, data: { bulk_select_target: "submit" } do %>
+        Delete selected <span data-bulk-select-target="count"></span>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th><%= sort_links ? sortable(name_attribute.name, name_attribute.field.label) : name_attribute.field.label %></th>
+          <% attributes.each do |attribute| %>
+            <th><%= sort_links ? sortable(attribute.name, attribute.field.label) : attribute.field.label %></th>
+          <% end %>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% records.each do |object| %>
+          <% name = resource.display_name(object) %>
+          <tr>
+            <td class="select">
+              <label>
+                <%= check_box_tag "ids[]", object.id, false, id: nil, form: form_id, autocomplete: "off",
+                      aria: { label: "Select #{name}" },
+                      data: { bulk_select_target: "row", action: "bulk-select#update" } %>
+              </label>
+            </td>
+            <td class="name"><%= link_to_record resource, object %></td>
+            <% attributes.each do |attribute| %>
+              <td data-label="<%= attribute.field.label %>"><%= render partial: attribute.field.to_partial_path("index"), locals: { field: attribute.field, record: object, resource: resource } %></td>
+            <% end %>
+
+            <td class="actions">
+              <%= link_to t("madmin.actions.edit"), resource.edit_path(object), class: "btn btn-secondary" %>
+              <% resource.collection_member_actions.each do |action| %>
+                <%= instance_exec(object, &action) %>
+              <% end %>
+              <%= button_to t("madmin.actions.delete"), delete_path, method: :delete, params: { ids: [object.id] },
+                    class: "btn btn-danger", form: { data: { turbo_confirm: "Delete #{name}?" } } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

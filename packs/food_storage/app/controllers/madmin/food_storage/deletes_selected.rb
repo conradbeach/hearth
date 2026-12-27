@@ -15,6 +15,14 @@ module Madmin::FoodStorage::DeletesSelected
 
   private
 
+  # Deleting everything on the last page leaves it past the end, so show the new last page.
+  def paginate_collection(collection)
+    page, records = super
+    return [page, records] unless page.overflow?
+
+    paginate(collection, page: page.last, per_page: page.per_page)
+  end
+
   def deletion_notice(records)
     "#{helpers.pluralize(records.size, resource.friendly_name.downcase)} deleted." if records.any?
   end

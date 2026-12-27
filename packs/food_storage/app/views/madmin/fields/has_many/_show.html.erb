@@ -1,70 +1,9 @@
-<%# A table of the associated records, minus the column linking back to this record. Rows can be deleted one at a time or
-    several at once, and stack as cards on a phone (see record_tables.css). %>
+<%# A table of the associated records, minus the column linking back to this record. %>
 <% page, records = field.paginated_value(record, params) %>
 <%# Deleting everything on the last page leaves it past the end. %>
 <% page, records = field.paginated_value(record, params.merge(page.param => page.last)) if page.overflow? %>
-<% associated_resource = field.associated_resource %>
 <% inverse_name = field.model.reflect_on_association(field.attribute_name).inverse_of&.name %>
-<% name_attribute, *attributes = associated_resource.attributes.values.select { it.field&.visible?(:index) && it.name != inverse_name } %>
-<% delete_path = associated_resource.index_path(action: :destroy_selected) %>
-<% form_id = "delete-selected-#{field.attribute_name}" %>
+<% attributes = field.associated_resource.attributes.values.select { it.field&.visible?(:index) && it.name != inverse_name } %>
 
-<div class="record-table" data-controller="bulk-select">
-  <% if records.any? %>
-    <%= form_with url: delete_path, method: :delete, id: form_id, class: "bulk-actions",
-          data: { turbo_confirm: "Delete the selected #{field.label.downcase}?" } do |form| %>
-      <label>
-        <input type="checkbox" data-bulk-select-target="all" data-action="bulk-select#toggleAll">
-        Select all
-      </label>
-      <%= form.button type: :submit, class: "btn btn-danger", disabled: true, data: { bulk_select_target: "submit" } do %>
-        Delete selected <span data-bulk-select-target="count"></span>
-      <% end %>
-    <% end %>
-  <% end %>
-
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th><%= name_attribute.field.label %></th>
-          <% attributes.each do |attribute| %>
-            <th><%= attribute.field.label %></th>
-          <% end %>
-          <th></th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <% records.each do |object| %>
-          <% name = associated_resource.display_name(object) %>
-          <tr>
-            <td class="select">
-              <label>
-                <%= check_box_tag "ids[]", object.id, false, id: nil, form: form_id, autocomplete: "off",
-                      aria: { label: "Select #{name}" },
-                      data: { bulk_select_target: "row", action: "bulk-select#update" } %>
-              </label>
-            </td>
-            <td class="name"><%= link_to_record associated_resource, object %></td>
-            <% attributes.each do |attribute| %>
-              <td data-label="<%= attribute.field.label %>"><%= render partial: attribute.field.to_partial_path("index"), locals: { field: attribute.field, record: object, resource: associated_resource } %></td>
-            <% end %>
-
-            <td class="actions">
-              <%= link_to t("madmin.actions.edit"), associated_resource.edit_path(object), class: "btn btn-secondary" %>
-              <% associated_resource.collection_member_actions.each do |action| %>
-                <%= instance_exec(object, &action) %>
-              <% end %>
-              <%= button_to t("madmin.actions.delete"), delete_path, method: :delete, params: { ids: [object.id] },
-                    class: "btn btn-danger", form: { data: { turbo_confirm: "Delete #{name}?" } } %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
-</div>
-
+<%= render "madmin/application/record_table", resource: field.associated_resource, records:, attributes: %>
 <%= render "pagination", page: page %>

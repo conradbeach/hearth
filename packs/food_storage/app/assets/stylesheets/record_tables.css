@@ -75,7 +75,7 @@
     }
   }
 
-  .show main .record-table .table-scroll > table {
+  main .record-table .table-scroll > table {
     &, > tbody {
       display: block;
     }
