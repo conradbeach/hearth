@@ -197,8 +197,9 @@ RSpec.describe "Reminders" do
       JS
       swipe_left(find("#upcoming-reminders li", text: "Pick up dry cleaning"))
       expect(page).to have_field("When", with: "tomorrow 9am", focused: true)
-      expect(page).to have_css("[data-reschedule-target=track]") { |track|
-        track.evaluate_script("this.scrollLeft").zero?
+      # The browser reports a scroll a frame after the position changes.
+      expect(page).to have_css("[data-reschedule-target=track]") {
+        page.evaluate_script("scrolledTo.at(-1) === 0")
       }
       # It rests on the clock, then jumps back while faded out rather than scrolling back.
       scrolled_to = page.evaluate_script("scrolledTo")
