@@ -6,8 +6,8 @@ one civilization.
 
 ## How it plays
 
-- **Resources** are settlers, who arrive at a steady rate, and food, timber, and knowledge. Every building takes settlers,
-  so they decide what's worth building.
+- **Resources** are settlers, who arrive at a steady rate that meetinghouses add to, and food, timber, and knowledge.
+  Every building takes settlers, so they decide what's worth building.
 - **Buildings** make a resource or other buildings: towns found villages, villages start farms, and farms grow food. Each
   step up makes everything below it speed up.
 - **Technologies** are real ones, in order, each doubling something. Each tells its history when it's discovered, and the

@@ -28,6 +28,13 @@
   per_second: 0.0033333333
   cost: { settlers: 10, food: 500, timber: 300 }
   unlocked_by: { farm: 15, woodlot: 5 }
+- key: meetinghouse
+  name: Meetinghouse
+  description: Draws settlers who want to worship freely.
+  produces: settlers
+  per_second: 0.001
+  cost: { settlers: 120, food: 20000, timber: 30000 }
+  unlocked_by: { village: 2 }
 - key: shipyard
   name: Shipyard
   description: Opens new woodlots.
