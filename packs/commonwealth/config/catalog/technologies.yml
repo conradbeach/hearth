@@ -1,5 +1,6 @@
 # The era's technologies, in the order they can be discovered. The last one completes the era. `multiplies` names
-# buildings, or settlers for how fast they arrive, including the ones meetinghouses draw. Check every claim in `history` against a source before adding it.
+# buildings, or settlers for how fast they arrive, including the ones meetinghouses draw. Keep
+# `history` to plain facts (see "The charter" in the README), and check each against a source before adding it.
 - key: three_sisters
   name: Three Sisters planting
   year: 1621
@@ -28,9 +29,8 @@
   cost: { knowledge: 2500, timber: 15000 }
   multiplies: { woodlot: 2 }
   history: >-
-    The ironworks at Saugus, Massachusetts, smelted, forged and rolled iron on one site. Much of the labor wasn't free:
-    its owners bought the service of Scottish soldiers taken prisoner at the Battle of Dunbar in 1650. In your
-    commonwealth, every ironworker is hired and paid.
+    The ironworks at Saugus, Massachusetts, smelted, forged and rolled iron on one site. Many of its workers were
+    Scottish soldiers taken prisoner at the Battle of Dunbar in 1650 and sent over as indentured servants.
 - key: public_schools
   name: Public schools
   year: 1647
@@ -47,7 +47,7 @@
   cost: { knowledge: 80000, timber: 250000 }
   multiplies: { settlers: 2 }
   history: >-
-    The first post rider left New York for Boston in January 1673 and took about two weeks. Much of his route followed
+    The first post rider left New York for Boston in January 1673 and took about two weeks. Much of the route followed
     paths that Native people had worn over generations.
 - key: conestoga_wagon
   name: Conestoga wagon
@@ -67,8 +67,7 @@
   history: >-
     Onesimus, an African man enslaved in Boston by the minister Cotton Mather, told Mather how he had been protected from
     smallpox before he was captured. When the disease struck in 1721, about 2 in 100 of the people inoculated died,
-    against about 14 in 100 of those who caught it naturally. Onesimus's knowledge saved lives in a city that kept him
-    enslaved.
+    against about 14 in 100 of those who caught it naturally.
 - key: lightning_rod
   name: Lightning rod
   year: 1753
@@ -77,14 +76,13 @@
   multiplies: { town: 2 }
   history: >-
     Benjamin Franklin published instructions for protecting houses from lightning in his 1753 almanac, and refused to
-    patent the idea. He also enslaved people for much of his life. In his eighties he became president of the
-    Pennsylvania Abolition Society.
+    patent the idea.
 - key: declaration
   name: Declaration of Independence
   year: 1776
   effect: Completes the Colonial era.
   cost: { knowledge: 50000000, food: 1000000000, timber: 200000000 }
   history: >-
-    "All men are created equal," wrote Thomas Jefferson, who enslaved more than 600 people over his lifetime. His draft
-    condemned the slave trade, and Congress cut the passage. The same document called Native people "merciless Indian
-    savages." People have been holding the country to its first sentence ever since.
+    On July 4, 1776, Congress declared the thirteen colonies independent, in words drafted mostly by Thomas Jefferson:
+    "We hold these truths to be self-evident, that all men are created equal." His draft also condemned the slave trade,
+    though he enslaved people himself, and Congress cut the passage.

@@ -17,8 +17,9 @@ one civilization.
 
 ## The charter
 
-The hard history is part of the game, told plainly: slavery, and what was done to Native people. It is never something a
-player does or gains from. So:
+The hard history is part of the game, slavery and what was done to Native people included, and it is never something a
+player does or gains from. Tell it as plain fact, alongside the rest of the era: no commentary, no moral at the end, and
+no comparing the player's commonwealth with the real colonies. The game shouldn't feel like it has an agenda. So:
 
 - Nothing that came from mistreating people is a building, resource, or technology (no tobacco or sugar, for example).
 - An event in the Chronicle never changes the game.
