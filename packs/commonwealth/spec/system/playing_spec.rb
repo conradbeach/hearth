@@ -36,6 +36,15 @@ RSpec.describe "Playing Commonwealth" do
     expect(page).to have_css("#resource-settlers small", text: "+0.11/s")
   end
 
+  it "shows how fast other buildings add to a building" do
+    sign_in_as create(:civilization, quantities: { farm: 15, woodlot: 5, village: 60, shipyard: 6, town: 3 }).user
+
+    expect(page).to have_css("#farm small", text: "+0.2/s")
+    expect(page).to have_css("#woodlot small", text: "+1.2/min")
+    expect(page).to have_css("#village small", text: "+6/hr")
+    expect(page).to have_css("#town small", exact_text: "", visible: :all)
+  end
+
   it "discovers a technology and tells its history" do
     sign_in_as create(:civilization, quantities: { knowledge: 50, food: 500 }).user
 

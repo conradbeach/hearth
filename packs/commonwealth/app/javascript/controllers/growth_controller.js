@@ -48,7 +48,7 @@ export default class extends Controller {
 
     this.numberTargets.forEach((element) => write(element, format(Number(element.dataset.value))))
     this.amountTargets.forEach((element) => write(element, format(this.amount(element.dataset.key))))
-    this.rateTargets.forEach((element) => write(element, `+${formatRate(this.rate(element.dataset.key))}/s`))
+    this.rateTargets.forEach((element) => write(element, formatRate(this.rate(element.dataset.key))))
     this.priceTargets.forEach((element) => element.classList.toggle("cw-short", this.affordable(cost(element)) < 1))
     this.buildTargets.forEach((form) => this.renderBuild(form))
     this.discoverTargets.forEach((form) => this.renderDiscover(form))
@@ -120,8 +120,14 @@ const write = (element, text) => {
 // Rounds down, so nothing looks affordable before it is: 999.9 is "999" and 12,390 is "12.3K".
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: 3, roundingMode: "floor" })
 const format = (number) => (number < 1000 ? String(Math.floor(number)) : compact.format(number))
-// Small rates keep two decimals, so that one more meetinghouse shows.
-const formatRate = (rate) => (rate < 100 ? String(Number(rate.toFixed(rate < 10 ? 2 : 1))) : format(rate))
+// Small rates keep two decimals, so that one more meetinghouse shows, and slow ones are by the minute or hour: 0.0044 a
+// second is "+15.8/hr".
+const formatRate = (perSecond) => {
+  if (perSecond === 0) return ""
+  const [rate, unit] =
+    perSecond >= 0.1 ? [perSecond, "s"] : perSecond >= 0.01 ? [perSecond * 60, "min"] : [perSecond * 3600, "hr"]
+  return `+${rate < 100 ? Number(rate.toFixed(rate < 10 ? 2 : 1)) : format(rate)}/${unit}`
+}
 
 const waitText = (seconds) => {
   if (seconds === Infinity) return "Not yet"
