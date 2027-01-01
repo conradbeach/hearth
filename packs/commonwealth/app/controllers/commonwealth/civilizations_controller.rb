@@ -7,6 +7,7 @@ class Commonwealth::CivilizationsController < ApplicationController
   def show
     @gains = @civilization.welcome_back
     @amounts = @civilization.amounts
+    @stages = @civilization.reveal_stages
   end
 
   def new

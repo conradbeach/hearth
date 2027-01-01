@@ -1,7 +1,7 @@
 <%= render "commonwealth/shared/game" do %>
   <section class="cw-scene">
-    <%# The last stage stays underneath, so a new one fades in over it. %>
-    <% [@civilization.stage - 1, @civilization.stage].select(&:positive?).each do |stage| %>
+    <%# A new stage fades in over the last one. %>
+    <% @stages.each do |stage| %>
       <%= image_tag "commonwealth/scene-#{stage}.webp", alt: "", id: "scene-#{stage}", width: 1200, height: 800 %>
     <% end %>
     <div class="cw-scene-title">
