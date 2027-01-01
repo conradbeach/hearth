@@ -21,6 +21,7 @@ proxy:
   hosts:
     - <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     - <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
+    - <%= KAMAL_CREDENTIALS.dig(:hosts, :commonwealth) %>
   run:
     http_port: 8380
     https_port: 8743
@@ -39,6 +40,7 @@ env:
     SOLID_QUEUE_IN_PUMA: true
     REMINDERS_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     FOOD_STORAGE_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
+    COMMONWEALTH_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :commonwealth) %>
     VAULT_PATH: /vault
     VAULT_NAME: "<%= KAMAL_CREDENTIALS.dig(:obsidian, :vault_name) %>"
 
@@ -78,12 +80,12 @@ accessories:
       - "obsidian_reminders_vault:/vault"
       - "obsidian_reminders_obsidian_home:/home/node"
 
-<% { reminders: "obsidian_reminders", food_storage: "food_storage_inventory" }.each do |app, old_service| %>
+<% { reminders: "obsidian_reminders", food_storage: "food_storage_inventory", commonwealth: "commonwealth" }.each do |app, volume| %>
   # A Tailscale node of the app's own gives it a separate *.ts.net name and
   # HTTPS certificate, so each app is its own origin (cookies, service worker,
   # notification permission). Host networking lets it reach kamal-proxy on
-  # localhost. Its state volume is the one the app had before it moved into
-  # Hearth, so the node keeps its name and the installed PWAs keep working.
+  # localhost. Its state volume keeps the node's name. Reminders' and Food
+  # Storage's are the ones they had before they moved into Hearth.
   tailscale_<%= app %>:
     image: tailscale/tailscale:v1.106.6
     host: <%= KAMAL_CREDENTIALS.dig(:deploy, :server) %>
@@ -102,7 +104,7 @@ accessories:
     files:
       - config/tailscale/<%= app %>.json:/config/serve.json
     volumes:
-      - "<%= old_service %>_tailscale:/var/lib/tailscale"
+      - "<%= volume %>_tailscale:/var/lib/tailscale"
 <% end %>
 
 <% if KAMAL_CREDENTIALS.litestream %>

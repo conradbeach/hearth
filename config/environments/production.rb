@@ -66,7 +66,7 @@ Rails.application.configure do
   # Funnel puts Reminders on the internet, and Tailscale passes on whatever Host a client sends, so a request through
   # Funnel can name any app's host. Only requests from the tailnet carry Tailscale's identity headers (Tailscale strips
   # any a client sends), so these apps answer only requests that have them.
-  config.x.tailnet_only_apps = [:food_storage]
+  config.x.tailnet_only_apps = [:food_storage, :commonwealth]
 
   # Answers only the apps' own hosts, and the proxy's health check on any.
   config.hosts = config.x.app_hosts.values

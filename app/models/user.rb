@@ -4,6 +4,7 @@ class User < ApplicationRecord
   has_many :push_subscriptions, dependent: :destroy
 
   include Remindable
+  include Governing
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

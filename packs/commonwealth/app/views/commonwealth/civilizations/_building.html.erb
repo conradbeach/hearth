@@ -1,0 +1,18 @@
+<article class="cw-card cw-item" id="<%= building.key %>">
+  <%= image_tag "commonwealth/#{building.key}.webp", alt: "", width: 72, height: 72 %>
+  <div class="cw-item-body">
+    <header>
+      <h2><%= building.name %></h2>
+      <strong class="cw-count" data-growth-target="amount" data-key="<%= building.key %>"></strong>
+    </header>
+    <p><%= building.description %></p>
+    <%= render "commonwealth/shared/cost", cost: building.cost %>
+  </div>
+  <%= form_with url: constructions_path, class: "cw-build", data: { growth_target: "build", cost: building.cost.to_json } do |form| %>
+    <%= form.hidden_field :building, value: building.key, id: nil %>
+    <% { one: "Build one", quarter: "Build a quarter", all: "Build all you can" }.each do |portion, label| %>
+      <%= form.button name: :portion, value: portion, class: "cw-button", "aria-label": "#{label}: #{building.name}" do %>+1<% end %>
+    <% end %>
+    <span class="cw-wait" role="status"></span>
+  <% end %>
+</article>

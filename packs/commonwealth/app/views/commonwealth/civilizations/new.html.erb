@@ -1,0 +1,27 @@
+<%= image_tag "commonwealth/scene-1.webp", alt: "Log cabins beside a wooded river mouth", class: "cw-scene-image" %>
+
+<div class="cw-founding">
+  <p class="cw-year">1607</p>
+  <h1>Found a commonwealth</h1>
+  <p>
+    You'll start with a handful of settlers and a little food. Farms feed villages, villages become towns, and it all
+    keeps growing while you're away.
+  </p>
+
+  <section class="cw-charter">
+    <h2>Your charter</h2>
+    <ul>
+      <li>Everyone here is free, and paid for their work.</li>
+      <li>Land is settled only by agreement with the Native nations whose home it is, and every agreement is kept.</li>
+      <li>Nothing is bought, sold or grown by the labor of enslaved people.</li>
+    </ul>
+    <p>The real colonies had no such charter. The Chronicle will tell you what happened there.</p>
+  </section>
+
+  <%= form_with model: @civilization, url: civilization_path, method: :post do |form| %>
+    <%= form.label :name, "What will you call it?" %>
+    <%= form.text_field :name, required: true, autocomplete: "off", placeholder: "New Haven" %>
+    <% @civilization.errors.full_messages.each do |message| %><p class="cw-alert" role="alert"><%= message %></p><% end %>
+    <%= form.submit "Begin", class: "cw-button cw-button-primary" %>
+  <% end %>
+</div>

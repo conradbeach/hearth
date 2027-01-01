@@ -147,9 +147,9 @@ RSpec:
         - ends
         - finishes
 
-# App.all is the list of Hearth's apps, not a query.
+# App.all is the list of Hearth's apps, and Commonwealth's catalog is read from files. Neither is a query.
 Rails/FindEach:
-  Exclude: ['config/routes.rb']
+  Exclude: ['config/routes.rb', 'packs/commonwealth/spec/models/commonwealth/catalog_spec.rb']
 
 Rails/SkipsModelValidations:
   Exclude: ['db/migrate/**/*']

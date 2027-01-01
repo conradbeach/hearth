@@ -7,6 +7,7 @@ hostname of its own, so on a phone each one installs as its own home-screen app:
 | --- | --- | --- | --- |
 | [Reminders](packs/reminders/README.md) | `packs/reminders` | `reminders.*.ts.net` | the internet, through Tailscale Funnel |
 | [Food Storage](packs/food_storage/README.md) | `packs/food_storage` | `food-storage.*.ts.net` | the tailnet only |
+| [Commonwealth](packs/commonwealth/README.md) | `packs/commonwealth` | `commonwealth.*.ts.net` | the tailnet only |
 
 One app means one set of dependencies to keep up to date and one deploy.
 
@@ -79,8 +80,8 @@ npm install               # Playwright, for system specs
 npx playwright install chromium
 ```
 
-Each app is at its host on port 3000: http://reminders.localhost:3000 and
-http://food-storage.localhost:3000. Create a user in `bin/rails console`:
+Each app is at its host on port 3000: http://reminders.localhost:3000,
+http://food-storage.localhost:3000, and http://commonwealth.localhost:3000. Create a user in `bin/rails console`:
 
 ```ruby
 User.create!(email_address: "me@example.com", password: "a long password")
@@ -133,6 +134,7 @@ deploy:
 hosts:            # each app's Tailscale HTTPS name; its first part names the app's Tailscale node
   reminders: reminders.example.ts.net
   food_storage: food-storage.example.ts.net
+  commonwealth: commonwealth.example.ts.net
 obsidian:
   vault_name: My Vault                     # the vault's name in Obsidian, for links that open a note
 tailscale:
@@ -165,8 +167,8 @@ is only reachable over Tailscale:
   way. Funnel needs the `funnel` node attribute for the `reminders` machine in
   the tailnet policy file. Tailscale reads a serve config when the accessory
   boots, so after changing one run `bin/kamal accessory reboot tailscale_<app>`.
-- The tailscale accessories' state volumes, and the Obsidian vault's, are the
-  ones Reminders and Food Storage had as separate apps, so the nodes kept their
+- Reminders' and Food Storage's tailscale state volumes, and the Obsidian
+  vault's, are the ones they had as separate apps, so the nodes kept their
   names and the vault its sync setup.
 - kamal-proxy listens on `127.0.0.1:8380` and routes by host name. It's shared
   by every Kamal app on the server; keep their proxy settings in sync.
@@ -246,6 +248,7 @@ database (`config/litestream/start.sh`). On the replacement server:
    bin/kamal deploy
    bin/kamal accessory boot tailscale_reminders
    bin/kamal accessory boot tailscale_food_storage
+   bin/kamal accessory boot tailscale_commonwealth
    bin/kamal accessory boot obsidian
    ```
 

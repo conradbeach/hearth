@@ -1,0 +1,50 @@
+<%= render "commonwealth/shared/game" do %>
+  <section class="cw-scene">
+    <%# The last stage stays underneath, so a new one fades in over it. %>
+    <% [@civilization.stage - 1, @civilization.stage].select(&:positive?).each do |stage| %>
+      <%= image_tag "commonwealth/scene-#{stage}.webp", alt: "", id: "scene-#{stage}", width: 1200, height: 800 %>
+    <% end %>
+    <div class="cw-scene-title">
+      <h1><%= @civilization.name %></h1>
+      <p class="cw-year"><%= @civilization.year %></p>
+    </div>
+  </section>
+
+  <% if @gains.any? %>
+    <section class="cw-card cw-welcome" id="welcome-back">
+      <h2>While you were away</h2>
+      <ul>
+        <% @gains.each do |key, gained| %>
+          <li>
+            <%= image_tag "commonwealth/#{key}.webp", alt: "", width: 28, height: 28 %>
+            <span>+<%= growing_number gained %> <%= label_for(key) %></span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if @civilization.era_complete? %>
+    <section class="cw-card cw-welcome" id="era-complete">
+      <h2>The Colonial era is complete</h2>
+      <p>
+        <%= @civilization.name %> has declared its independence. The next era hasn't been built yet. Until it is,
+        everything here keeps growing.
+      </p>
+    </section>
+  <% end %>
+
+  <section class="cw-list">
+    <% unlocked, locked = Commonwealth::Building.all.partition { it.unlocked?(@amounts) } %>
+    <% unlocked.each do |building| %>
+      <%= render "commonwealth/civilizations/building", building: %>
+    <% end %>
+    <% if (building = locked.first) %>
+      <article class="cw-card cw-locked" id="next-building" data-growth-target="unlock"
+               data-cost="<%= building.unlocked_by.to_json %>">
+        <h2>Next: <%= building.name %></h2>
+        <p>Needs <%= building.unlocked_by.map { |key, needed| "#{needed} #{label_for(key)}" }.to_sentence %>.</p>
+      </article>
+    <% end %>
+  </section>
+<% end %>
