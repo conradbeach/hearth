@@ -3,7 +3,10 @@
   <div class="cw-item-body">
     <header>
       <h2><%= building.name %></h2>
-      <strong class="cw-count" data-growth-target="amount" data-key="<%= building.key %>"></strong>
+      <div class="cw-tally">
+        <small data-growth-target="rate" data-key="<%= building.key %>"></small>
+        <strong class="cw-count" data-growth-target="amount" data-key="<%= building.key %>"></strong>
+      </div>
     </header>
     <p><%= building.description %></p>
     <%= render "commonwealth/shared/cost", cost: building.cost %>
