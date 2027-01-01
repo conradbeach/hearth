@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_182300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_190000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -47,6 +47,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_182300) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "commonwealth_civilizations", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "name", null: false
+    t.json "quantities", null: false
+    t.json "discoveries", default: [], null: false
+    t.datetime "quantities_at", null: false
+    t.datetime "seen_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_commonwealth_civilizations_on_user_id", unique: true
   end
 
   create_table "food_storage_categories", force: :cascade do |t|
@@ -191,6 +203,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_182300) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "commonwealth_civilizations", "users"
   add_foreign_key "food_storage_foods", "food_storage_categories", column: "category_id"
   add_foreign_key "food_storage_items", "food_storage_foods", column: "food_id"
   add_foreign_key "push_deliveries", "push_subscriptions", on_delete: :cascade

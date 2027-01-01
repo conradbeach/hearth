@@ -40,6 +40,19 @@ RSpec.describe "App hosts" do
     end
   end
 
+  context "when signed in on Commonwealth's host" do
+    before do
+      host! "commonwealth.localhost"
+      sign_in
+    end
+
+    it "sends the root to founding a civilization" do
+      get "/"
+
+      expect(response).to redirect_to("/civilization/new")
+    end
+  end
+
   context "when Food Storage answers only the tailnet" do
     before do
       allow(Rails.configuration.x).to receive(:tailnet_only_apps).and_return([:food_storage])

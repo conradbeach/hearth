@@ -1,0 +1,37 @@
+<%= render "commonwealth/shared/game" do %>
+  <header class="cw-heading">
+    <h1>Discover</h1>
+    <p>Knowledge from your schoolhouses opens each of these.</p>
+  </header>
+
+  <% if flash[:discovered] && (technology = Commonwealth::Technology.find(flash[:discovered])) %>
+    <section class="cw-card cw-welcome" id="discovered" role="status">
+      <%= image_tag "commonwealth/#{technology.key}.webp", alt: "", width: 120, height: 120 %>
+      <p class="cw-year"><%= technology.year %></p>
+      <h2><%= technology.name %></h2>
+      <p><strong><%= technology.effect %></strong></p>
+      <p><%= technology.history %></p>
+    </section>
+  <% end %>
+
+  <section class="cw-list">
+    <% @civilization.available_technologies.each do |technology| %>
+      <article class="cw-card cw-item" id="<%= technology.key %>">
+        <%= image_tag "commonwealth/#{technology.key}.webp", alt: "", width: 72, height: 72 %>
+        <div class="cw-item-body">
+          <header><h2><%= technology.name %></h2></header>
+          <p><%= technology.effect %></p>
+          <%= render "commonwealth/shared/cost", cost: technology.cost %>
+        </div>
+        <%= form_with url: discoveries_path, class: "cw-build", data: { growth_target: "discover", cost: technology.cost.to_json } do |form| %>
+          <%= form.hidden_field :technology, value: technology.key, id: nil %>
+          <%= form.button "Discover", class: "cw-button cw-button-primary", "aria-label": "Discover #{technology.name}" %>
+          <span class="cw-wait" role="status"></span>
+        <% end %>
+      </article>
+    <% end %>
+    <% if @civilization.era_complete? %>
+      <p class="cw-card">You've discovered everything in the Colonial era. The next one hasn't been built yet.</p>
+    <% end %>
+  </section>
+<% end %>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Commonwealth" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#1f3a44">
+    <%# A page from Turbo's cache would count up from amounts that are out of date. %>
+    <meta name="turbo-cache-control" content="no-cache">
+    <%= render "commonwealth/pwa/head" %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "commonwealth", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="commonwealth">
+    <%= yield(:game).presence || tag.main(yield, class: "cw-page") %>
+  </body>
+</html>

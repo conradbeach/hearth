@@ -1,0 +1,29 @@
+<%# Every page of a civilization: what it has, counting up, the page's own content, and the tabs. %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+<% content_for :game do %>
+  <div data-controller="growth" data-growth-state-value="<%= growth_state(@civilization).to_json %>">
+    <header class="cw-resources">
+      <% Commonwealth::Civilization::RESOURCES.each do |resource| %>
+        <div class="cw-resource" id="resource-<%= resource %>">
+          <%= image_tag "commonwealth/#{resource}.webp", alt: "", width: 32, height: 32 %>
+          <div>
+            <span class="cw-label"><%= resource.to_s.humanize %></span>
+            <strong data-growth-target="amount" data-key="<%= resource %>"></strong>
+            <small data-growth-target="rate" data-key="<%= resource %>"></small>
+          </div>
+        </div>
+      <% end %>
+    </header>
+
+    <main class="cw-page">
+      <% if alert %><p class="cw-alert" role="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+
+    <nav class="cw-tabs" aria-label="Main">
+      <%= tab "Build", commonwealth_root_path, "farm" %>
+      <%= tab "Discover", technologies_path, "knowledge", costs: @civilization.available_technologies.map(&:cost) %>
+      <%= tab "Chronicle", chronicle_path, "declaration" %>
+    </nav>
+  </div>
+<% end %>

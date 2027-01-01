@@ -1,0 +1,19 @@
+<%= render "commonwealth/shared/game" do %>
+  <header class="cw-heading">
+    <h1>Chronicle</h1>
+    <p>
+      What you've discovered, and what really happened in the colonies. Your commonwealth keeps its charter. The real ones
+      took land by force and grew rich on slavery.
+    </p>
+  </header>
+
+  <ol class="cw-chronicle">
+    <% @entries.each do |entry| %>
+      <li class="<%= "cw-discovery" if entry.is_a?(Commonwealth::Technology) %>">
+        <p class="cw-year"><%= entry.year %></p>
+        <h2><%= entry.name %></h2>
+        <p><%= entry.history %></p>
+      </li>
+    <% end %>
+  </ol>
+<% end %>
