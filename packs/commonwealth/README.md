@@ -15,17 +15,17 @@ one civilization.
   and the plan is for seven eras to take three to four weeks.
 - **The Chronicle** tells what has been discovered and what really happened in the colonies by that year.
 
-## The charter
+## The Chronicle's tone
 
-The hard history is part of the game, slavery and what was done to Native people included, and it is never something a
-player does or gains from. Tell it as plain fact, alongside the rest of the era: no commentary, no moral at the end, and
-no comparing the player's commonwealth with the real colonies. The game shouldn't feel like it has an agenda. So:
+The Chronicle is a broad history of the era: government, learning, faith, invention, daily life, and conflict. Slavery and
+what happened to Native people are part of it, and aren't its focus. A few of the most significant events tell them, and
+other entries don't work them in.
 
-- Nothing that came from mistreating people is a building, resource, or technology (no tobacco or sugar, for example).
-- An event in the Chronicle never changes the game.
-- Where a technology's real history involved unfree labor or stolen knowledge, its text says so.
-
-Check every historical claim against a source before adding it.
+- State what happened as plain fact and leave the reader to interpret it: no commentary, no moral at the end, and no
+  comparing the player's commonwealth with the real colonies.
+- The player never does or gains from mistreating people, so nothing that depended on it is a building, resource, or
+  technology (no tobacco or sugar, for example), and events never change the game.
+- Check every claim against a source before adding it.
 
 ## How it works
 
