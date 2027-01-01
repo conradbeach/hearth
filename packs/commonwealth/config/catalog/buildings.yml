@@ -32,8 +32,8 @@
   name: Meetinghouse
   description: Draws settlers who want to worship freely.
   produces: settlers
-  per_second: 0.001
-  cost: { settlers: 120, food: 20000, timber: 30000 }
+  per_second: 0.01
+  cost: { settlers: 150, food: 250000, timber: 100000 }
   unlocked_by: { village: 2 }
 - key: shipyard
   name: Shipyard
