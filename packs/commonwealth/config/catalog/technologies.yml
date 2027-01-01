@@ -1,5 +1,5 @@
 # The era's technologies, in the order they can be discovered. The last one completes the era. `multiplies` names
-# buildings, or settlers for how fast they arrive. Check every claim in `history` against a source before adding it.
+# buildings, or settlers for how fast they arrive, including the ones meetinghouses draw. Check every claim in `history` against a source before adding it.
 - key: three_sisters
   name: Three Sisters planting
   year: 1621

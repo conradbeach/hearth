@@ -125,8 +125,13 @@ class Commonwealth::Civilization < ApplicationRecord
 
   def producers
     Commonwealth::Building.all.group_by(&:produces).transform_values do |buildings|
-      buildings.to_h { [it.key, it.per_second * multiplier(it.key)] }
+      buildings.to_h { [it.key, it.per_second * multiplier(it.key) * arrivals_multiplier(it)] }
     end
+  end
+
+  # Technologies that bring settlers faster speed up the buildings that draw them too.
+  def arrivals_multiplier(building)
+    building.produces == :settlers ? multiplier(:settlers) : 1
   end
 
   def multiplier(key)
