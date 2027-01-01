@@ -156,7 +156,8 @@ RSpec.describe Commonwealth::Civilization do
       civilization = create(:civilization, discoveries: ["three_sisters"])
 
       expect(civilization.chronicle.map(&:name)).to eq(
-        ["Three Sisters planting", "Plymouth", "The first Africans in Virginia", "The Great Dying", "Jamestown"],
+        ["The harvest feast", "Three Sisters planting", "Plymouth", "The first Africans in Virginia",
+         "The first assembly", "Jamestown"],
       )
     end
   end
