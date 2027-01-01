@@ -102,8 +102,8 @@ RSpec.describe Commonwealth::Civilization do
     it "draw settlers, and faster with each technology that brings them" do
       civilization = create(:civilization, quantities: { settlers: 0, meetinghouse: 100 }, discoveries: ["post_road"])
 
-      # Each draws one every 1,000 seconds, on top of the one that arrives every 10, and the post road doubles both.
-      expect(civilization.amounts(at: 100.seconds.from_now)[:settlers]).to be_within(0.001).of(40)
+      # Each draws one every 100 seconds, on top of the one that arrives every 10, and the post road doubles both.
+      expect(civilization.amounts(at: 100.seconds.from_now)[:settlers]).to be_within(0.001).of(220)
     end
   end
 

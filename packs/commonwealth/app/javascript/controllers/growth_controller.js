@@ -120,7 +120,8 @@ const write = (element, text) => {
 // Rounds down, so nothing looks affordable before it is: 999.9 is "999" and 12,390 is "12.3K".
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: 3, roundingMode: "floor" })
 const format = (number) => (number < 1000 ? String(Math.floor(number)) : compact.format(number))
-const formatRate = (rate) => (rate < 100 ? String(Number(rate.toFixed(1))) : format(rate))
+// Small rates keep two decimals, so that one more meetinghouse shows.
+const formatRate = (rate) => (rate < 100 ? String(Number(rate.toFixed(rate < 10 ? 2 : 1))) : format(rate))
 
 const waitText = (seconds) => {
   if (seconds === Infinity) return "Not yet"

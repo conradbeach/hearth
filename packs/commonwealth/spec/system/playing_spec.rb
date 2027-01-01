@@ -30,6 +30,12 @@ RSpec.describe "Playing Commonwealth" do
     expect(page).to have_css("#farm .cw-count", exact_text: "11")
   end
 
+  it "shows that a single meetinghouse brings settlers faster" do
+    sign_in_as create(:civilization, quantities: { meetinghouse: 1 }).user
+
+    expect(page).to have_css("#resource-settlers small", text: "+0.11/s")
+  end
+
   it "discovers a technology and tells its history" do
     sign_in_as create(:civilization, quantities: { knowledge: 50, food: 500 }).user
 
