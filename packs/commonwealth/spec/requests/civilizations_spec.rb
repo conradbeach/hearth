@@ -43,6 +43,19 @@ RSpec.describe "Civilizations" do
   end
 
   describe "GET /" do
+    context "when the settlement has grown since it was last seen" do
+      it "shows the new scene over the old one, and only the new one from then on" do
+        sign_in create(:civilization, quantities: { village: 1 }).user
+
+        get commonwealth_root_path
+        expect(response.body).to include('id="scene-1"', 'id="scene-2"')
+
+        get commonwealth_root_path
+        expect(response.body).to include('id="scene-2"')
+        expect(response.body).to_not include('id="scene-1"')
+      end
+    end
+
     it "shows what was added while the user was away" do
       freeze_time
       civilization = create(:civilization, quantities: { food: 0, farm: 1 })

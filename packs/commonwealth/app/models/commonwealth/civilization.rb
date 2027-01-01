@@ -1,12 +1,12 @@
 # A user's civilization: what it had at its last change and what it has discovered. What it has now is worked out from
 # those (see Commonwealth::Growth), so nothing runs while nobody's playing.
 class Commonwealth::Civilization < ApplicationRecord
+  include Visiting
+
   RESOURCES = [:settlers, :food, :timber, :knowledge].freeze
   STARTING = { settlers: 20, food: 100 }.freeze
   SETTLERS_PER_SECOND = 0.1
   FOUNDED_YEAR = 1607
-  # Time away shorter than this isn't worth a summary.
-  AWAY_AFTER = 5.minutes
 
   belongs_to :user
 
@@ -81,19 +81,6 @@ class Commonwealth::Civilization < ApplicationRecord
     return 3 if towns >= 1
 
     villages >= 1 ? 2 : 1
-  end
-
-  # What has been added since the civilization was last seen, or nothing if that was only a moment ago. Seeing it
-  # starts the next absence.
-  def welcome_back
-    now = Time.current
-    away_since = seen_at
-    update!(seen_at: now)
-    return {} if now - away_since < AWAY_AFTER
-
-    before = amounts(at: away_since)
-    amounts(at: now).to_h { |key, amount| [key, amount.floor - before[key].floor] }
-      .select { |_, gained| gained.positive? }
   end
 
   private
