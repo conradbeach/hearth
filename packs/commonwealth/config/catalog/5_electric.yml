@@ -1,0 +1,194 @@
+key: electric
+name: Electric Age
+material: copper
+opening: >-
+  Copper wire carries power to every street. People take to the road, the air and the airwaves.
+
+buildings:
+  - key: copper_mine
+    name: Copper mine
+    description: Digs copper.
+    produces: copper
+    per_second: 64
+    cost: { settlers: 25000, food: 4_500_000, steel: 800000 }
+    unlocked_by: {}
+  - key: laboratory
+    name: Laboratory
+    description: Makes discoveries that spread knowledge.
+    produces: knowledge
+    per_second: 1250
+    cost: { settlers: 60000, copper: 300000 }
+    unlocked_by: { copper_mine: 10 }
+  - key: power_station
+    name: Power station
+    description: Powers new copper mines.
+    produces: copper_mine
+    per_second: 0.0033333333
+    cost: { settlers: 500000, copper: 3_000_000 }
+    unlocked_by: { copper_mine: 25 }
+  - key: hospital
+    name: Hospital
+    description: Keeps people well, so settlers increase. Each costs more than the last.
+    produces: settlers
+    per_second: 0.781
+    cost: { settlers: 250000, food: 220_000_000, copper: 1_300_000 }
+    price_growth: 1.08
+    unlocked_by: { copper_mine: 50 }
+  - key: tractor_works
+    name: Tractor works
+    description: Builds tractors that raise more food.
+    produces: food
+    per_second: 650000
+    cost: { settlers: 120000, copper: 3_000_000 }
+    unlocked_by: { power_station: 3 }
+
+technologies:
+  - key: niagara_power
+    name: Niagara power
+    year: 1896
+    effect: Copper mines dig twice as much copper.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { copper_mine: 2 }
+    history: >-
+      Generators at Niagara Falls began sending electricity to Buffalo, more than twenty miles away. It put
+      long-distance alternating current to work for a whole city, and factories no longer had to stand beside a
+      river.
+  - key: airplane
+    name: Airplane
+    year: 1903
+    effect: Laboratories spread twice as much knowledge.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { laboratory: 2 }
+    history: >-
+      Orville Wright flew for 12 seconds and 120 feet at Kitty Hawk, North Carolina, on December 17. He and his
+      brother Wilbur ran a bicycle shop in Ohio, and had tested their wing shapes in a homemade wind tunnel. Their
+      longest flight that day lasted 59 seconds.
+  - key: clean_water
+    name: Clean drinking water
+    year: 1908
+    effect: Settlers increase twice as fast.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      Jersey City, New Jersey, became the first American city to disinfect its water with chlorine all the time.
+      Other cities followed, and typhoid all but disappeared from them within a few decades.
+  - key: assembly_line
+    name: Moving assembly line
+    year: 1913
+    effect: Power stations open mines twice as fast.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { power_station: 2 }
+    history: >-
+      Henry Ford's plant in Highland Park, Michigan, moved each car past workers who each did one job. The time to
+      put together a Model T fell from about twelve hours to about an hour and a half, and its price kept falling.
+  - key: radio
+    name: Radio broadcasting
+    year: 1920
+    effect: Tractor works raise twice as much food.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { tractor_works: 2 }
+    history: >-
+      Station KDKA in Pittsburgh broadcast the results of the presidential election on November 2. By the end of
+      the decade about four in ten homes had a radio.
+  - key: television
+    name: Electronic television
+    year: 1927
+    effect: Laboratories spread twice as much knowledge, and mines dig twice as much copper.
+    cost: { knowledge: 1, copper: 1 }
+    multiplies: { laboratory: 2, copper_mine: 2 }
+    history: >-
+      Philo Farnsworth, who was 21, sent a picture of a single straight line to a screen in the next room of his
+      San Francisco laboratory. He said the idea had come to him as a teenager, while plowing a field in rows.
+  - key: hoover_dam
+    name: Hoover Dam
+    year: 1935
+    effect: Completes the Electric Age.
+    cost: { knowledge: 1, copper: 1 }
+    history: >-
+      Thousands of workers built the dam across the Colorado River in less than five years, two years ahead of
+      schedule. At 726 feet, it was the tallest in the world. Its concrete was cooled with pipes of chilled water,
+      or it would have taken more than a century to set.
+
+events:
+  - year: 1896
+    name: Plessy v. Ferguson
+    history: >-
+      Homer Plessy was arrested for sitting in a whites-only railroad car in Louisiana. The Supreme Court ruled
+      against him, and segregation by law stood for another 58 years.
+  - year: 1899
+    name: Maple Leaf Rag
+    history: >-
+      Scott Joplin published the piano piece that made ragtime a national craze. Ragtime was one of the roots of
+      jazz.
+  - year: 1900
+    name: The Wizard of Oz
+    history: >-
+      L. Frank Baum published The Wonderful Wizard of Oz, which he called a modernized fairy tale. The first
+      printing of 10,000 copies sold out almost at once.
+  - year: 1906
+    name: The San Francisco earthquake
+    history: >-
+      An earthquake struck before dawn on April 18, and fires burned for days afterward. About 3,000 people died
+      and more than half the city was left homeless. Most of it was rebuilt within a decade.
+  - year: 1906
+    name: Azusa Street
+    history: >-
+      William Seymour, a Black preacher whose parents had been enslaved, led a revival in a plain building in Los
+      Angeles. People of every race worshiped together there, and Pentecostal churches around the world trace
+      their start to it.
+  - year: 1909
+    name: The NAACP
+    history: >-
+      W. E. B. Du Bois, Ida B. Wells, Mary White Ovington and others founded the National Association for the
+      Advancement of Colored People to fight for equal rights.
+  - year: 1914
+    name: The Panama Canal
+    history: >-
+      The canal opened in August after ten years of American work, and cut thousands of miles from the sea voyage
+      between New York and San Francisco. Controlling the mosquitoes that carried yellow fever and malaria had
+      made it possible.
+  - year: 1917
+    name: The First World War
+    history: >-
+      The United States entered the war in April. About two million American soldiers went to France, and about
+      116,000 died, roughly half of them from disease. The fighting ended on November 11, 1918.
+  - year: 1918
+    name: The influenza pandemic
+    history: >-
+      A new influenza spread around the world. It killed at least 50 million people, about 675,000 of them in the
+      United States, many of them young adults.
+  - year: 1920
+    name: The Nineteenth Amendment
+    history: >-
+      Women won the right to vote nationwide. Tennessee was the last state needed. It was decided by one vote,
+      from Harry Burn, 24, who changed his mind after a letter from his mother.
+  - year: 1921
+    name: Tulsa
+    history: >-
+      A white mob burned Greenwood, a prosperous Black neighborhood of Tulsa, Oklahoma, over two days. As many as
+      300 people were killed and more than 1,000 homes were destroyed.
+  - year: 1925
+    name: The Hot Five
+    history: >-
+      Louis Armstrong began recording in Chicago with his own band, the Hot Five. The records, with his long
+      solos, are among the most admired in jazz.
+  - year: 1927
+    name: Across the Atlantic alone
+    history: >-
+      Charles Lindbergh flew from New York to Paris without stopping, in 33 and a half hours. Five years later
+      Amelia Earhart became the first woman to fly the Atlantic alone.
+  - year: 1929
+    name: The Great Depression
+    history: >-
+      The stock market crashed in October. Over the next few years thousands of banks failed, and by 1933 about
+      one worker in four had no job.
+  - year: 1931
+    name: The Empire State Building
+    history: >-
+      The tallest building in the world went up in 410 days, sometimes more than four floors in a week. It kept
+      the title for nearly forty years.
+  - year: 1935
+    name: Black Sunday
+    history: >-
+      After years of drought, a storm of blowing soil turned day to night across the southern plains on April 14.
+      Hundreds of thousands of people left the Dust Bowl, many of them for California.

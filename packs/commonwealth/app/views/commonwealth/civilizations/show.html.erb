@@ -6,7 +6,7 @@
     <% end %>
     <div class="cw-scene-title">
       <h1><%= @civilization.name %></h1>
-      <p class="cw-year"><%= @civilization.year %></p>
+      <p class="cw-year"><%= @civilization.year %> · <%= @civilization.era.name %></p>
     </div>
   </section>
 
@@ -24,27 +24,16 @@
     </section>
   <% end %>
 
-  <% if @civilization.era_complete? %>
-    <section class="cw-card cw-welcome" id="era-complete">
-      <h2>The Colonial era is complete</h2>
-      <p>
-        <%= @civilization.name %> has declared its independence. The next era hasn't been built yet. Until it is,
-        everything here keeps growing.
-      </p>
+  <% if @civilization.era_opening? %>
+    <section class="cw-card cw-welcome" id="era-opening">
+      <h2>The <%= @civilization.era.name %> begins</h2>
+      <p><%= @civilization.era.opening %></p>
     </section>
   <% end %>
 
-  <section class="cw-list">
-    <% unlocked, locked = Commonwealth::Building.all.partition { it.unlocked?(@amounts) } %>
-    <% unlocked.each do |building| %>
-      <%= render "commonwealth/civilizations/building", building: %>
-    <% end %>
-    <% if (building = locked.first) %>
-      <article class="cw-card cw-locked" id="next-building" data-growth-target="unlock"
-               data-cost="<%= building.unlocked_by.to_json %>">
-        <h2>Next: <%= building.name %></h2>
-        <p>Needs <%= building.unlocked_by.map { |key, needed| "#{needed} #{label_for(key)}" }.to_sentence %>.</p>
-      </article>
-    <% end %>
-  </section>
+  <%= render "commonwealth/successions/form" if @civilization.complete? %>
+
+  <% @civilization.eras.each do |era| %>
+    <%= render "commonwealth/civilizations/era", era: %>
+  <% end %>
 <% end %>

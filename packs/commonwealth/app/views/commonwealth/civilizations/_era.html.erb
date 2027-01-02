@@ -1,0 +1,25 @@
+<%# An era's buildings. Earlier eras also show their material, which has made way at the top for the current one. %>
+<section class="cw-era" id="era-<%= era.key %>">
+  <% if era != @civilization.era %>
+    <header class="cw-era-heading">
+      <h2><%= era.name %></h2>
+      <p>
+        <%= image_tag "commonwealth/#{era.material}.webp", alt: era.material.to_s.humanize, width: 28, height: 28 %>
+        <strong data-growth-target="amount" data-key="<%= era.material %>"></strong>
+        <small data-growth-target="rate" data-key="<%= era.material %>"></small>
+      </p>
+    </header>
+  <% end %>
+
+  <div class="cw-list">
+    <% unlocked, locked = era.buildings.partition { it.unlocked?(@amounts) } %>
+    <%= render partial: "commonwealth/civilizations/building", collection: unlocked %>
+    <% if (building = locked.first) %>
+      <article class="cw-card cw-locked" id="next-<%= era.key %>-building" data-growth-target="unlock"
+               data-cost="<%= building.unlocked_by.to_json %>">
+        <h2>Next: <%= building.name %></h2>
+        <p>Needs <%= building.unlocked_by.map { |key, needed| "#{needed} #{label_for(key)}" }.to_sentence %>.</p>
+      </article>
+    <% end %>
+  </div>
+</section>

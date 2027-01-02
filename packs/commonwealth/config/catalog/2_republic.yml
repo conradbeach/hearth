@@ -1,0 +1,185 @@
+key: republic
+name: Early Republic
+material: iron
+opening: >-
+  Independence is declared, and now a country has to be built. Iron makes its machines, and roads and canals tie it
+  together.
+
+buildings:
+  - key: furnace
+    name: Iron furnace
+    description: Smelts iron.
+    produces: iron
+    per_second: 1
+    cost: { settlers: 200, food: 20000, timber: 5000 }
+    unlocked_by: {}
+  - key: library
+    name: Library
+    description: Lends books that spread knowledge.
+    produces: knowledge
+    per_second: 10
+    cost: { settlers: 500, iron: 5000 }
+    unlocked_by: { furnace: 10 }
+  - key: machine_shop
+    name: Machine shop
+    description: Casts parts for new iron furnaces.
+    produces: furnace
+    per_second: 0.0033333333
+    cost: { settlers: 4000, iron: 50000 }
+    unlocked_by: { furnace: 25 }
+  - key: seaport
+    name: Seaport
+    description: Welcomes settlers from across the Atlantic. Each costs more than the last.
+    produces: settlers
+    per_second: 0.05
+    cost: { settlers: 2000, food: 1_000_000, iron: 20000 }
+    price_growth: 1.08
+    unlocked_by: { furnace: 50 }
+  - key: city
+    name: City
+    description: Founds new towns.
+    produces: town
+    per_second: 0.0005555556
+    cost: { settlers: 10000, food: 5_000_000, iron: 200000 }
+    unlocked_by: { machine_shop: 3 }
+
+technologies:
+  - key: flour_mill
+    name: Automatic flour mill
+    year: 1785
+    effect: Farms grow twice as much food.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { farm: 2 }
+    history: >-
+      Oliver Evans and his brothers opened a flour mill in Delaware, and over the next few years he made water
+      power do nearly everything: bucket elevators and screws carried the grain and flour between floors with
+      hardly a hand touching it. George Washington had Evans's system installed at his own mill.
+  - key: constitution
+    name: The Constitution
+    year: 1787
+    effect: A steadier government brings settlers twice as fast.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      Delegates met in Philadelphia from May to September to replace the Articles of Confederation. They designed
+      a government of three branches. Nine states had to ratify it, and New Hampshire became the ninth in June
+      1788.
+  - key: patent_office
+    name: Patent law
+    year: 1790
+    effect: Libraries spread twice as much knowledge.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { library: 2 }
+    history: >-
+      Congress gave inventors the sole right to their inventions for up to fourteen years. The first patent went
+      to Samuel Hopkins for a way of making potash, and was signed by George Washington.
+  - key: iron_plow
+    name: Cast-iron plow
+    year: 1797
+    effect: Iron furnaces smelt twice as much iron.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { furnace: 2 }
+    history: >-
+      Charles Newbold of New Jersey patented a plow cast in a single piece of iron. Many farmers feared the iron
+      would poison their soil, and it took later plows with replaceable parts to win them over.
+  - key: steamboat
+    name: Steamboat
+    year: 1807
+    effect: Machine shops open furnaces twice as fast.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { machine_shop: 2 }
+    history: >-
+      Robert Fulton's steamboat went up the Hudson from New York to Albany, about 150 miles, in 32 hours of
+      running time. Sailing sloops often took four days. It was soon carrying paying passengers on a schedule.
+  - key: national_road
+    name: National Road
+    year: 1811
+    effect: Cities found towns twice as fast, and libraries lend twice as much.
+    cost: { knowledge: 1, iron: 1 }
+    multiplies: { city: 2, library: 2 }
+    history: >-
+      Work began at Cumberland, Maryland, on the first major highway paid for by the federal government. It
+      reached Wheeling, on the Ohio River, in 1818.
+  - key: erie_canal
+    name: Erie Canal
+    year: 1825
+    effect: Completes the Early Republic.
+    cost: { knowledge: 1, iron: 1 }
+    history: >-
+      The canal ran 363 miles from Albany to Buffalo and joined the Great Lakes to the Atlantic. Governor DeWitt
+      Clinton rode the first boats from Buffalo and poured a keg of Lake Erie water into the Atlantic off New
+      York. Shipping costs fell by about nine tenths.
+
+events:
+  - year: 1776
+    name: Crossing the Delaware
+    history: >-
+      On Christmas night, George Washington took about 2,400 men across the icy Delaware River and surprised the
+      Hessian garrison at Trenton the next morning. The victory revived an army that had been close to breaking
+      up.
+  - year: 1777
+    name: Valley Forge
+    history: >-
+      Washington's army spent the winter in log huts at Valley Forge, Pennsylvania. Nearly 2,000 died, mostly of
+      disease. A Prussian officer, Baron von Steuben, drilled the rest into a disciplined army.
+  - year: 1781
+    name: Yorktown
+    history: >-
+      American and French troops surrounded the British army at Yorktown, Virginia, while a French fleet blocked
+      its escape by sea. General Cornwallis surrendered in October, and peace talks followed.
+  - year: 1786
+    name: Virginia Statute for Religious Freedom
+    history: >-
+      Virginia finished ending its official church. The law, written by Thomas Jefferson and carried through by
+      James Madison, said no one could be made to support or attend any church, or suffer for their beliefs.
+  - year: 1789
+    name: The first president
+    history: >-
+      George Washington took the oath of office on a balcony in New York City, then the capital. He had been
+      elected by every one of the electors.
+  - year: 1791
+    name: The Bill of Rights
+    history: >-
+      Ten amendments to the Constitution were ratified, protecting freedom of religion, speech, the press and
+      assembly, and the right to a jury trial, among others.
+  - year: 1793
+    name: The cotton gin
+    history: >-
+      Eli Whitney built a machine that cleaned cotton far faster than people could by hand. Cotton became the
+      country's biggest export, and slavery spread across the Deep South to grow it.
+  - year: 1794
+    name: Mother Bethel
+    history: >-
+      Richard Allen, who had bought his own freedom, founded Bethel Church in Philadelphia. In 1816 it joined with
+      others to form the African Methodist Episcopal Church, with Allen as its first bishop.
+  - year: 1801
+    name: Cane Ridge
+    history: >-
+      Thousands of people, perhaps 20,000, camped for days of preaching at Cane Ridge, Kentucky. It was one of the
+      largest gatherings of the revivals called the Second Great Awakening.
+  - year: 1803
+    name: The Louisiana Purchase
+    history: >-
+      The United States paid France 15 million dollars for its claim to about 828,000 square miles west of the
+      Mississippi, which roughly doubled the size of the country.
+  - year: 1804
+    name: Lewis and Clark
+    history: >-
+      Meriwether Lewis and William Clark set out from near St. Louis to find a way to the Pacific. They reached it
+      in November 1805. Sacagawea, a Shoshone woman, joined them that winter as an interpreter and carried her
+      baby to the Pacific and back.
+  - year: 1814
+    name: The Star-Spangled Banner
+    history: >-
+      Francis Scott Key watched the British bombard Fort McHenry in Baltimore through the night. Seeing the flag
+      still flying in the morning, he wrote the poem that became the national anthem in 1931.
+  - year: 1819
+    name: Rip Van Winkle
+    history: >-
+      Washington Irving published the story of a man who sleeps for twenty years and wakes to find he has missed
+      the Revolution. Irving was one of the first American writers to be widely read in Europe.
+  - year: 1821
+    name: The Cherokee syllabary
+    history: >-
+      Sequoyah, who couldn't read English, finished a writing system for the Cherokee language. Within a few years
+      thousands of Cherokee could read, and in 1828 they began printing their own newspaper.

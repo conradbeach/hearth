@@ -4,6 +4,7 @@ require "rails_helper"
 RSpec.describe Commonwealth, ".catalog" do
   let(:resources) { Commonwealth::Civilization::RESOURCES }
   let(:buildings) { Commonwealth::Building.all.map(&:key) }
+  let(:technologies) { Commonwealth::Technology.all.map(&:key) }
 
   it "has buildings that cost resources and produce a resource or building" do
     Commonwealth::Building.all.each do |building|
@@ -20,10 +21,25 @@ RSpec.describe Commonwealth, ".catalog" do
     end
   end
 
-  it "has an image for every resource, building and technology" do
-    images = Rails.root.join("packs/commonwealth/app/assets/images/commonwealth")
-    keys = resources + buildings + Commonwealth::Technology.all.map(&:key)
+  it "only asks for materials the civilization has reached" do
+    Commonwealth::Era.all.each_with_index do |era, index|
+      later = Commonwealth::Era.all.drop(index + 1).map(&:material)
+      costs = (era.buildings + era.technologies).flat_map { it.cost.keys }
 
-    expect(keys.reject { images.join("#{it}.webp").exist? }).to be_empty
+      expect(costs & later).to be_empty
+    end
+  end
+
+  it "has technologies in the order of their years" do
+    expect(Commonwealth::Technology.all.map(&:year)).to eq(Commonwealth::Technology.all.map(&:year).sort)
+  end
+
+  it "has an image for every resource, building, technology and stage" do
+    images = Rails.root.join("packs/commonwealth/app/assets/images/commonwealth")
+    last_stage = Commonwealth::Civilization.new(discoveries: technologies.map(&:to_s)).stage
+    names = resources + buildings + technologies + (1..last_stage).map { "scene-#{it}" }
+
+    expect(names.tally.select { |_, uses| uses > 1 }).to be_empty
+    expect(names.reject { images.join("#{it}.webp").exist? }).to be_empty
   end
 end

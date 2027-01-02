@@ -3,7 +3,7 @@
 <% content_for :game do %>
   <div data-controller="growth" data-growth-state-value="<%= growth_state(@civilization).to_json %>">
     <header class="cw-resources">
-      <% Commonwealth::Civilization::RESOURCES.each do |resource| %>
+      <% @civilization.era.resources.each do |resource| %>
         <div class="cw-resource" id="resource-<%= resource %>">
           <%= image_tag "commonwealth/#{resource}.webp", alt: "", width: 32, height: 32 %>
           <div>

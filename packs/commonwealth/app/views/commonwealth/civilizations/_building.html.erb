@@ -9,9 +9,9 @@
       </div>
     </header>
     <p><%= building.description %></p>
-    <%= render "commonwealth/shared/cost", cost: building.cost %>
+    <%= render "commonwealth/shared/cost", cost: building.price(@amounts) %>
   </div>
-  <%= form_with url: constructions_path, class: "cw-build", data: { growth_target: "build", cost: building.cost.to_json } do |form| %>
+  <%= form_with url: constructions_path, class: "cw-build", data: { growth_target: "build", cost: building.price(@amounts).to_json, price_growth: building.price_growth } do |form| %>
     <%= form.hidden_field :building, value: building.key, id: nil %>
     <% { one: "Build one", quarter: "Build a quarter", all: "Build all you can" }.each do |portion, label| %>
       <%= form.button name: :portion, value: portion, class: "cw-button", "aria-label": "#{label}: #{building.name}" do %>+1<% end %>

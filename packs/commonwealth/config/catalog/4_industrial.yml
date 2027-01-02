@@ -1,0 +1,186 @@
+key: industrial
+name: Industrial Age
+material: steel
+opening: >-
+  Steel goes up and up. Cities fill with newcomers, and the night fills with light.
+
+buildings:
+  - key: steel_mill
+    name: Steel mill
+    description: Makes steel.
+    produces: steel
+    per_second: 16
+    cost: { settlers: 5000, food: 700000, coal: 200000 }
+    unlocked_by: {}
+  - key: university
+    name: University
+    description: Runs laboratories that spread knowledge.
+    produces: knowledge
+    per_second: 250
+    cost: { settlers: 12000, steel: 80000 }
+    unlocked_by: { steel_mill: 10 }
+  - key: ore_dock
+    name: Ore dock
+    description: Ships ore for new steel mills.
+    produces: steel_mill
+    per_second: 0.0033333333
+    cost: { settlers: 100000, steel: 800000 }
+    unlocked_by: { steel_mill: 25 }
+  - key: immigration_station
+    name: Immigration station
+    description: Welcomes settlers from around the world. Each costs more than the last.
+    produces: settlers
+    per_second: 0.312
+    cost: { settlers: 50000, food: 35_000_000, steel: 300000 }
+    price_growth: 1.08
+    unlocked_by: { steel_mill: 50 }
+  - key: grain_elevator
+    name: Grain elevator
+    description: Stores and ships food from the prairies.
+    produces: food
+    per_second: 110000
+    cost: { settlers: 25000, steel: 800000 }
+    unlocked_by: { ore_dock: 3 }
+
+technologies:
+  - key: bessemer_steel
+    name: Bessemer steel
+    year: 1875
+    effect: Steel mills make twice as much steel.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { steel_mill: 2 }
+    history: >-
+      Andrew Carnegie's Edgar Thomson Works opened near Pittsburgh. It used the Bessemer process, which blows air
+      through molten iron to burn off impurities and makes tons of steel in minutes. Its first order was for 2,000
+      steel rails.
+  - key: telephone
+    name: Telephone
+    year: 1876
+    effect: Universities spread twice as much knowledge.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { university: 2 }
+    history: >-
+      Alexander Graham Bell spoke the first words over a telephone to his assistant in the next room: "Mr. Watson,
+      come here. I want to see you." Bell was a teacher of the deaf, and his work on sound grew out of it.
+  - key: refrigerator_car
+    name: Refrigerator car
+    year: 1878
+    effect: Grain elevators ship twice as much food.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { grain_elevator: 2 }
+    history: >-
+      Gustavus Swift hired an engineer, Andrew Chase, to design a railroad car cooled by ice packed at the top, so
+      that the cold air sank over the meat. Fresh meat could now be shipped across the country.
+  - key: electric_light
+    name: Electric light
+    year: 1879
+    effect: Ore dock crews work by lamplight and open mills twice as fast.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { ore_dock: 2 }
+    history: >-
+      Thomas Edison's laboratory in Menlo Park, New Jersey, made a carbon-filament bulb that burned for more than
+      half a day. Lewis Latimer, the son of parents who had escaped slavery, later patented a better way to make
+      the filaments.
+  - key: brooklyn_bridge
+    name: Brooklyn Bridge
+    year: 1883
+    effect: Settlers arrive twice as fast.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      It was the longest suspension bridge in the world, and the first major one with steel-wire cables. When the
+      chief engineer, Washington Roebling, fell ill, his wife, Emily, studied the engineering and carried the work
+      through with him. She was the first to ride across.
+  - key: skyscraper
+    name: Skyscraper
+    year: 1885
+    effect: Universities spread twice as much knowledge, and steel mills make twice as much steel.
+    cost: { knowledge: 1, steel: 1 }
+    multiplies: { university: 2, steel_mill: 2 }
+    history: >-
+      Chicago's ten-story Home Insurance Building was held up partly by a metal frame, which let its walls carry
+      less of the weight. It's often called the first skyscraper.
+  - key: worlds_fair
+    name: World's Columbian Exposition
+    year: 1893
+    effect: Completes the Industrial Age.
+    cost: { knowledge: 1, steel: 1 }
+    history: >-
+      Chicago's fair was lit by more than 100,000 electric lamps running on alternating current from George
+      Westinghouse, using Nikola Tesla's system. About 27 million tickets were sold. Visitors rode the first
+      Ferris wheel, 264 feet high.
+
+events:
+  - year: 1869
+    name: The Red Stockings
+    history: >-
+      The Cincinnati Red Stockings became the first openly all-professional baseball team, and went the whole
+      season without losing a game.
+  - year: 1870
+    name: The Fifteenth Amendment
+    history: >-
+      The Constitution now barred states from denying the vote because of race. Hiram Revels of Mississippi became
+      the first Black senator that year. Southern states later kept most Black citizens from voting by other means
+      until the 1960s.
+  - year: 1872
+    name: Yellowstone
+    history: >-
+      Congress made Yellowstone the first national park in the world, set aside "for the benefit and enjoyment of
+      the people."
+  - year: 1876
+    name: Little Bighorn
+    history: >-
+      Lakota, Cheyenne and Arapaho fighters defeated George Custer's Seventh Cavalry in Montana, after the
+      government ordered them off hunting lands it had promised them by treaty. Within a year most had been forced
+      onto reservations.
+  - year: 1876
+    name: Tom Sawyer
+    history: >-
+      Mark Twain published The Adventures of Tom Sawyer, drawn from his boyhood in Hannibal, Missouri. Its sequel,
+      Huckleberry Finn, followed in the 1880s.
+  - year: 1881
+    name: The American Red Cross
+    history: >-
+      Clara Barton, who had nursed soldiers on Civil War battlefields, founded the American Red Cross at the age
+      of 59 and led it for more than twenty years.
+  - year: 1881
+    name: Tuskegee
+    history: >-
+      Booker T. Washington opened a school in Tuskegee, Alabama, to train Black teachers. Its students made the
+      bricks and put up many of the buildings themselves. George Washington Carver joined it in 1896.
+  - year: 1882
+    name: The Chinese Exclusion Act
+    history: >-
+      Congress barred Chinese laborers from coming to the country. It was the first major law to shut out
+      immigrants by nationality, and wasn't repealed until 1943.
+  - year: 1886
+    name: The Statue of Liberty
+    history: >-
+      The people of France gave the statue, and Americans paid for its pedestal, many with gifts of less than a
+      dollar. Emma Lazarus's poem "The New Colossus" was added on a plaque in 1903.
+  - year: 1889
+    name: Hull House
+    history: >-
+      Jane Addams and Ellen Gates Starr moved into a house in a crowded Chicago neighborhood and opened it to
+      their neighbors. It grew to offer a kindergarten, classes and a public kitchen. Addams won the Nobel Peace
+      Prize in 1931.
+  - year: 1890
+    name: Wounded Knee
+    history: >-
+      Soldiers surrounded a camp of Lakota people at Wounded Knee Creek, South Dakota, and opened fire while
+      disarming them. Hundreds were killed, many of them women and children.
+  - year: 1891
+    name: Basketball
+    history: >-
+      James Naismith needed an indoor game for a restless gym class in Springfield, Massachusetts. He nailed up
+      two peach baskets and wrote thirteen rules.
+  - year: 1892
+    name: Ellis Island
+    history: >-
+      The immigration station in New York Harbor opened on January 1. Annie Moore, a teenager from Ireland, was
+      the first through the door. About 12 million people followed her by 1954.
+  - year: 1893
+    name: The Salt Lake Temple
+    history: >-
+      Latter-day Saints dedicated their temple in Salt Lake City after forty years of work. Its granite was hauled
+      from a canyon about twenty miles away, at first by ox team.
