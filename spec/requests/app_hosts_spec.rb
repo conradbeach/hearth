@@ -53,6 +53,19 @@ RSpec.describe "App hosts" do
     end
   end
 
+  context "when signed in on Virtues' host" do
+    before do
+      host! "virtues.localhost"
+      sign_in
+    end
+
+    it "sends the root to choosing virtues" do
+      get "/"
+
+      expect(response).to redirect_to("/virtues")
+    end
+  end
+
   context "when Food Storage answers only the tailnet" do
     before do
       allow(Rails.configuration.x).to receive(:tailnet_only_apps).and_return([:food_storage])

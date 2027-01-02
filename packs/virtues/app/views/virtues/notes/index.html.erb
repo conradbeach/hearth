@@ -1,0 +1,24 @@
+<h1 class="vt-title">Notes</h1>
+
+<% if @virtues.any? %>
+  <nav class="vt-filter" aria-label="Filter by virtue">
+    <%= link_to "All", notes_path, "aria-current": ("true" unless @virtue) %>
+    <% @virtues.each do |virtue| %>
+      <%= link_to virtue.name, notes_path(virtue_id: virtue), "aria-current": ("true" if virtue == @virtue) %>
+    <% end %>
+  </nav>
+<% else %>
+  <p class="vt-empty">Notes you write during check-ins are kept here.</p>
+<% end %>
+
+<% @days.each do |day, ratings| %>
+  <section class="vt-day">
+    <h2><%= day.strftime("%A, %B %-d, %Y") %></h2>
+    <% ratings.each do |rating| %>
+      <article>
+        <h3><%= rating.virtue.name %> <small><%= rating.label %></small></h3>
+        <%= simple_format h(rating.note) %>
+      </article>
+    <% end %>
+  </section>
+<% end %>

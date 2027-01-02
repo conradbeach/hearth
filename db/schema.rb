@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_210000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_160000) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -203,6 +203,27 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_210000) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "virtues_ratings", force: :cascade do |t|
+    t.integer "virtue_id", null: false
+    t.date "rated_on", null: false
+    t.integer "score"
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["virtue_id", "rated_on"], name: "index_virtues_ratings_on_virtue_id_and_rated_on", unique: true
+  end
+
+  create_table "virtues_virtues", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "name", null: false
+    t.string "question", null: false
+    t.integer "position", null: false
+    t.datetime "retired_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_virtues_virtues_on_user_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "commonwealth_civilizations", "users"
@@ -214,4 +235,6 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_210000) do
   add_foreign_key "reminder_completions", "users"
   add_foreign_key "reminder_settings", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "virtues_ratings", "virtues_virtues", column: "virtue_id"
+  add_foreign_key "virtues_virtues", "users"
 end

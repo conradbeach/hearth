@@ -11,3 +11,6 @@ production:
   notify_expiring_items:
     class: FoodStorage::ExpirationNotificationJob
     schedule: "0 8 * * 6 America/Denver" # Saturdays at 8am
+  remind_to_check_in:
+    class: Virtues::CheckInReminderJob
+    schedule: "20 20 * * * America/Denver" # every day at 8:20pm

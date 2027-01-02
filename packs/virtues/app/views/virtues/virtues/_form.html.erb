@@ -1,0 +1,16 @@
+<%# locals: (virtue:) %>
+<%= form_with model: virtue, class: "vt-form" do |form| %>
+  <% if virtue.errors.any? %>
+    <ul id="errors" class="vt-errors">
+      <% virtue.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+
+  <%= form.label :name %>
+  <%= form.text_field :name, class: "vt-input", required: true %>
+
+  <%= form.label :question, "Question to ask yourself each evening" %>
+  <%= form.textarea :question, class: "vt-input", required: true %>
+
+  <%= form.submit "Save", class: "vt-button" %>
+<% end %>
