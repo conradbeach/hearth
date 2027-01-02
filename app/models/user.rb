@@ -5,6 +5,7 @@ class User < ApplicationRecord
 
   include Remindable
   include Governing
+  include SelfExamining
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

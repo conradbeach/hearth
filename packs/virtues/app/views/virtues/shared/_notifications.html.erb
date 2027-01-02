@@ -1,0 +1,29 @@
+<%# locals: (id:, alert: false) %>
+<%# As an alert, only problems show: nothing appears while this device gets the reminder. %>
+<% if (vapid_public_key = Current.app.vapid&.dig(:public_key)) %>
+  <div id="<%= id %>" class="vt-notifications <%= "alert" if alert %>"
+    data-controller="push-notifications"
+    data-push-notifications-vapid-public-key-value="<%= vapid_public_key %>"
+    data-push-notifications-url-value="<%= push_subscription_path %>">
+    <p data-push-notifications-target="unsupported" hidden>
+      To be reminded on an iPhone, tap Share → Add to Home Screen, then open Virtues from the Home Screen.
+    </p>
+    <p data-push-notifications-target="denied" hidden>
+      Notifications are blocked for Virtues. Allow them in your browser or phone settings to be reminded.
+    </p>
+    <p data-push-notifications-target="disabled" hidden>
+      The 8:20 pm reminder is off on this device.
+      <button type="button" class="vt-link" data-action="push-notifications#enable">Turn on</button>
+    </p>
+    <p data-push-notifications-target="enabled" hidden>
+      <% unless alert %>
+        This device is reminded at 8:20 pm, unless you've already checked in.
+        <button type="button" class="vt-link" data-action="push-notifications#disable">Turn off</button>
+      <% end %>
+    </p>
+    <p data-push-notifications-target="failed" hidden>
+      The reminder couldn't be turned on for this device.
+      <button type="button" class="vt-link" data-action="push-notifications#enable">Try again</button>
+    </p>
+  </div>
+<% end %>

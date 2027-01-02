@@ -1,0 +1,35 @@
+<div class="vt-check-in" data-controller="new-evening" data-action="visibilitychange@document->new-evening#refresh">
+  <ol class="vt-progress" aria-label="Today's virtues">
+    <% @check_in.virtues.each do |virtue| %>
+      <li>
+        <%= link_to edit_virtue_rating_path(virtue), "aria-label": virtue.name,
+              "aria-current": ("step" if virtue == @virtue), class: ("rated" if @check_in.rated?(virtue)) do %>
+          <span></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+
+  <header>
+    <h1><%= @virtue.name %></h1>
+    <p><%= @virtue.question %></p>
+  </header>
+
+  <%= form_with url: virtue_rating_path(@virtue), method: :patch do |form| %>
+    <%= form.label :note, "Note (optional)" %>
+    <%= form.textarea :note, value: @rating.note, class: "vt-input" %>
+
+    <div class="vt-scale" role="group" aria-label="Your rating">
+      <% Virtues::Rating::LABELS.each do |score, label| %>
+        <%= form.button name: :score, value: score, class: "vt-score",
+              "aria-label": label, "aria-pressed": @rating.persisted? && @rating.score == score do %>
+          <strong><%= score %></strong>
+          <small><%= label %></small>
+        <% end %>
+      <% end %>
+    </div>
+
+    <%= form.button "No opportunity today", name: :score, value: "", class: "vt-quiet",
+          "aria-pressed": @rating.persisted? && @rating.score.nil? %>
+  <% end %>
+</div>

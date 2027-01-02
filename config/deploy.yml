@@ -22,6 +22,7 @@ proxy:
     - <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     - <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
     - <%= KAMAL_CREDENTIALS.dig(:hosts, :commonwealth) %>
+    - <%= KAMAL_CREDENTIALS.dig(:hosts, :virtues) %>
   run:
     http_port: 8380
     https_port: 8743
@@ -41,6 +42,7 @@ env:
     REMINDERS_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :reminders) %>
     FOOD_STORAGE_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :food_storage) %>
     COMMONWEALTH_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :commonwealth) %>
+    VIRTUES_HOST: <%= KAMAL_CREDENTIALS.dig(:hosts, :virtues) %>
     VAULT_PATH: /vault
     VAULT_NAME: "<%= KAMAL_CREDENTIALS.dig(:obsidian, :vault_name) %>"
 
@@ -80,7 +82,8 @@ accessories:
       - "obsidian_reminders_vault:/vault"
       - "obsidian_reminders_obsidian_home:/home/node"
 
-<% { reminders: "obsidian_reminders", food_storage: "food_storage_inventory", commonwealth: "commonwealth" }.each do |app, volume| %>
+<% { reminders: "obsidian_reminders", food_storage: "food_storage_inventory", commonwealth: "commonwealth",
+     virtues: "virtues" }.each do |app, volume| %>
   # A Tailscale node of the app's own gives it a separate *.ts.net name and
   # HTTPS certificate, so each app is its own origin (cookies, service worker,
   # notification permission). Host networking lets it reach kamal-proxy on

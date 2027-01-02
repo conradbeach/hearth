@@ -1,0 +1,44 @@
+<h1 class="vt-title">Virtues</h1>
+
+<% if @active.any? %>
+  <ol id="active" class="vt-list">
+    <% @active.each do |virtue| %>
+      <li id="<%= dom_id(virtue) %>">
+        <div class="vt-move">
+          <%= button_to "↑", virtue_position_path(virtue), method: :patch, params: { direction: "up" },
+                "aria-label": "Move #{virtue.name} up", disabled: virtue == @active.first %>
+          <%= button_to "↓", virtue_position_path(virtue), method: :patch, params: { direction: "down" },
+                "aria-label": "Move #{virtue.name} down", disabled: virtue == @active.last %>
+        </div>
+        <%= link_to edit_virtue_path(virtue) do %>
+          <h2><%= virtue.name %></h2>
+          <p><%= virtue.question %></p>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+<% else %>
+  <p class="vt-empty">Add the virtues you want to work on. You'll rate yourself on each one every evening.</p>
+<% end %>
+
+<%= link_to "Add a virtue", new_virtue_path, class: "vt-button" %>
+
+<section id="reminder" class="vt-section">
+  <h2>Evening reminder</h2>
+  <%= render "virtues/shared/notifications", id: "notification-settings" %>
+</section>
+
+<% if @retired.any? %>
+  <section id="retired" class="vt-section">
+    <h2>Retired</h2>
+    <ul>
+      <% @retired.each do |virtue| %>
+        <li>
+          <%= virtue.name %>
+          <%= button_to "Restore", virtue_retirement_path(virtue), method: :delete, class: "vt-link",
+                "aria-label": "Restore #{virtue.name}" %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

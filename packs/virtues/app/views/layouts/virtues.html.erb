@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Virtues" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#eceff7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12172a" media="(prefers-color-scheme: dark)">
+    <%# A page from Turbo's cache would show answers that have since changed. %>
+    <meta name="turbo-cache-control" content="no-cache">
+    <%= render "virtues/pwa/head" %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "virtues", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="virtues">
+    <% if authenticated? %>
+      <nav class="vt-nav" aria-label="Main">
+        <%= link_to "Today", virtues_root_path, "aria-current": (["ratings", "reports"].include?(controller_name) ? "page" : nil) %>
+        <%= link_to "Notes", notes_path, "aria-current": (controller_name == "notes" ? "page" : nil) %>
+        <%= link_to "Virtues", virtues_path, "aria-current": (controller_name == "virtues" ? "page" : nil) %>
+      </nav>
+    <% end %>
+    <main class="vt-page"><%= yield %></main>
+  </body>
+</html>

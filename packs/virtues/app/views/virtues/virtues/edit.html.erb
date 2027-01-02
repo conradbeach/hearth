@@ -1,0 +1,9 @@
+<h1 class="vt-title">Edit <%= @virtue.name_in_database %></h1>
+<%= render "form", virtue: @virtue %>
+
+<% unless @virtue.retired_at %>
+  <section class="vt-section">
+    <p>Retiring a virtue takes it out of your check-ins and report. Its ratings and notes are kept.</p>
+    <%= button_to "Retire", virtue_retirement_path(@virtue), class: "vt-link" %>
+  </section>
+<% end %>
