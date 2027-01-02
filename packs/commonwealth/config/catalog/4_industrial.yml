@@ -47,7 +47,7 @@ technologies:
     name: Bessemer steel
     year: 1875
     effect: Steel mills make twice as much steel.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 5_500_000_000, steel: 1_000_000 }
     multiplies: { steel_mill: 2 }
     history: >-
       Andrew Carnegie's Edgar Thomson Works opened near Pittsburgh. It used the Bessemer process, which blows air
@@ -57,7 +57,7 @@ technologies:
     name: Telephone
     year: 1876
     effect: Universities spread twice as much knowledge.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 7_000_000_000, steel: 220_000_000 }
     multiplies: { university: 2 }
     history: >-
       Alexander Graham Bell spoke the first words over a telephone to his assistant in the next room: "Mr. Watson,
@@ -66,7 +66,7 @@ technologies:
     name: Refrigerator car
     year: 1878
     effect: Grain elevators ship twice as much food.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 7_500_000_000, steel: 600_000_000 }
     multiplies: { grain_elevator: 2 }
     history: >-
       Gustavus Swift hired an engineer, Andrew Chase, to design a railroad car cooled by ice packed at the top, so
@@ -75,7 +75,7 @@ technologies:
     name: Electric light
     year: 1879
     effect: Ore dock crews work by lamplight and open mills twice as fast.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 14_000_000_000, steel: 2_600_000_000 }
     multiplies: { ore_dock: 2 }
     history: >-
       Thomas Edison's laboratory in Menlo Park, New Jersey, made a carbon-filament bulb that burned for more than
@@ -85,7 +85,7 @@ technologies:
     name: Brooklyn Bridge
     year: 1883
     effect: Settlers arrive twice as fast.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 19_000_000_000, steel: 7_500_000_000 }
     multiplies: { settlers: 2 }
     history: >-
       It was the longest suspension bridge in the world, and the first major one with steel-wire cables. When the
@@ -95,7 +95,7 @@ technologies:
     name: Skyscraper
     year: 1885
     effect: Universities spread twice as much knowledge, and steel mills make twice as much steel.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 29_000_000_000, steel: 30_000_000_000 }
     multiplies: { university: 2, steel_mill: 2 }
     history: >-
       Chicago's ten-story Home Insurance Building was held up partly by a metal frame, which let its walls carry
@@ -104,7 +104,7 @@ technologies:
     name: World's Columbian Exposition
     year: 1893
     effect: Completes the Industrial Age.
-    cost: { knowledge: 1, steel: 1 }
+    cost: { knowledge: 80_000_000_000, steel: 280_000_000_000, food: 1_900_000_000_000_000 }
     history: >-
       Chicago's fair was lit by more than 100,000 electric lamps running on alternating current from George
       Westinghouse, using Nikola Tesla's system. About 27 million tickets were sold. Visitors rode the first

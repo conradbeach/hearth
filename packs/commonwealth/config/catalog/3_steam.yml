@@ -47,7 +47,7 @@ technologies:
     name: Steam locomotive
     year: 1830
     effect: Coal mines dig twice as much coal.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 1_200_000_000, coal: 250000 }
     multiplies: { coal_mine: 2 }
     history: >-
       Peter Cooper's little engine, later called Tom Thumb, pulled a car of passengers on the Baltimore and Ohio
@@ -57,7 +57,7 @@ technologies:
     name: Steel plow
     year: 1837
     effect: Farms grow twice as much food.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 1_500_000_000, coal: 55_000_000 }
     multiplies: { farm: 2 }
     history: >-
       Prairie soil stuck to iron plows. John Deere, a blacksmith in Grand Detour, Illinois, made one with a
@@ -67,7 +67,7 @@ technologies:
     name: Telegraph
     year: 1844
     effect: Observatories spread twice as much knowledge.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 1_600_000_000, coal: 140_000_000 }
     multiplies: { observatory: 2 }
     history: >-
       Samuel Morse sent a message from the Capitol in Washington to Baltimore in moments: "What hath God wrought."
@@ -76,7 +76,7 @@ technologies:
     name: Ether anesthesia
     year: 1846
     effect: Safer surgery helps settlers increase twice as fast.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 3_000_000_000, coal: 600_000_000 }
     multiplies: { settlers: 2 }
     history: >-
       William Morton, a dentist, gave ether to a patient at Massachusetts General Hospital, and the surgeon
@@ -86,7 +86,7 @@ technologies:
     name: Sewing machine
     year: 1851
     effect: Rail yards open mines twice as fast.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 4_500_000_000, coal: 1_700_000_000 }
     multiplies: { rail_yard: 2 }
     history: >-
       Isaac Singer patented a sturdy machine that could sew a continuous seam. It was made for workshops at first.
@@ -96,7 +96,7 @@ technologies:
     name: Oil well
     year: 1859
     effect: Observatories learn twice as much, and states found cities twice as fast.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 7_000_000_000, coal: 9_000_000_000 }
     multiplies: { observatory: 2, state: 2 }
     history: >-
       Edwin Drake struck oil at 69 feet near Titusville, Pennsylvania, by driving an iron pipe down to keep the
@@ -105,7 +105,7 @@ technologies:
     name: Transcontinental railroad
     year: 1869
     effect: Completes the Age of Steam.
-    cost: { knowledge: 1, coal: 1 }
+    cost: { knowledge: 18_000_000_000, coal: 40_000_000_000, food: 28_000_000_000_000 }
     history: >-
       On May 10 the Central Pacific and the Union Pacific met at Promontory Summit, Utah. Most of the Central
       Pacific's workers were Chinese immigrants, who had cut its tunnels through the granite of the Sierra Nevada.

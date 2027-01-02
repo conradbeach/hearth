@@ -47,7 +47,7 @@ technologies:
     name: Niagara power
     year: 1896
     effect: Copper mines dig twice as much copper.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 24_000_000_000, copper: 4_000_000 }
     multiplies: { copper_mine: 2 }
     history: >-
       Generators at Niagara Falls began sending electricity to Buffalo, more than twenty miles away. It put
@@ -57,7 +57,7 @@ technologies:
     name: Airplane
     year: 1903
     effect: Laboratories spread twice as much knowledge.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 29_000_000_000, copper: 900_000_000 }
     multiplies: { laboratory: 2 }
     history: >-
       Orville Wright flew for 12 seconds and 120 feet at Kitty Hawk, North Carolina, on December 17. He and his
@@ -67,7 +67,7 @@ technologies:
     name: Clean drinking water
     year: 1908
     effect: Settlers increase twice as fast.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 30_000_000_000, copper: 2_400_000_000 }
     multiplies: { settlers: 2 }
     history: >-
       Jersey City, New Jersey, became the first American city to disinfect its water with chlorine all the time.
@@ -76,7 +76,7 @@ technologies:
     name: Moving assembly line
     year: 1913
     effect: Power stations open mines twice as fast.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 60_000_000_000, copper: 10_000_000_000 }
     multiplies: { power_station: 2 }
     history: >-
       Henry Ford's plant in Highland Park, Michigan, moved each car past workers who each did one job. The time to
@@ -85,7 +85,7 @@ technologies:
     name: Radio broadcasting
     year: 1920
     effect: Tractor works raise twice as much food.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 100_000_000_000, copper: 45_000_000_000 }
     multiplies: { tractor_works: 2 }
     history: >-
       Station KDKA in Pittsburgh broadcast the results of the presidential election on November 2. By the end of
@@ -94,7 +94,7 @@ technologies:
     name: Electronic television
     year: 1927
     effect: Laboratories spread twice as much knowledge, and mines dig twice as much copper.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 180_000_000_000, copper: 240_000_000_000 }
     multiplies: { laboratory: 2, copper_mine: 2 }
     history: >-
       Philo Farnsworth, who was 21, sent a picture of a single straight line to a screen in the next room of his
@@ -103,7 +103,7 @@ technologies:
     name: Hoover Dam
     year: 1935
     effect: Completes the Electric Age.
-    cost: { knowledge: 1, copper: 1 }
+    cost: { knowledge: 500_000_000_000, copper: 1_800_000_000_000, food: 27_000_000_000_000_000 }
     history: >-
       Thousands of workers built the dam across the Colorado River in less than five years, two years ahead of
       schedule. At 726 feet, it was the tallest in the world. Its concrete was cooled with pipes of chilled water,

@@ -48,7 +48,7 @@ technologies:
     name: Automatic flour mill
     year: 1785
     effect: Farms grow twice as much food.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 13_000_000, iron: 130000 }
     multiplies: { farm: 2 }
     history: >-
       Oliver Evans and his brothers opened a flour mill in Delaware, and over the next few years he made water
@@ -58,7 +58,7 @@ technologies:
     name: The Constitution
     year: 1787
     effect: A steadier government brings settlers twice as fast.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 45_000_000, iron: 5_500_000 }
     multiplies: { settlers: 2 }
     history: >-
       Delegates met in Philadelphia from May to September to replace the Articles of Confederation. They designed
@@ -68,7 +68,7 @@ technologies:
     name: Patent law
     year: 1790
     effect: Libraries spread twice as much knowledge.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 80_000_000, iron: 15_000_000 }
     multiplies: { library: 2 }
     history: >-
       Congress gave inventors the sole right to their inventions for up to fourteen years. The first patent went
@@ -77,7 +77,7 @@ technologies:
     name: Cast-iron plow
     year: 1797
     effect: Iron furnaces smelt twice as much iron.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 280_000_000, iron: 110_000_000 }
     multiplies: { furnace: 2 }
     history: >-
       Charles Newbold of New Jersey patented a plow cast in a single piece of iron. Many farmers feared the iron
@@ -86,7 +86,7 @@ technologies:
     name: Steamboat
     year: 1807
     effect: Machine shops open furnaces twice as fast.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 650_000_000, iron: 600_000_000 }
     multiplies: { machine_shop: 2 }
     history: >-
       Robert Fulton's steamboat went up the Hudson from New York to Albany, about 150 miles, in 32 hours of
@@ -95,7 +95,7 @@ technologies:
     name: National Road
     year: 1811
     effect: Cities found towns twice as fast, and libraries lend twice as much.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 1_300_000_000, iron: 2_700_000_000 }
     multiplies: { city: 2, library: 2 }
     history: >-
       Work began at Cumberland, Maryland, on the first major highway paid for by the federal government. It
@@ -104,7 +104,7 @@ technologies:
     name: Erie Canal
     year: 1825
     effect: Completes the Early Republic.
-    cost: { knowledge: 1, iron: 1 }
+    cost: { knowledge: 4_000_000_000, iron: 11_000_000_000, food: 180_000_000_000 }
     history: >-
       The canal ran 363 miles from Albany to Buffalo and joined the Great Lakes to the Atlantic. Governor DeWitt
       Clinton rode the first boats from Buffalo and poured a keg of Lake Erie water into the Atlantic off New

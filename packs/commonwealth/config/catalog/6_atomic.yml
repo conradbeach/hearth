@@ -47,7 +47,7 @@ technologies:
     name: Nuclear chain reaction
     year: 1942
     effect: Smelters make twice as much aluminum.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 150_000_000_000, aluminum: 19_000_000 }
     multiplies: { smelter: 2 }
     history: >-
       Under the stands of a football field at the University of Chicago, Enrico Fermi's team stacked graphite
@@ -57,7 +57,7 @@ technologies:
     name: Penicillin
     year: 1944
     effect: Settlers increase twice as fast.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 190_000_000_000, aluminum: 4_000_000_000 }
     multiplies: { settlers: 2 }
     history: >-
       British scientists had shown that penicillin cured infections but couldn't make enough of it. Americans
@@ -67,7 +67,7 @@ technologies:
     name: Transistor
     year: 1947
     effect: Computer centers spread twice as much knowledge.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 200_000_000_000, aluminum: 12_000_000_000 }
     multiplies: { computer_center: 2 }
     history: >-
       John Bardeen and Walter Brattain, in William Shockley's group at Bell Labs, pressed two strips of gold
@@ -77,7 +77,7 @@ technologies:
     name: Polio vaccine
     year: 1955
     effect: Research farms grow twice as much food.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 400_000_000_000, aluminum: 60_000_000_000 }
     multiplies: { research_farm: 2 }
     history: >-
       Jonas Salk's vaccine was declared safe and effective after a trial with about 1.8 million schoolchildren.
@@ -87,7 +87,7 @@ technologies:
     name: Interstate highways
     year: 1956
     effect: Nuclear plants open smelters twice as fast.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 650_000_000_000, aluminum: 170_000_000_000 }
     multiplies: { nuclear_plant: 2 }
     history: >-
       President Eisenhower signed the law that authorized 41,000 miles of highway with no crossings or stoplights.
@@ -96,7 +96,7 @@ technologies:
     name: Nuclear power
     year: 1957
     effect: Smelters make twice as much aluminum, and computer centers spread twice as much knowledge.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 1_100_000_000_000, aluminum: 800_000_000_000 }
     multiplies: { smelter: 2, computer_center: 2 }
     history: >-
       The plant at Shippingport, Pennsylvania, was the country's first full-scale nuclear power station. It
@@ -105,7 +105,7 @@ technologies:
     name: Apollo 11
     year: 1969
     effect: Completes the Atomic Age.
-    cost: { knowledge: 1, aluminum: 1 }
+    cost: { knowledge: 3_000_000_000_000, aluminum: 6_500_000_000_000, food: 150_000_000_000_000_000 }
     history: >-
       Neil Armstrong and Buzz Aldrin landed on the Moon on July 20, while Michael Collins orbited above. About
       400,000 people had worked on the program. Hundreds of millions watched as Armstrong said, "That's one small
