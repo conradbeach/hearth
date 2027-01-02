@@ -1,0 +1,17 @@
+<section class="cw-card cw-welcome" id="complete">
+  <h2><%= @civilization.name %> has reached the present day</h2>
+  <p>
+    From a few farms in 1607 to the Moon. Everything here keeps growing for as long as you like. When you're ready, you
+    can found a new civilization and start again from 1607. Its resources will come in
+    <%= @civilization.legacy + 1 %> times as fast as they did in your first.
+  </p>
+  <details class="cw-founding">
+    <summary>Found a new civilization</summary>
+    <%= form_with url: succession_path do |form| %>
+      <p>This ends <%= @civilization.name %> for good.</p>
+      <%= form.label :name, "What will you call the new one?" %>
+      <%= form.text_field :name, required: true, autocomplete: "off" %>
+      <%= form.submit "Begin again", class: "cw-button cw-button-primary" %>
+    <% end %>
+  </details>
+</section>

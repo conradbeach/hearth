@@ -60,7 +60,7 @@ export default class extends Controller {
 
   // Shows the buttons that build different numbers: one, a quarter of what's affordable, and all of it.
   renderBuild(form) {
-    const affordable = this.affordable(cost(form))
+    const affordable = this.affordable(cost(form), Number(form.dataset.priceGrowth))
     const counts = { one: 1, quarter: Math.floor(affordable / 4), all: affordable }
     form.querySelectorAll("button").forEach((button) => {
       const count = counts[button.value]
@@ -81,8 +81,11 @@ export default class extends Controller {
     write(form.querySelector(".cw-wait"), affordable < 1 ? waitText(this.secondsUntil(cost(form))) : "")
   }
 
-  affordable(cost) {
-    return Math.floor(Math.min(...Object.entries(cost).map(([key, needed]) => this.amount(key) / needed)))
+  // How many can be paid for when each costs `priceGrowth` times the last (see Commonwealth::Building#affordable).
+  affordable(cost, priceGrowth = 1) {
+    const ratio = Math.min(...Object.entries(cost).map(([key, needed]) => this.amount(key) / needed))
+    if (priceGrowth === 1) return Math.floor(ratio)
+    return Math.floor(Number((Math.log(1 + ratio * (priceGrowth - 1)) / Math.log(priceGrowth)).toFixed(9)))
   }
 
   // Amounts only ever grow, so the moment they're enough can be found by halving.
@@ -117,9 +120,15 @@ const write = (element, text) => {
   if (element.textContent !== text) element.textContent = text
 }
 
-// Rounds down, so nothing looks affordable before it is: 999.9 is "999" and 12,390 is "12.3K".
+// Rounds down, so nothing looks affordable before it is: 999.9 is "999" and 12,390 is "12.3K". Intl has no letters past
+// trillions, so a quadrillion is "1Qa", as other incremental games write it.
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumSignificantDigits: 3, roundingMode: "floor" })
-const format = (number) => (number < 1000 ? String(Math.floor(number)) : compact.format(number))
+const LARGE = [[1e33, "Dc"], [1e30, "No"], [1e27, "Oc"], [1e24, "Sp"], [1e21, "Sx"], [1e18, "Qi"], [1e15, "Qa"]]
+const format = (number) => {
+  if (number < 1000) return String(Math.floor(number))
+  const [size, letters] = LARGE.find(([size]) => number >= size) || [1, ""]
+  return compact.format(number / size) + letters
+}
 // Small rates keep two decimals, so that one more meetinghouse shows, and slow ones are by the minute or hour: 0.0044 a
 // second is "+15.8/hr".
 const formatRate = (perSecond) => {

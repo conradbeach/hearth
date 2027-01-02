@@ -1,0 +1,221 @@
+key: space
+name: Space and Information Age
+material: silicon
+opening: >-
+  Silicon puts a computer in every pocket. Telescopes see back toward the beginning, and the Moon is calling again.
+
+buildings:
+  - key: chip_plant
+    name: Chip plant
+    description: Makes silicon chips.
+    produces: silicon
+    per_second: 1024
+    cost: { settlers: 600000, food: 160_000_000, aluminum: 13_000_000 }
+    unlocked_by: {}
+  - key: space_telescope
+    name: Space telescope
+    description: Looks deep into space and spreads knowledge.
+    produces: knowledge
+    per_second: 31250
+    cost: { settlers: 1_600_000, silicon: 5_000_000 }
+    unlocked_by: { chip_plant: 10 }
+  - key: solar_farm
+    name: Solar farm
+    description: Powers new chip plants.
+    produces: chip_plant
+    per_second: 0.0033333333
+    cost: { settlers: 12_000_000, silicon: 50_000_000 }
+    unlocked_by: { chip_plant: 25 }
+  - key: spaceport
+    name: Spaceport
+    description: Draws settlers who want to reach for the stars. Each costs more than the last.
+    produces: settlers
+    per_second: 4.883
+    cost: { settlers: 6_000_000, food: 8_000_000_000, silicon: 20_000_000 }
+    price_growth: 1.08
+    unlocked_by: { chip_plant: 50 }
+  - key: vertical_farm
+    name: Vertical farm
+    description: Grows food indoors, in stacks.
+    produces: food
+    per_second: 23000000
+    cost: { settlers: 3_000_000, silicon: 50_000_000 }
+    unlocked_by: { solar_farm: 3 }
+
+technologies:
+  - key: arpanet
+    name: ARPANET
+    year: 1969
+    effect: Chip plants make twice as much silicon.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { chip_plant: 2 }
+    history: >-
+      On October 29 a student at UCLA tried to send the word "login" to a computer at Stanford Research Institute.
+      The system crashed after two letters, so the first message on the network that grew into the internet was
+      "lo."
+  - key: microprocessor
+    name: Microprocessor
+    year: 1971
+    effect: Space telescopes spread twice as much knowledge.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { space_telescope: 2 }
+    history: >-
+      Intel sold a whole processor on one chip, the 4004, designed for a Japanese company's calculators. It had
+      about 2,300 transistors. Chips today have billions.
+  - key: personal_computer
+    name: Personal computer
+    year: 1977
+    effect: Vertical farms grow twice as much food.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { vertical_farm: 2 }
+    history: >-
+      The Apple II, the Commodore PET and the TRS-80 all went on sale already assembled, with a keyboard. The PET
+      and the TRS-80 came with a screen, and the Apple II could use a television. Until then most home computers
+      had come as kits.
+  - key: space_shuttle
+    name: Space Shuttle
+    year: 1981
+    effect: Solar farms open chip plants twice as fast.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { solar_farm: 2 }
+    history: >-
+      Columbia flew on April 12 with John Young and Robert Crippen aboard. It was the first spacecraft built to go
+      to orbit and be used again. The shuttles flew 135 missions in thirty years.
+  - key: world_wide_web
+    name: World Wide Web
+    year: 1991
+    effect: Word reaches everywhere, and settlers arrive twice as fast.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      Tim Berners-Lee, a British scientist at CERN in Switzerland, opened the web to the public. In 1993 CERN gave
+      the technology away for anyone to use, free.
+  - key: human_genome
+    name: Human Genome Project
+    year: 2003
+    effect: Space telescopes spread twice as much knowledge.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { space_telescope: 2 }
+    history: >-
+      Scientists in six countries finished reading nearly all of the three billion letters of human DNA, after
+      thirteen years of work. Most of the remaining gaps were filled in 2022, and the last chromosome, the Y, was
+      finished in 2023.
+  - key: smartphone
+    name: Smartphone
+    year: 2007
+    effect: Chip plants make twice as much silicon.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { chip_plant: 2 }
+    history: >-
+      Apple released the iPhone in June, with a touchscreen in place of a keyboard. Within ten years about three
+      in four American adults had a smartphone.
+  - key: reusable_rocket
+    name: Reusable rocket
+    year: 2015
+    effect: Solar farms open chip plants twice as fast.
+    cost: { knowledge: 1, silicon: 1 }
+    multiplies: { solar_farm: 2 }
+    history: >-
+      On December 21 a SpaceX Falcon 9 sent eleven satellites to orbit, and then its first stage flew back and
+      landed upright in Florida. Boosters are now routinely flown many times.
+  - key: artemis
+    name: Return to the Moon
+    year: 2026
+    effect: Completes the Space and Information Age.
+    cost: { knowledge: 1, silicon: 1 }
+    history: >-
+      Artemis II carried Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen around the Moon and home
+      again in April. They were the first people to travel to the Moon since 1972.
+
+events:
+  - year: 1970
+    name: Apollo 13
+    history: >-
+      An oxygen tank exploded on the way to the Moon. The crew used the lunar lander as a lifeboat, engineers on
+      the ground worked out how to clean its air with the parts on board, and all three came home.
+  - year: 1970
+    name: The first Earth Day
+    history: >-
+      About 20 million Americans took part in teach-ins and cleanups on April 22. The Environmental Protection
+      Agency opened that December.
+  - year: 1974
+    name: Watergate
+    history: >-
+      Richard Nixon resigned in August, the only president to do so, after recordings showed he had tried to stop
+      the investigation of a break-in at the Democratic Party's offices.
+  - year: 1976
+    name: Viking on Mars
+    history: >-
+      Viking 1 landed on July 20 and sent back the first clear photographs from the surface of Mars. It was built
+      to work for 90 days and lasted more than six years.
+  - year: 1977
+    name: The Voyagers
+    history: >-
+      Two spacecraft left to explore the outer planets, each with a golden record of sounds and music from Earth.
+      Both have since left the Sun's protective bubble and entered interstellar space.
+  - year: 1977
+    name: Star Wars
+    history: >-
+      George Lucas's film opened in only a few dozen theaters in May. It became the highest-grossing film yet
+      made.
+  - year: 1978
+    name: The American Indian Religious Freedom Act
+    history: >-
+      Congress declared it the country's policy to protect the right of Native Americans to practice their
+      traditional religions, including access to sacred sites and ceremonies that had once been banned.
+  - year: 1980
+    name: Mount St. Helens
+    history: >-
+      The volcano in Washington State erupted on May 18 and blew off its own north side. Fifty-seven people died,
+      and ash fell across about 22,000 square miles. Spiders and beetles were back within weeks.
+  - year: 1981
+    name: Sandra Day O'Connor
+    history: >-
+      Sandra Day O'Connor, who grew up on an Arizona cattle ranch, became the first woman on the Supreme Court.
+      The Senate confirmed her 99 to 0.
+  - year: 1986
+    name: Challenger
+    history: >-
+      The Space Shuttle Challenger broke apart 73 seconds after launch, and all seven of its crew died, including
+      Christa McAuliffe, a schoolteacher from New Hampshire.
+  - year: 1990
+    name: The Hubble Space Telescope
+    history: >-
+      Hubble reached orbit in April with a flaw in its mirror. Astronauts fitted it with corrective optics in
+      1993, and it has been sending back sharp pictures ever since.
+  - year: 1990
+    name: The Americans with Disabilities Act
+    history: >-
+      The law barred discrimination against people with disabilities and required public places to make themselves
+      accessible, with ramps and other changes. That spring, activists had left their wheelchairs and crawled up
+      the steps of the Capitol to press for it.
+  - year: 2000
+    name: The International Space Station
+    history: >-
+      The first crew, one American and two Russians, moved in on November 2. People have been living in space ever
+      since.
+  - year: 2001
+    name: September 11
+    history: >-
+      Nineteen al-Qaeda hijackers crashed four airliners, two of them into the World Trade Center in New York and
+      one into the Pentagon. Passengers fought back on the fourth, and it went down in a Pennsylvania field.
+      Nearly 3,000 people died.
+  - year: 2008
+    name: Barack Obama
+    history: >-
+      Barack Obama was elected president in November, the first Black person to hold the office.
+  - year: 2020
+    name: The COVID-19 pandemic
+    history: >-
+      A new coronavirus closed schools, churches and businesses across the world. More than a million Americans
+      have died of it. Vaccines were developed in under a year, faster than any before them.
+  - year: 2021
+    name: Flight on Mars
+    history: >-
+      Ingenuity, a helicopter weighing four pounds, rose ten feet above Mars in April, the first powered flight on
+      another planet. It carried a scrap of cloth from the Wright brothers' airplane.
+  - year: 2022
+    name: The Webb telescope
+    history: >-
+      The James Webb Space Telescope, a million miles from Earth, sent its first pictures in July. They showed
+      galaxies as they were more than 13 billion years ago.

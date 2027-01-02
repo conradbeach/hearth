@@ -1,12 +1,12 @@
 # A user's civilization: what it had at its last change and what it has discovered. What it has now is worked out from
 # those (see Commonwealth::Growth), so nothing runs while nobody's playing.
 class Commonwealth::Civilization < ApplicationRecord
+  include Aging
   include Visiting
 
-  RESOURCES = [:settlers, :food, :timber, :knowledge].freeze
+  RESOURCES = [:settlers, :food, *Commonwealth::Era.all.map(&:material), :knowledge].freeze
   STARTING = { settlers: 20, food: 100 }.freeze
   SETTLERS_PER_SECOND = 0.1
-  FOUNDED_YEAR = 1607
 
   belongs_to :user
 
@@ -21,18 +21,18 @@ class Commonwealth::Civilization < ApplicationRecord
   end
 
   def growth
-    settlers = SETTLERS_PER_SECOND * multiplier(:settlers)
+    settlers = SETTLERS_PER_SECOND * multipliers[:settlers] * legacy
     Commonwealth::Growth.new(starting:, producers:, constants: { settlers: })
   end
 
   # Builds one, a quarter of what's affordable, or all of it. Returns how many were built.
   def build(building, portion: "one")
     change do |amounts|
-      next 0 unless building.unlocked?(amounts)
+      next 0 unless buildings.include?(building) && building.unlocked?(amounts)
 
-      affordable = affordable(building.cost, amounts)
+      affordable = building.affordable(amounts)
       count = { "one" => [affordable, 1].min, "quarter" => affordable / 4, "all" => affordable }.fetch(portion)
-      spend(building.cost, amounts, times: count)
+      spend(building.total_price(count, amounts), amounts)
       amounts[building.key] += count
       count
     end
@@ -42,7 +42,7 @@ class Commonwealth::Civilization < ApplicationRecord
   def discover(technology)
     change do |amounts|
       next false unless available_technologies.include?(technology)
-      next false if affordable(technology.cost, amounts).zero?
+      next false if technology.cost.any? { |key, needed| amounts[key] < needed }
 
       spend(technology.cost, amounts)
       self.discoveries += [technology.key.to_s]
@@ -50,37 +50,21 @@ class Commonwealth::Civilization < ApplicationRecord
     end
   end
 
-  def discovered
-    Commonwealth::Technology.all.select { discoveries.include?(it.key.to_s) }
+  # Starts over from nothing under a new name, once every era is complete. Each civilization finished makes the ones
+  # after it gather resources faster.
+  def succeed(name:)
+    with_lock do
+      next false unless complete?
+
+      now = Time.current
+      update(name:, predecessors: predecessors + 1, quantities: STARTING, discoveries: [], seen_stage: 1,
+        quantities_at: now, seen_at: now)
+    end
   end
 
-  # The next few undiscovered. The last of the era comes only after all the others.
-  def available_technologies
-    *others, last = Commonwealth::Technology.all - discovered
-    others.any? ? others.first(3) : [last].compact
-  end
-
-  def era_complete?
-    available_technologies.empty?
-  end
-
-  def year
-    discovered.map(&:year).max || FOUNDED_YEAR
-  end
-
-  # What it has discovered and what had happened in the real colonies by then, latest first.
-  def chronicle
-    (discovered + Commonwealth::Event.all.select { it.year <= year }).sort_by.with_index { |entry, i| [entry.year, i] }
-      .reverse
-  end
-
-  # How much of the settlement the scene shows: 1 is a few cabins and 4 a port city.
-  def stage
-    towns, villages = amounts.values_at(:town, :village)
-    return 4 if towns >= 10
-    return 3 if towns >= 1
-
-    villages >= 1 ? 2 : 1
+  # How many times over its resources come in: twice after one finished civilization, three times after two.
+  def legacy
+    predecessors + 1
   end
 
   private
@@ -96,13 +80,8 @@ class Commonwealth::Civilization < ApplicationRecord
     end
   end
 
-  # How many times over the amounts can pay the cost.
-  def affordable(cost, amounts)
-    cost.map { |key, needed| (amounts[key] / needed).floor }.min
-  end
-
-  def spend(cost, amounts, times: 1)
-    cost.each { |key, needed| amounts[key] -= needed * times }
+  def spend(cost, amounts)
+    cost.each { |key, needed| amounts[key] = [amounts[key] - needed, 0].max }
   end
 
   def starting
@@ -111,17 +90,23 @@ class Commonwealth::Civilization < ApplicationRecord
   end
 
   def producers
+    multipliers = self.multipliers
     Commonwealth::Building.all.group_by(&:produces).transform_values do |buildings|
-      buildings.to_h { [it.key, it.per_second * multiplier(it.key) * arrivals_multiplier(it)] }
+      buildings.to_h { [it.key, it.per_second * multiplier(it, multipliers)] }
     end
   end
 
   # Technologies that bring settlers faster speed up the buildings that draw them too.
-  def arrivals_multiplier(building)
-    building.produces == :settlers ? multiplier(:settlers) : 1
+  def multiplier(building, multipliers)
+    multiplier = multipliers[building.key]
+    multiplier *= multipliers[:settlers] if building.produces == :settlers
+    multiplier *= legacy if RESOURCES.include?(building.produces)
+    multiplier
   end
 
-  def multiplier(key)
-    discovered.reduce(1) { |product, technology| product * technology.multiplies.fetch(key, 1) }
+  def multipliers
+    discovered.each_with_object(Hash.new(1)) do |technology, multipliers|
+      technology.multiplies.each { |key, times| multipliers[key] *= times }
+    end
   end
 end

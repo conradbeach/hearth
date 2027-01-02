@@ -1,7 +1,7 @@
 <%= render "commonwealth/shared/game" do %>
   <header class="cw-heading">
     <h1>Discover</h1>
-    <p>Knowledge from your schoolhouses opens each of these.</p>
+    <p>What you know opens each of these.</p>
   </header>
 
   <% if flash[:discovered] && (technology = Commonwealth::Technology.find(flash[:discovered])) %>
@@ -11,6 +11,9 @@
       <h2><%= technology.name %></h2>
       <p><strong><%= technology.effect %></strong></p>
       <p><%= technology.history %></p>
+      <% if @civilization.era_opening? %>
+        <%= link_to "Enter the #{@civilization.era.name}", commonwealth_root_path, class: "cw-button cw-button-primary" %>
+      <% end %>
     </section>
   <% end %>
 
@@ -30,8 +33,8 @@
         <% end %>
       </article>
     <% end %>
-    <% if @civilization.era_complete? %>
-      <p class="cw-card">You've discovered everything in the Colonial era. The next one hasn't been built yet.</p>
+    <% if @civilization.complete? %>
+      <p class="cw-card">You've discovered everything there is to discover.</p>
     <% end %>
   </section>
 <% end %>

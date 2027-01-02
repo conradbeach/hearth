@@ -1,0 +1,192 @@
+key: atomic
+name: Atomic Age
+material: aluminum
+opening: >-
+  Aluminum takes wing. Science splits the atom, beats old diseases and looks up at the Moon.
+
+buildings:
+  - key: smelter
+    name: Aluminum smelter
+    description: Makes aluminum.
+    produces: aluminum
+    per_second: 256
+    cost: { settlers: 120000, food: 26_000_000, copper: 3_000_000 }
+    unlocked_by: {}
+  - key: computer_center
+    name: Computer center
+    description: Runs calculations that spread knowledge.
+    produces: knowledge
+    per_second: 6250
+    cost: { settlers: 300000, aluminum: 1_300_000 }
+    unlocked_by: { smelter: 10 }
+  - key: nuclear_plant
+    name: Nuclear plant
+    description: Powers new aluminum smelters.
+    produces: smelter
+    per_second: 0.0033333333
+    cost: { settlers: 2_500_000, aluminum: 13_000_000 }
+    unlocked_by: { smelter: 25 }
+  - key: airport
+    name: Airport
+    description: Flies settlers in from everywhere. Each costs more than the last.
+    produces: settlers
+    per_second: 1.953
+    cost: { settlers: 1_200_000, food: 1_300_000_000, aluminum: 5_000_000 }
+    price_growth: 1.08
+    unlocked_by: { smelter: 50 }
+  - key: research_farm
+    name: Research farm
+    description: Breeds crops that yield more food.
+    produces: food
+    per_second: 4000000
+    cost: { settlers: 600000, aluminum: 13_000_000 }
+    unlocked_by: { nuclear_plant: 3 }
+
+technologies:
+  - key: chain_reaction
+    name: Nuclear chain reaction
+    year: 1942
+    effect: Smelters make twice as much aluminum.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { smelter: 2 }
+    history: >-
+      Under the stands of a football field at the University of Chicago, Enrico Fermi's team stacked graphite
+      blocks and uranium into a pile about twenty feet high. On December 2 it ran by itself for the first time,
+      and Fermi shut it down a few minutes later.
+  - key: penicillin
+    name: Penicillin
+    year: 1944
+    effect: Settlers increase twice as fast.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      British scientists had shown that penicillin cured infections but couldn't make enough of it. Americans
+      learned to grow it in deep tanks, helped by a strain of mold from a cantaloupe in Peoria, Illinois. About
+      2.3 million doses were ready for the D-Day landings.
+  - key: transistor
+    name: Transistor
+    year: 1947
+    effect: Computer centers spread twice as much knowledge.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { computer_center: 2 }
+    history: >-
+      John Bardeen and Walter Brattain, in William Shockley's group at Bell Labs, pressed two strips of gold
+      against a piece of germanium and made it amplify a signal. It did the work of a vacuum tube in far less
+      space, and the three shared a Nobel Prize.
+  - key: polio_vaccine
+    name: Polio vaccine
+    year: 1955
+    effect: Research farms grow twice as much food.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { research_farm: 2 }
+    history: >-
+      Jonas Salk's vaccine was declared safe and effective after a trial with about 1.8 million schoolchildren.
+      Church bells rang across the country. Asked who owned the patent, Salk said, "Well, the people, I would
+      say."
+  - key: interstates
+    name: Interstate highways
+    year: 1956
+    effect: Nuclear plants open smelters twice as fast.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { nuclear_plant: 2 }
+    history: >-
+      President Eisenhower signed the law that authorized 41,000 miles of highway with no crossings or stoplights.
+      He had crossed the country with an army convoy in 1919, and it had taken two months.
+  - key: nuclear_power
+    name: Nuclear power
+    year: 1957
+    effect: Smelters make twice as much aluminum, and computer centers spread twice as much knowledge.
+    cost: { knowledge: 1, aluminum: 1 }
+    multiplies: { smelter: 2, computer_center: 2 }
+    history: >-
+      The plant at Shippingport, Pennsylvania, was the country's first full-scale nuclear power station. It
+      supplied electricity to the Pittsburgh area for 25 years.
+  - key: apollo
+    name: Apollo 11
+    year: 1969
+    effect: Completes the Atomic Age.
+    cost: { knowledge: 1, aluminum: 1 }
+    history: >-
+      Neil Armstrong and Buzz Aldrin landed on the Moon on July 20, while Michael Collins orbited above. About
+      400,000 people had worked on the program. Hundreds of millions watched as Armstrong said, "That's one small
+      step for man, one giant leap for mankind."
+
+events:
+  - year: 1936
+    name: Jesse Owens
+    history: >-
+      Jesse Owens, the grandson of enslaved people, won four gold medals at the Berlin Olympics, in front of Adolf
+      Hitler.
+  - year: 1939
+    name: Marian Anderson
+    history: >-
+      Turned away from Constitution Hall because she was Black, Marian Anderson sang at the Lincoln Memorial on
+      Easter Sunday instead. About 75,000 people came, and many more listened on the radio.
+  - year: 1941
+    name: Pearl Harbor
+    history: >-
+      Japan attacked the American fleet in Hawaii on December 7 and killed about 2,400 people. The United States
+      entered the Second World War the next day.
+  - year: 1942
+    name: Japanese American incarceration
+    history: >-
+      The government forced about 120,000 people of Japanese descent, most of them citizens, from the West Coast
+      into camps. Congress apologized in 1988 and granted each survivor 20,000 dollars.
+  - year: 1944
+    name: D-Day
+    history: >-
+      On June 6, more than 150,000 Allied troops landed on the beaches of Normandy, in the largest invasion ever
+      made by sea. Paris was freed in August, and Germany surrendered the next May.
+  - year: 1945
+    name: The end of the war
+    history: >-
+      In August the United States dropped atomic bombs on Hiroshima and Nagasaki. By the end of the year well over
+      100,000 people had died from them. Japan surrendered on August 15.
+  - year: 1947
+    name: Jackie Robinson
+    history: >-
+      Jackie Robinson took the field for the Brooklyn Dodgers on April 15, the first Black player in the modern
+      major leagues. He was Rookie of the Year, and his number, 42, is now retired by every team.
+  - year: 1949
+    name: Billy Graham in Los Angeles
+    history: >-
+      A young evangelist's tent revival in Los Angeles was planned for three weeks and ran for eight. Newspapers
+      took it up, and Graham went on to preach to about 215 million people, by his organization's count, in person
+      and by satellite.
+  - year: 1954
+    name: Brown v. Board of Education
+    history: >-
+      The Supreme Court ruled unanimously that separate schools for Black and white children were unequal and
+      against the Constitution. Thurgood Marshall, who argued the case, later joined the Court himself.
+  - year: 1955
+    name: The Montgomery bus boycott
+    history: >-
+      Rosa Parks was arrested for refusing to give up her seat on a bus. Black residents of Montgomery, Alabama,
+      stayed off the buses for 381 days, led by a 26-year-old minister, Martin Luther King Jr., and the Supreme
+      Court ended segregation on them.
+  - year: 1960
+    name: To Kill a Mockingbird
+    history: >-
+      Harper Lee published her novel about a lawyer and his children in a small Alabama town. It won the Pulitzer
+      Prize the next year.
+  - year: 1962
+    name: Friendship 7
+    history: >-
+      John Glenn became the first American to orbit the Earth. Before the flight he asked that Katherine Johnson,
+      a mathematician at NASA, check the computer's numbers by hand.
+  - year: 1963
+    name: The March on Washington
+    history: >-
+      About 250,000 people gathered at the Lincoln Memorial on August 28, and Martin Luther King Jr. told them, "I
+      have a dream." The Civil Rights Act became law the next year.
+  - year: 1964
+    name: The Beatles
+    history: >-
+      About 73 million people watched the Beatles play on The Ed Sullivan Show in February, more than a third of
+      the country.
+  - year: 1965
+    name: The Vietnam War
+    history: >-
+      The first American combat troops landed in Vietnam in March. The last left in 1973, and the war ended in
+      1975. More than 58,000 Americans died. Estimates of Vietnamese deaths run from about one million to three
+      million.

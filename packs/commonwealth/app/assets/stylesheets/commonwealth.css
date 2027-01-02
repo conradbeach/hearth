@@ -128,6 +128,12 @@
 }
 
 .cw-heading { margin-bottom: 1rem; }
+
+.cw-era-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 2rem 0 0.75rem; }
+.cw-era-heading p { display: flex; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+.cw-era-heading img { border-radius: 50%; }
+.cw-era-heading small { color: var(--muted); }
+
 .cw-heading p, .cw-item p, .cw-locked { color: var(--muted); }
 .cw-locked { border-style: dashed; background: none; }
 
@@ -164,6 +170,7 @@
   touch-action: manipulation;
 }
 
+a.cw-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 0.75rem; }
 .cw-button:active { transform: scale(0.96); }
 .cw-button:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .cw-button-primary { min-width: 8rem; }
@@ -194,6 +201,7 @@
 
 /* Founding */
 .cw-founding { margin-top: 1rem; }
+.cw-founding summary { font-weight: 600; cursor: pointer; }
 .cw-founding > p { margin-top: 0.5rem; }
 .cw-charter { margin: 1rem 0; padding: 1rem; border: 1px solid var(--ochre); border-radius: 0.75rem; background: var(--card); }
 .cw-charter ul { margin: 0.5rem 0 0.75rem; padding-left: 1.1rem; list-style: disc; }

@@ -1,0 +1,187 @@
+key: steam
+name: Age of Steam
+material: coal
+opening: >-
+  Coal and steam carry people faster than any horse. Rails and wires begin to cross the continent.
+
+buildings:
+  - key: coal_mine
+    name: Coal mine
+    description: Digs coal.
+    produces: coal
+    per_second: 4
+    cost: { settlers: 1000, food: 120000, iron: 50000 }
+    unlocked_by: {}
+  - key: observatory
+    name: Observatory
+    description: Studies the stars and spreads knowledge.
+    produces: knowledge
+    per_second: 50
+    cost: { settlers: 2500, coal: 20000 }
+    unlocked_by: { coal_mine: 10 }
+  - key: rail_yard
+    name: Rail yard
+    description: Runs track to new coal mines.
+    produces: coal_mine
+    per_second: 0.0033333333
+    cost: { settlers: 20000, coal: 200000 }
+    unlocked_by: { coal_mine: 25 }
+  - key: steamship_line
+    name: Steamship line
+    description: Brings settlers across the ocean. Each costs more than the last.
+    produces: settlers
+    per_second: 0.125
+    cost: { settlers: 10000, food: 6_000_000, coal: 80000 }
+    price_growth: 1.08
+    unlocked_by: { coal_mine: 50 }
+  - key: state
+    name: State
+    description: Founds new cities.
+    produces: city
+    per_second: 0.0005555556
+    cost: { settlers: 50000, food: 30_000_000, coal: 800000 }
+    unlocked_by: { rail_yard: 3 }
+
+technologies:
+  - key: steam_locomotive
+    name: Steam locomotive
+    year: 1830
+    effect: Coal mines dig twice as much coal.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { coal_mine: 2 }
+    history: >-
+      Peter Cooper's little engine, later called Tom Thumb, pulled a car of passengers on the Baltimore and Ohio
+      Railroad. In a famous story it raced a horse and lost when a belt slipped. The railroad switched to steam
+      within a few years.
+  - key: steel_plow
+    name: Steel plow
+    year: 1837
+    effect: Farms grow twice as much food.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { farm: 2 }
+    history: >-
+      Prairie soil stuck to iron plows. John Deere, a blacksmith in Grand Detour, Illinois, made one with a
+      polished steel blade that scoured itself clean as it cut. By the late 1850s his company was making about
+      10,000 a year.
+  - key: telegraph
+    name: Telegraph
+    year: 1844
+    effect: Observatories spread twice as much knowledge.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { observatory: 2 }
+    history: >-
+      Samuel Morse sent a message from the Capitol in Washington to Baltimore in moments: "What hath God wrought."
+      Annie Ellsworth, a friend's daughter, had chosen the words from the Bible.
+  - key: ether
+    name: Ether anesthesia
+    year: 1846
+    effect: Safer surgery helps settlers increase twice as fast.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { settlers: 2 }
+    history: >-
+      William Morton, a dentist, gave ether to a patient at Massachusetts General Hospital, and the surgeon
+      operated on a growth on his neck without his feeling the usual pain. Within months surgeons in Europe were
+      using it too.
+  - key: sewing_machine
+    name: Sewing machine
+    year: 1851
+    effect: Rail yards open mines twice as fast.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { rail_yard: 2 }
+    history: >-
+      Isaac Singer patented a sturdy machine that could sew a continuous seam. It was made for workshops at first.
+      From 1856 his company let families pay in installments, and the sewing machine became one of the first
+      machines found in ordinary homes.
+  - key: oil_well
+    name: Oil well
+    year: 1859
+    effect: Observatories learn twice as much, and states found cities twice as fast.
+    cost: { knowledge: 1, coal: 1 }
+    multiplies: { observatory: 2, state: 2 }
+    history: >-
+      Edwin Drake struck oil at 69 feet near Titusville, Pennsylvania, by driving an iron pipe down to keep the
+      hole from caving in. The oil was wanted for lamps, and kerosene soon replaced whale oil.
+  - key: transcontinental_railroad
+    name: Transcontinental railroad
+    year: 1869
+    effect: Completes the Age of Steam.
+    cost: { knowledge: 1, coal: 1 }
+    history: >-
+      On May 10 the Central Pacific and the Union Pacific met at Promontory Summit, Utah. Most of the Central
+      Pacific's workers were Chinese immigrants, who had cut its tunnels through the granite of the Sierra Nevada.
+      A trip across the country went from months to about a week.
+
+events:
+  - year: 1826
+    name: The Fourth of July
+    history: >-
+      Thomas Jefferson and John Adams, who had been rivals and then friends by letter, died within hours of each
+      other on the fiftieth anniversary of the Declaration of Independence.
+  - year: 1830
+    name: The Book of Mormon
+    history: >-
+      Joseph Smith published the Book of Mormon in Palmyra, New York, and that April organized the church now
+      called The Church of Jesus Christ of Latter-day Saints.
+  - year: 1837
+    name: Mount Holyoke
+    history: >-
+      Mary Lyon opened a seminary for women in South Hadley, Massachusetts, after raising much of the money
+      herself, in gifts as small as six cents. It's still open, as Mount Holyoke College.
+  - year: 1838
+    name: The Trail of Tears
+    history: >-
+      Soldiers forced about 16,000 Cherokee from their homes in the Southeast to what is now Oklahoma. An
+      estimated 4,000 died on the way or in the camps. The Choctaw, Creek, Chickasaw and Seminole nations were
+      removed in the same decade.
+  - year: 1845
+    name: Frederick Douglass
+    history: >-
+      Frederick Douglass, who had escaped slavery seven years before, published the story of his life. It sold
+      thousands of copies within months and made him one of the best-known speakers in the country.
+  - year: 1847
+    name: The Salt Lake Valley
+    history: >-
+      Driven from Illinois, the first company of Latter-day Saint pioneers reached the Salt Lake Valley in July,
+      led by Brigham Young. About 70,000 more would make the journey before the railroad came.
+  - year: 1848
+    name: Gold in California
+    history: >-
+      James Marshall found gold at Sutter's Mill in January. About 300,000 people came to California in the next
+      several years, and San Francisco grew from a village to a city.
+  - year: 1848
+    name: Seneca Falls
+    history: >-
+      About 300 people met in Seneca Falls, New York, for the first women's rights convention in the country. Its
+      declaration, drafted mostly by Elizabeth Cady Stanton, was modeled on the Declaration of Independence and
+      called for women to vote.
+  - year: 1849
+    name: Harriet Tubman
+    history: >-
+      Harriet Tubman escaped slavery in Maryland and then went back about thirteen times, leading around seventy
+      people to freedom. She later said she never lost a passenger.
+  - year: 1851
+    name: Moby-Dick
+    history: >-
+      Herman Melville published his novel about a captain's hunt for a white whale. It sold poorly and was nearly
+      forgotten by the time he died. It's now thought one of the greatest American novels.
+  - year: 1860
+    name: The Pony Express
+    history: >-
+      Riders carried mail between Missouri and California in about ten days, changing horses every ten to fifteen
+      miles. It lasted eighteen months, until the telegraph line across the country was finished.
+  - year: 1861
+    name: The Civil War
+    history: >-
+      Seven Southern states left the Union after Abraham Lincoln was elected. Fighting began at Fort Sumter in
+      April, and four more followed. The war lasted four years and killed more than 600,000 people.
+  - year: 1863
+    name: The Gettysburg Address
+    history: >-
+      Lincoln spoke for about two minutes at the dedication of a cemetery for the soldiers killed at Gettysburg.
+      His speech ended with the hope that "government of the people, by the people, for the people, shall not
+      perish from the earth."
+  - year: 1865
+    name: The Thirteenth Amendment
+    history: >-
+      Slavery was abolished throughout the United States, except as punishment for a crime. About four million
+      people had been enslaved when the war began.

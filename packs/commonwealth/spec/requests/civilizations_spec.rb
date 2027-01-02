@@ -70,6 +70,29 @@ RSpec.describe "Civilizations" do
     end
   end
 
+  describe "POST /succession" do
+    it "founds a new civilization once the last is complete" do
+      user = sign_in create(:civilization, discoveries: Commonwealth::Technology.all.map { it.key.to_s }).user
+      get commonwealth_root_path
+      expect(response.body).to include("2 times as fast")
+
+      post succession_path, params: { name: "Second Haven" }
+
+      expect(response).to redirect_to(commonwealth_root_path)
+      expect(user.reload.civilization).to have_attributes(name: "Second Haven", year: 1607, predecessors: 1)
+    end
+
+    context "when the last isn't complete" do
+      it "says so" do
+        sign_in create(:civilization).user
+
+        post succession_path, params: { name: "Second Haven" }
+
+        expect(flash[:alert]).to eq("You can't found a new civilization yet.")
+      end
+    end
+  end
+
   describe "POST /constructions" do
     it "builds for the signed-in user's civilization only" do
       other = create(:civilization)

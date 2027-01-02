@@ -7,7 +7,7 @@ RSpec.describe "Playing Commonwealth" do
     click_on "Begin"
 
     expect(page).to have_css("h1", text: "New Haven")
-    expect(page).to have_css("#next-building", text: "Next: Woodlot")
+    expect(page).to have_css("#next-colonial-building", text: "Next: Woodlot")
 
     click_on "Build all you can: Farm"
 
@@ -57,5 +57,35 @@ RSpec.describe "Playing Commonwealth" do
     click_on "Chronicle"
 
     expect(page).to have_css(".cw-chronicle", text: "The first Africans in Virginia")
+  end
+
+  it "opens a new era with its own material and buildings, and keeps the last one's" do
+    colonial = Commonwealth::Era.first.technologies.map { it.key.to_s }
+    plenty = { settlers: 1000, food: 1e15, timber: 1e9, knowledge: 1e9, farm: 20, woodlot: 5 }
+    sign_in_as create(:civilization, discoveries: colonial[..-2], quantities: plenty).user
+
+    click_on "Discover"
+    click_on "Discover Declaration of Independence"
+    click_on "Enter the Early Republic"
+
+    expect(page).to have_css("#era-opening", text: "The Early Republic begins")
+    expect(page).to have_css("#resource-iron")
+    expect(page).to have_css("#resource-food strong", text: "999T")
+    expect(page).to have_css("#era-colonial .cw-era-heading", text: "800M")
+
+    click_on "Build one: Iron furnace"
+
+    expect(page).to have_css("#furnace .cw-count", exact_text: "1")
+    expect(page).to have_css("#resource-iron small", text: "+1/s")
+  end
+
+  it "counts how many can be built when each costs more than the last" do
+    # The first costs 150 settlers and the second 154.5.
+    sign_in_as create(:civilization, quantities: { settlers: 305, food: 1e9, timber: 1e9, village: 2 }).user
+
+    click_on "Build all you can: Meetinghouse"
+
+    expect(page).to have_css("#meetinghouse .cw-count", exact_text: "2")
+    expect(page).to have_css("#meetinghouse .cw-cost", text: "159")
   end
 end
