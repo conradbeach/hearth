@@ -34,6 +34,14 @@ RSpec.describe Commonwealth, ".catalog" do
     expect(Commonwealth::Technology.all.map(&:year)).to eq(Commonwealth::Technology.all.map(&:year).sort)
   end
 
+  it "has technologies that each cost more knowledge than the one before in their era" do
+    Commonwealth::Era.all.each do |era|
+      costs = era.technologies.map { it.cost[:knowledge] }
+
+      expect(costs).to eq(costs.uniq.sort), "#{era.name}: #{costs}"
+    end
+  end
+
   it "has an image for every resource, building, technology and stage" do
     images = Rails.root.join("packs/commonwealth/app/assets/images/commonwealth")
     last_stage = Commonwealth::Civilization.new(discoveries: technologies.map(&:to_s)).stage

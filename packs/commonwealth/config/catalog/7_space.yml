@@ -47,7 +47,7 @@ technologies:
     name: ARPANET
     year: 1969
     effect: Chip plants make twice as much silicon.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 550_000_000_000, silicon: 75_000_000 }
     multiplies: { chip_plant: 2 }
     history: >-
       On October 29 a student at UCLA tried to send the word "login" to a computer at Stanford Research Institute.
@@ -57,7 +57,7 @@ technologies:
     name: Microprocessor
     year: 1971
     effect: Space telescopes spread twice as much knowledge.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 650_000_000_000, silicon: 5_000_000_000 }
     multiplies: { space_telescope: 2 }
     history: >-
       Intel sold a whole processor on one chip, the 4004, designed for a Japanese company's calculators. It had
@@ -66,7 +66,7 @@ technologies:
     name: Personal computer
     year: 1977
     effect: Vertical farms grow twice as much food.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 900_000_000_000, silicon: 25_000_000_000 }
     multiplies: { vertical_farm: 2 }
     history: >-
       The Apple II, the Commodore PET and the TRS-80 all went on sale already assembled, with a keyboard. The PET
@@ -76,7 +76,7 @@ technologies:
     name: Space Shuttle
     year: 1981
     effect: Solar farms open chip plants twice as fast.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 1_200_000_000_000, silicon: 35_000_000_000 }
     multiplies: { solar_farm: 2 }
     history: >-
       Columbia flew on April 12 with John Young and Robert Crippen aboard. It was the first spacecraft built to go
@@ -85,7 +85,7 @@ technologies:
     name: World Wide Web
     year: 1991
     effect: Word reaches everywhere, and settlers arrive twice as fast.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 2_300_000_000_000, silicon: 230_000_000_000 }
     multiplies: { settlers: 2 }
     history: >-
       Tim Berners-Lee, a British scientist at CERN in Switzerland, opened the web to the public. In 1993 CERN gave
@@ -94,7 +94,7 @@ technologies:
     name: Human Genome Project
     year: 2003
     effect: Space telescopes spread twice as much knowledge.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 2_600_000_000_000, silicon: 700_000_000_000 }
     multiplies: { space_telescope: 2 }
     history: >-
       Scientists in six countries finished reading nearly all of the three billion letters of human DNA, after
@@ -104,7 +104,7 @@ technologies:
     name: Smartphone
     year: 2007
     effect: Chip plants make twice as much silicon.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 3_000_000_000_000, silicon: 1_800_000_000_000 }
     multiplies: { chip_plant: 2 }
     history: >-
       Apple released the iPhone in June, with a touchscreen in place of a keyboard. Within ten years about three
@@ -113,7 +113,7 @@ technologies:
     name: Reusable rocket
     year: 2015
     effect: Solar farms open chip plants twice as fast.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 4_000_000_000_000, silicon: 6_500_000_000_000 }
     multiplies: { solar_farm: 2 }
     history: >-
       On December 21 a SpaceX Falcon 9 sent eleven satellites to orbit, and then its first stage flew back and
@@ -122,7 +122,7 @@ technologies:
     name: Return to the Moon
     year: 2026
     effect: Completes the Space and Information Age.
-    cost: { knowledge: 1, silicon: 1 }
+    cost: { knowledge: 6_500_000_000_000, silicon: 22_000_000_000_000, food: 500_000_000_000_000_000 }
     history: >-
       Artemis II carried Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen around the Moon and home
       again in April. They were the first people to travel to the Moon since 1972.
